@@ -1,5 +1,9 @@
 # awesome-robotics 更新记录
 
+## 2026-11-29
+
+- 收录 [ros2-snapshot](https://github.com/fitzyracing1/ros2-snapshot)，补充 ROS 2 图快照和离线差异比较工具。总数 181，机器人方向 125。核查了[作者公告](https://discourse.openrobotics.org/t/60403)、仓库文档与 MIT 许可证，未运行上游工具。
+
 ## 2026-11-27
 
 - 收录 [DWARL](https://github.com/nobleo/dwarl)，补充差速移动机器人在 Nav2 中使用强化学习局部控制器的实验入口。总数 180，机器人方向 124。核查了[作者公告](https://discourse.openrobotics.org/t/60319)、官方文档和许可证，未运行仿真或真机测试。
