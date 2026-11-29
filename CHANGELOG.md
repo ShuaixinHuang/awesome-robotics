@@ -2,6 +2,8 @@
 
 ## 2026-11-29
 
+- 收录 [Rovant](https://github.com/octaboomai/Rovant)，补充 ROS 2 Humble 桌面开发工具。总数 183，机器人方向 127。核查了[作者公告](https://discourse.openrobotics.org/t/60400)、v0.2.5 发布页、官方文档和 Apache-2.0 许可证，未安装或运行。
+
 - 收录 [SensorScope](https://github.com/ilovevampire/sensorscope)，补充 ROS 2 Jazzy 传感器实时查看和离线分析工具。总数 182，机器人方向 126。核查了[作者公告](https://discourse.openrobotics.org/t/60401)、仓库文档和 Apache-2.0 许可证，未运行上游软件。
 
 - 收录 [ros2-snapshot](https://github.com/fitzyracing1/ros2-snapshot)，补充 ROS 2 图快照和离线差异比较工具。总数 181，机器人方向 125。核查了[作者公告](https://discourse.openrobotics.org/t/60403)、仓库文档与 MIT 许可证，未运行上游工具。
