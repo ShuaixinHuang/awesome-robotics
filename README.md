@@ -12,7 +12,7 @@
 
 连接代码、硬件、模型与学习资料。
 
-**182 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
+**183 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
 
 [🚀 快速开始](#quick-start) · [🧭 资源导航](#navigation) · [🆕 本期精选](#weekly) · [参与贡献](CONTRIBUTING.md) · [English quick guide](docs/start-here-en.md)
 
@@ -34,7 +34,7 @@
 
 | 方向 | 内容概览 | 条目数 |
 | :--- | :--- | ---: |
-| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 126 |
+| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 127 |
 | [🔌 嵌入式系统](#embedded) | 开发板、边缘视觉、智能硬件与 DIY 电子项目 | 13 |
 | [⚙️ 架构与操作系统](#arch-os) | RISC-V、实时操作系统与机器人运行时 | 5 |
 | [🧠 机器学习](#ml) | 视觉语言模型、推理引擎、视觉与语音工具 | 38 |
@@ -338,6 +338,7 @@
 | **PlotJuggler** | PlotJuggler 社区 | [GitHub](https://github.com/PlotJuggler/PlotJuggler) | 机器人时序数据可视化工具，可比较遥测曲线和派生序列。[4.2.0](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.0) 新增内置日志面板与状态切换视图；主仓库采用 MPL-2.0。 |
 | **ros2-snapshot** | fitzyracing1 | [GitHub](https://github.com/fitzyracing1/ros2-snapshot) | 将运行中的 ROS 2 图保存为 YAML，记录节点、话题、QoS、服务、动作和参数，可在没有 ROS 2 的环境中离线比较快照。作者在 Humble 和 Jazzy 容器中用示例节点做过 CI 验证。MIT。 |
 | **SensorScope** | Vishal Gaud | [GitHub](https://github.com/ilovevampire/sensorscope) | ROS 2 Jazzy 传感器可视化与分析工具，可实时查看 IMU、激光雷达、GPS 和里程计数据，并离线分析录制的 ROS bag。Apache-2.0。 |
+| **Rovant** | Octaboom AI | [GitHub](https://github.com/octaboomai/Rovant) | ROS 2 Humble 桌面 IDE，整合代码编辑、colcon 构建、URDF/Xacro 预览与 rosbridge 遥测。[v0.2.5](https://github.com/octaboomai/Rovant/releases/tag/v0.2.5) 提供 Ubuntu 和 Windows 安装包，Windows 上的 ROS 2 依赖 WSL 2。Apache-2.0。 |
 | **BTick** | Sherif Fathey | [应用](https://github.com/SherifFathey/btick_app) \| [ROS 2 集成](https://github.com/SherifFathey/btick) | ROS 2 行为树调试工具，可查看树及子树的运行状态，并可视化编辑 BehaviorTree.CPP v4 XML。[文档](https://sheriffathey.github.io/btick_docs/)；Apache-2.0。 |
 
 [↑ 返回顶部](#top)
