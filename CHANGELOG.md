@@ -2,6 +2,8 @@
 
 ## 2026-11-30
 
+- 收录 [Cubic Doggo CD-14A Googboi](https://github.com/SphericalCowww/CubicDoggo_14A)，补充四足底盘与 SO-101 机械臂的 ROS 2 Jazzy 搭建案例。总数 185，机器人方向 129。核查了[作者公告](https://discourse.openrobotics.org/t/60412)和仓库许可证，未搭建或运行。
+
 - 收录 [batchplan-ros](https://github.com/natsuku-lab/batchplan-ros)，补充 ROS 2 批量运动规划与 MoveIt 插件入口。总数 184，机器人方向 128。核查了[作者公告](https://discourse.openrobotics.org/t/60411)、仓库文档和 Apache-2.0 许可证，未运行演示。
 
 ## 2026-11-29
