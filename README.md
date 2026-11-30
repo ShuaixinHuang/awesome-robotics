@@ -12,7 +12,7 @@
 
 连接代码、硬件、模型与学习资料。
 
-**184 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
+**185 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
 
 [🚀 快速开始](#quick-start) · [🧭 资源导航](#navigation) · [🆕 本期精选](#weekly) · [参与贡献](CONTRIBUTING.md) · [English quick guide](docs/start-here-en.md)
 
@@ -34,7 +34,7 @@
 
 | 方向 | 内容概览 | 条目数 |
 | :--- | :--- | ---: |
-| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 128 |
+| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 129 |
 | [🔌 嵌入式系统](#embedded) | 开发板、边缘视觉、智能硬件与 DIY 电子项目 | 13 |
 | [⚙️ 架构与操作系统](#arch-os) | RISC-V、实时操作系统与机器人运行时 | 5 |
 | [🧠 机器学习](#ml) | 视觉语言模型、推理引擎、视觉与语音工具 | 38 |
@@ -189,6 +189,7 @@
 
 | 项目名称 | 发起人/作者 | 项目地址 | 项目介绍 |
 | :--- | :--- | :---: | :--- |
+| **Cubic Doggo CD-14A Googboi** | SphericalCowww | [GitHub](https://github.com/SphericalCowww/CubicDoggo_14A) | 搭载 SO-101 机械臂的四足机器人，使用 ROS 2 Jazzy 控制腿部和机械臂。作者提供搭建说明，并演示了步行、转向和抓取。仓库采用 MIT 许可证。 |
 | **AgiBot X1开源人形机器人** | 智元机器人 (AgibotTech) | [推理](https://github.com/AgibotTech/agibot_x1_infer) \| [训练](https://github.com/AgibotTech/agibot_x1_train) \| [硬件](https://github.com/AgibotTech/agibot_x1_hardware) | 智元机器人X1完整开源人形机器人项目，包含推理模块、强化学习训练代码和全套硬件设计资料。 |
 | **OpenLoong 青龙全身控制** | loongOpen | [GitHub](https://github.com/loongOpen/OpenLoong-Dyn-Control) | 人形机器人全身动力学控制软件，包含 MPC、WBC 与 MuJoCo 仿真示例。 |
 | **Fourier N1 SDK 文档** | 傅利叶智能（FFTAI） | [文档仓库](https://github.com/FFTAI/fourier-grx-N1) | N1 SDK 安装、接口、运行模式与任务指南；此链接为文档仓库，SDK 与示例入口见其说明。 |
