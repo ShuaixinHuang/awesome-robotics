@@ -2,6 +2,8 @@
 
 ## 2026-11-30
 
+- 收录 [ROS F.A.I.R.y](https://github.com/mlisi1/ros_fairy) 和 [teleop2servo](https://github.com/AGH-CEAI/teleop2servo)，分别补充外场任务录包归档和 MoveIt 2 Servo 遥操作入口。总数 188，机器人方向 132。核查了作者公告、仓库文档和 Apache-2.0 许可证，未运行上游软件。
+
 - 收录 [VizMini2](https://github.com/VizMini2/VizMini2)，补充 ROS 2 跨平台 3D 可视化入口。总数 186，机器人方向 130。核查了[作者公告](https://discourse.openrobotics.org/t/60414)、v1.1.0 发布页和 Apache-2.0 许可证，未安装或运行。
 
 - 收录 [Cubic Doggo CD-14A Googboi](https://github.com/SphericalCowww/CubicDoggo_14A)，补充四足底盘与 SO-101 机械臂的 ROS 2 Jazzy 搭建案例。总数 185，机器人方向 129。核查了[作者公告](https://discourse.openrobotics.org/t/60412)和仓库许可证，未搭建或运行。
