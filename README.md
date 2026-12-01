@@ -12,7 +12,7 @@
 
 连接代码、硬件、模型与学习资料。
 
-**188 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
+**189 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
 
 [🚀 快速开始](#quick-start) · [🧭 资源导航](#navigation) · [🆕 本期精选](#weekly) · [参与贡献](CONTRIBUTING.md) · [English quick guide](docs/start-here-en.md)
 
@@ -34,7 +34,7 @@
 
 | 方向 | 内容概览 | 条目数 |
 | :--- | :--- | ---: |
-| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 132 |
+| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 133 |
 | [🔌 嵌入式系统](#embedded) | 开发板、边缘视觉、智能硬件与 DIY 电子项目 | 13 |
 | [⚙️ 架构与操作系统](#arch-os) | RISC-V、实时操作系统与机器人运行时 | 5 |
 | [🧠 机器学习](#ml) | 视觉语言模型、推理引擎、视觉与语音工具 | 38 |
@@ -335,6 +335,7 @@
 | **Robot Skill Hub** | Superfast Robotics | [GitHub](https://github.com/Superfast-Robotics/robot-skill-hub) | 面向智能体的机器人代码示例与环境准备配方索引，提供固定提交、校验和与上游许可信息。Python CLI 可获取固定版本的源码文件或准备受支持的配方。Hub 代码采用 MIT 许可，各引用资源沿用上游许可。 |
 | **Mobile ROS** | hoyadong1 | [GitHub](https://github.com/hoyadong1/mobile-ros) | Android 端 ROS 2 调试应用，可查看话题、传感器和日志，支持 rosbridge、DDS 与 Zenoh。作者使用 Gazebo 中的 TurtleBot3 与 Nav2 测试；Apache-2.0。 |
 | **VizMini2** | VizMini2 | [GitHub](https://github.com/VizMini2/VizMini2) | Android、Linux 和 Windows 上的 ROS 2 可视化工具，提供类似 RViz 的 3D 视图、仪表盘和曲线图，支持 DDS、Zenoh 与 Foxglove Bridge。[v1.1.0](https://github.com/VizMini2/VizMini2/releases/tag/v1.1.0) 以 Apache-2.0 开源。 |
+| **Unified Teleop XR (UTXR)** | LiBinZyu | [GitHub](https://github.com/LiBinZyu/unified-teleop-xr) | 将 XR 头显、控制器和手部追踪数据通过 CycloneDDS 发布为 ROS 2 话题，可用作机器人遥操作输入。[发布页](https://github.com/LiBinZyu/unified-teleop-xr/releases/tag/v0.1.1)提供 Quest 和 PICO 安装包。MIT。 |
 | **ros-mobile-bridge** | AuriLabs | [GitHub](https://github.com/AuriLabsTech/ros-mobile-bridge) | 面向 JavaScript 与 TypeScript 应用的 ROS 2 协议适配库，支持 Foxglove WebSocket 与 rosbridge，可用于开发自定义状态面板。Apache-2.0。 |
 | **robot_stream** | robot-stream | [GitHub](https://github.com/robot-stream/robot_stream) | ROS 2 Humble 网关与 Flutter/Dart 软件包，提供 WebRTC/WHEP 视频、遥测及 Nav2 导航界面。包含参考应用，BSD-3-Clause。 |
 | **rqt_execution_flow** | nivednivu1997 | [GitHub](https://github.com/nivednivu1997/rqt_execution_flow) | ROS 2 Jazzy 的 rqt 插件，以调用树查看动作目标与服务调用的状态，支持记录和回放。服务调用可视化需要启用 service introspection；Apache-2.0。 |
