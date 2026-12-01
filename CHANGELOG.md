@@ -1,5 +1,9 @@
 # awesome-robotics 更新记录
 
+## 2026-12-01
+
+- 更新 ros2_pulse 条目，补充 0.9 系列按 DDS 域区分话题频率的能力。核查了[作者公告](https://discourse.openrobotics.org/t/60453)和 [v0.9.3 发布说明](https://github.com/TanayK07/ros2_pulse/releases/tag/v0.9.3)，未安装或运行上游工具。资源总数为 188。
+
 ## 2026-11-30
 
 - 收录 [ROS F.A.I.R.y](https://github.com/mlisi1/ros_fairy) 和 [teleop2servo](https://github.com/AGH-CEAI/teleop2servo)，分别补充外场任务录包归档和 MoveIt 2 Servo 遥操作入口。总数 188，机器人方向 132。核查了作者公告、仓库文档和 Apache-2.0 许可证，未运行上游软件。
