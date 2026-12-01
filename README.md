@@ -299,7 +299,7 @@
 | **Isaac ROS** | NVIDIA | [文档](https://nvidia-isaac-ros.github.io/) \| [GitHub](https://github.com/NVIDIA-ISAAC-ROS) | GPU 加速的 ROS 2 机器人软件包生态，可尝试视觉 SLAM、三维重建、感知与遥操作。5.0 于 2026-09-21 发布，新增 AI 编程助手技能并迁移至 ROS 2 Lyrical；属于已有项目的新版本。 |
 | **LeLab** | Hugging Face | [GitHub](https://github.com/huggingface/leLab) | LeRobot 官方浏览器界面，整合机械臂校准、遥操作、数据采集、训练、策略运行和回放；可在本机浏览数据集，Apache-2.0。 |
 | **robot-data-diff** | yafetashenafi790-lgtm | [GitHub](https://github.com/yafetashenafi790-lgtm/robot-data-diff) | LeRobot 数据集版本比较 CLI，支持 v2.1 / v3.0、本地目录或 Hugging Face 仓库，报告 episode 增删改、统计及 schema 差异并生成 HTML；CPU 运行，不下载视频，Apache-2.0。 |
-| **ros2_pulse** | TanayK07 | [GitHub](https://github.com/TanayK07/ros2_pulse) | 基于 tracetools 钩子的 ROS 2 话题频率与节点监测工具；0.7.0 增加每端点计数及 /diagnostics 输出，支持接入诊断聚合器；安装版本与发行版适配见官方说明。 |
+| **ros2_pulse** | TanayK07 | [GitHub](https://github.com/TanayK07/ros2_pulse) | Linux 上基于 tracetools 钩子的 ROS 2 话题频率与节点监测工具，提供端点计数和诊断输出。0.9 系列可按 DDS 域区分话题频率，支持对多机器人或多仿真环境分别监测。详见[官方发布](https://github.com/TanayK07/ros2_pulse/releases/tag/v0.9.3)及[发行版说明](https://discourse.openrobotics.org/t/60453)。 |
 | **R4R（Renormalization for Robotics）** | Youran Sun、Jiaxuan Guo、Xingyu Ren、Chugang Yi、Haizhao Yang | [GitHub](https://github.com/WhymustIhaveaname/R4R) | 研究仿真频率与分辨率对 sim-to-real 的影响，提供有限频率下的 PD 阻尼与惯量修正及实验代码，涵盖刚体控制、绳索和水下游动。[论文](https://arxiv.org/abs/2607.24079)。 |
 | **Elastra** | Youran Sun、Chugang Yi、Xingyu Ren、Haizhao Yang | [GitHub](https://github.com/WhymustIhaveaname/elastra) | MuJoCo 弹性表面仿真框架，可模拟床垫、蹦床等受力会下陷回弹的支撑面，并用真实床垫的载荷曲线验证；附带在弹性表面上训练机器人（如 Unitree G1 起身）的示例。[论文](https://arxiv.org/abs/2611.15112)。 |
 
