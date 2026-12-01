@@ -2,6 +2,8 @@
 
 ## 2026-12-01
 
+- 收录 [Unified Teleop XR](https://github.com/LiBinZyu/unified-teleop-xr)，补充 XR 追踪数据接入 ROS 2 的工具。总数 189，机器人方向 133。核查了[作者公告](https://discourse.openrobotics.org/t/60470)、发布页和 MIT 许可证，未安装或运行。
+
 - 更新 ros2_pulse 条目，补充 0.9 系列按 DDS 域区分话题频率的能力。核查了[作者公告](https://discourse.openrobotics.org/t/60453)和 [v0.9.3 发布说明](https://github.com/TanayK07/ros2_pulse/releases/tag/v0.9.3)，未安装或运行上游工具。资源总数为 188。
 
 ## 2026-11-30
