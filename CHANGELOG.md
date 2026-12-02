@@ -1,5 +1,9 @@
 # awesome-robotics 更新记录
 
+## 2026-12-02
+
+- 收录 [Awesome Embodied AI](https://github.com/fendouai/awesome-embodied-ai)，补充英中双语机器人与具身智能资源导航。总数 190，机器人方向 134。核查了项目 README 和收录/排序说明；这是资料目录审阅，不代表安装或复现其中的上游项目。
+
 ## 2026-12-01
 
 - 收录 [Unified Teleop XR](https://github.com/LiBinZyu/unified-teleop-xr)，补充 XR 追踪数据接入 ROS 2 的工具。总数 189，机器人方向 133。核查了[作者公告](https://discourse.openrobotics.org/t/60470)、发布页和 MIT 许可证，未安装或运行。
