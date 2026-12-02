@@ -2,6 +2,8 @@
 
 ## 2026-12-02
 
+- 收录 [Step-Scope](https://github.com/mohamedeyaad/Step-Scope) 可穿戴传感器原型。总数 191，嵌入式方向 14。核查了[作者公告](https://discourse.openrobotics.org/t/60502)、仓库文档和 MIT 许可证，未搭建硬件或运行软件。
+
 - 收录 [Awesome Embodied AI](https://github.com/fendouai/awesome-embodied-ai)，补充英中双语机器人与具身智能资源导航。总数 190，机器人方向 134。核查了项目 README 和收录/排序说明；这是资料目录审阅，不代表安装或复现其中的上游项目。
 
 ## 2026-12-01
