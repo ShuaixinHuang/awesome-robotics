@@ -291,7 +291,7 @@
 | **Open-TeleVision** | 多校联合 | [GitHub](https://github.com/OpenTeleVision/TeleVision) | 基于VR头显的沉浸式机器人遥操作系统，操作者通过第一视角实时控制机器人双臂完成灵巧操作。 |
 | **宇树科技XR遥操作** | 宇树科技 (Unitree) | [GitHub](https://github.com/unitreerobotics/xr_teleoperate) | 基于XR设备（Apple Vision Pro/Quest等）的H1/G1人形机器人遥操作系统，支持多种灵巧手。 |
 | **OpenWBT人形全身遥操作** | 银河通用 & 清华大学 | [GitHub](https://github.com/GalaxyGeneralRobotics/OpenWBT) | 基于Apple Vision Pro的宇树G1/H1人形机器人全身遥操作系统，支持行走、下蹲、弯腰、抓取的真机与仿真控制。 |
-| **MuJoCo** | Google DeepMind | [GitHub](https://github.com/google-deepmind/mujoco) | 多关节与接触动力学仿真器，提供 C/C++、Python 接口；2026-11-11 发布 [4.0.1](https://github.com/google-deepmind/mujoco/releases/tag/4.0.1)，修复 4.0.0 稀疏 Cholesky 分解问题，并为 Windows 提供 Studio Web Viewer。跨大版本升级请查看迁移说明。 |
+| **MuJoCo** | Google DeepMind | [GitHub](https://github.com/google-deepmind/mujoco) | 多关节与接触动力学仿真器，提供 C/C++、Python 接口；2026-12-01 发布 [4.1.0](https://github.com/google-deepmind/mujoco/releases/tag/4.1.0)，优化 CPU 仿真步进，并支持为肌腱建模多惰轮绕行与多圈卷筒。跨大版本升级请查看迁移说明。 |
 | **MuJoCo Menagerie** | Google DeepMind | [GitHub](https://github.com/google-deepmind/mujoco_menagerie) | 面向 MuJoCo 的机器人模型集合，提供多种机器人 MJCF 模型与资源；各模型的来源及许可见相应目录。 |
 | **Isaac Lab** | NVIDIA / Isaac Sim 社区 | [GitHub](https://github.com/isaac-sim/IsaacLab) | 基于 NVIDIA Isaac Sim 的机器人学习框架，支持强化学习、模仿学习与并行仿真；安装需满足其硬件及平台要求。 |
 | **Webots** | Cyberbotics | [GitHub](https://github.com/cyberbotics/webots) | 通用机器人仿真软件，包含机器人、传感器与场景示例，适合教学、算法验证和无硬件原型开发。 |
