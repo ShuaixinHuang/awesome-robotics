@@ -12,7 +12,7 @@
 
 连接代码、硬件、模型与学习资料。
 
-**189 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
+**190 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
 
 [🚀 快速开始](#quick-start) · [🧭 资源导航](#navigation) · [🆕 本期精选](#weekly) · [参与贡献](CONTRIBUTING.md) · [English quick guide](docs/start-here-en.md)
 
@@ -34,7 +34,7 @@
 
 | 方向 | 内容概览 | 条目数 |
 | :--- | :--- | ---: |
-| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 133 |
+| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 134 |
 | [🔌 嵌入式系统](#embedded) | 开发板、边缘视觉、智能硬件与 DIY 电子项目 | 13 |
 | [⚙️ 架构与操作系统](#arch-os) | RISC-V、实时操作系统与机器人运行时 | 5 |
 | [🧠 机器学习](#ml) | 视觉语言模型、推理引擎、视觉与语音工具 | 38 |
@@ -346,6 +346,7 @@
 | **SensorScope** | Vishal Gaud | [GitHub](https://github.com/ilovevampire/sensorscope) | ROS 2 Jazzy 传感器可视化与分析工具，可实时查看 IMU、激光雷达、GPS 和里程计数据，并离线分析录制的 ROS bag。Apache-2.0。 |
 | **Rovant** | Octaboom AI | [GitHub](https://github.com/octaboomai/Rovant) | ROS 2 Humble 桌面 IDE，整合代码编辑、colcon 构建、URDF/Xacro 预览与 rosbridge 遥测。[v0.2.5](https://github.com/octaboomai/Rovant/releases/tag/v0.2.5) 提供 Ubuntu 和 Windows 安装包，Windows 上的 ROS 2 依赖 WSL 2。Apache-2.0。 |
 | **BTick** | Sherif Fathey | [应用](https://github.com/SherifFathey/btick_app) \| [ROS 2 集成](https://github.com/SherifFathey/btick) | ROS 2 行为树调试工具，可查看树及子树的运行状态，并可视化编辑 BehaviorTree.CPP v4 XML。[文档](https://sheriffathey.github.io/btick_docs/)；Apache-2.0。 |
+| **Awesome Embodied AI** | fendouai / BotsTest | [GitHub](https://github.com/fendouai/awesome-embodied-ai) | 英中双语机器人与具身智能资源清单，按硬件、软件、模型、数据集和评测等方向分类，并公开收录与排序规则；资源清单不代表所列项目均开源或已完成复现。 |
 
 [↑ 返回顶部](#top)
 
