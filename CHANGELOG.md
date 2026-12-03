@@ -2,6 +2,8 @@
 
 ## 2026-12-03
 
+- 收录 [Robot Monitor](https://github.com/PhysicalFleet/robot_monitor)，补充 ROS 2 节点、话题与进程健康监控工具。总数 193，机器人方向 136。核查了[作者公告](https://discourse.openrobotics.org/t/60542)和仓库许可证，未运行上游软件。
+
 - 收录 [ros2_shm_sensor_transport](https://github.com/Maik13579/ros2_shm_sensor_transport)，补充同机 ROS 2 图像和点云传输工具。总数 192，机器人方向 135。核查了[作者公告](https://discourse.openrobotics.org/t/60535)和仓库许可证，未运行上游软件或复测性能。
 
 ## 2026-12-02
