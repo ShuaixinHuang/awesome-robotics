@@ -281,7 +281,7 @@
 
 | 项目名称 | 发起人/作者 | 项目地址 | 项目介绍 |
 | :--- | :--- | :---: | :--- |
-| **Gazebo Sim** | Open Robotics / Gazebo 社区 | [GitHub](https://github.com/gazebosim/gz-sim) | 机器人仿真器，提供物理、传感器和场景建模，可用于仿真移动机器人。ROS 2 版本搭配见[安装指南](https://gazebosim.org/docs/latest/ros_installation/)；Apache-2.0。 |
+| **Gazebo Sim** | Open Robotics / Gazebo 社区 | [GitHub](https://github.com/gazebosim/gz-sim) | 机器人仿真器，提供物理、传感器和场景建模，可用于仿真移动机器人。ROS 2 版本搭配见[安装指南](https://gazebosim.org/docs/latest/ros_installation/)。Ionic 已于 2026 年 12 月停止维护，Gazebo 团队建议迁移至与 ROS 2 Lyrical 搭配的 Jetty LTS。[官方公告](https://discourse.openrobotics.org/t/60556) · Apache-2.0。 |
 | **ros_gz** | Open Robotics / Gazebo 社区 | [GitHub](https://github.com/gazebosim/ros_gz) | ROS 与 Gazebo 的集成工具，包含消息桥接、仿真启动与模型生成等软件包；Apache-2.0。 |
 | **Genesis** | Genesis-Embodied-AI | [GitHub](https://github.com/Genesis-Embodied-AI/genesis-world) | 面向机器人与具身智能学习的物理仿真平台，提供 Python 接口和多种物理求解器。 |
 | **AgiBot-World** | OpenDriveLab (上海AI实验室) | [GitHub](https://github.com/OpenDriveLab/AgiBot-World) | IROS 2025最佳论文候选，面向可扩展和智能具身系统的大规模操控平台。 |
