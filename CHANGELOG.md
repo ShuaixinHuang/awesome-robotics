@@ -1,5 +1,9 @@
 # awesome-robotics 更新记录
 
+## 2026-12-03
+
+- 收录 [ros2_shm_sensor_transport](https://github.com/Maik13579/ros2_shm_sensor_transport)，补充同机 ROS 2 图像和点云传输工具。总数 192，机器人方向 135。核查了[作者公告](https://discourse.openrobotics.org/t/60535)和仓库许可证，未运行上游软件或复测性能。
+
 ## 2026-12-02
 
 - 根据 [MuJoCo 4.1.0 官方发布说明](https://github.com/google-deepmind/mujoco/releases/tag/4.1.0) 更新仿真器条目，补充 CPU 仿真步进优化和肌腱绕行建模。资源总数仍为 191。已核查发布说明，未运行仿真或复测性能。
