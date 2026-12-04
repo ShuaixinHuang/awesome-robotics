@@ -2,6 +2,8 @@
 
 ## 2026-12-04
 
+- 收录 [NavRl](https://github.com/ahmedsleem109/NavRl)，补充基于 Nav2 的多机器人通行协调研究。总数 195，机器人方向 138。核查了[作者公告](https://discourse.openrobotics.org/t/60583)和仓库许可证，未运行演示或复现仿真。
+
 - 收录 [Mini Pupper v4 RL](https://github.com/mangdangroboticsclub/mini_pupper_4_rl)，链接步态训练代码、仿真模型与教程。总数 194，机器人方向 137。核查了[作者公告](https://discourse.openrobotics.org/t/60564)和仓库许可证，未运行训练、仿真或真机。
 
 ## 2026-12-03
