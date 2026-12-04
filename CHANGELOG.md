@@ -2,6 +2,8 @@
 
 ## 2026-12-04
 
+- 收录 [CIO-LIO](https://github.com/Cionix90/cio_lio)，补充可逐帧输出位姿协方差的 ROS 2 激光雷达惯性里程计。总数 198，机器人方向 141。核查了上游 README 和许可证，未运行里程计或复测基准。
+
 - 收录 [OpenRUA](https://github.com/terminalworld/OpenRUA)，补充编码智能体使用原生 ROS 2 接口操作机器人的研究资料。总数 197，机器人方向 140。核查了[作者公告](https://discourse.openrobotics.org/t/60592)和仓库许可证，未运行演示、仿真或真机。
 
 - 收录 [Primvaria](https://github.com/drscaon/primvaria)，补充机器人操作仿真的 OpenUSD 资产生成器。总数 196，机器人方向 139。核查了[作者公告](https://discourse.openrobotics.org/t/60596)及仓库许可证，未运行生成器或仿真。
