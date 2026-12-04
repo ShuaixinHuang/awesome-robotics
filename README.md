@@ -12,7 +12,7 @@
 
 连接代码、硬件、模型与学习资料。
 
-**195 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
+**196 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
 
 [🚀 快速开始](#quick-start) · [🧭 资源导航](#navigation) · [🆕 本期精选](#weekly) · [参与贡献](CONTRIBUTING.md) · [English quick guide](docs/start-here-en.md)
 
@@ -34,7 +34,7 @@
 
 | 方向 | 内容概览 | 条目数 |
 | :--- | :--- | ---: |
-| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 138 |
+| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 139 |
 | [🔌 嵌入式系统](#embedded) | 开发板、边缘视觉、智能硬件与 DIY 电子项目 | 14 |
 | [⚙️ 架构与操作系统](#arch-os) | RISC-V、实时操作系统与机器人运行时 | 5 |
 | [🧠 机器学习](#ml) | 视觉语言模型、推理引擎、视觉与语音工具 | 38 |
@@ -283,6 +283,7 @@
 
 | 项目名称 | 发起人/作者 | 项目地址 | 项目介绍 |
 | :--- | :--- | :---: | :--- |
+| **Primvaria** | drscaon | [GitHub](https://github.com/drscaon/primvaria) | 机器人操作仿真的 OpenUSD 资产生成器，可生成线缆、紧固件、织物和颗粒材料，并随资产记录采样得到的尺寸和物理参数。提供 MuJoCo 与 Newton 适配层。MIT。 |
 | **Gazebo Sim** | Open Robotics / Gazebo 社区 | [GitHub](https://github.com/gazebosim/gz-sim) | 机器人仿真器，提供物理、传感器和场景建模，可用于仿真移动机器人。ROS 2 版本搭配见[安装指南](https://gazebosim.org/docs/latest/ros_installation/)。Ionic 已于 2026 年 12 月停止维护，Gazebo 团队建议迁移至与 ROS 2 Lyrical 搭配的 Jetty LTS。[官方公告](https://discourse.openrobotics.org/t/60556) · Apache-2.0。 |
 | **ros_gz** | Open Robotics / Gazebo 社区 | [GitHub](https://github.com/gazebosim/ros_gz) | ROS 与 Gazebo 的集成工具，包含消息桥接、仿真启动与模型生成等软件包；Apache-2.0。 |
 | **Genesis** | Genesis-Embodied-AI | [GitHub](https://github.com/Genesis-Embodied-AI/genesis-world) | 面向机器人与具身智能学习的物理仿真平台，提供 Python 接口和多种物理求解器。 |
