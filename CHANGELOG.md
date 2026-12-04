@@ -1,5 +1,9 @@
 # awesome-robotics 更新记录
 
+## 2026-12-04
+
+- 收录 [Mini Pupper v4 RL](https://github.com/mangdangroboticsclub/mini_pupper_4_rl)，链接步态训练代码、仿真模型与教程。总数 194，机器人方向 137。核查了[作者公告](https://discourse.openrobotics.org/t/60564)和仓库许可证，未运行训练、仿真或真机。
+
 ## 2026-12-03
 
 - 根据 [Gazebo 团队公告](https://discourse.openrobotics.org/t/60556)更新 Gazebo Sim 条目，标注 Ionic 停止维护与 Jetty LTS 迁移建议。资源总数为 193。已核查公告，未安装或测试迁移。

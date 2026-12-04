@@ -12,7 +12,7 @@
 
 连接代码、硬件、模型与学习资料。
 
-**193 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
+**194 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
 
 [🚀 快速开始](#quick-start) · [🧭 资源导航](#navigation) · [🆕 本期精选](#weekly) · [参与贡献](CONTRIBUTING.md) · [English quick guide](docs/start-here-en.md)
 
@@ -34,7 +34,7 @@
 
 | 方向 | 内容概览 | 条目数 |
 | :--- | :--- | ---: |
-| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 136 |
+| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 137 |
 | [🔌 嵌入式系统](#embedded) | 开发板、边缘视觉、智能硬件与 DIY 电子项目 | 14 |
 | [⚙️ 架构与操作系统](#arch-os) | RISC-V、实时操作系统与机器人运行时 | 5 |
 | [🧠 机器学习](#ml) | 视觉语言模型、推理引擎、视觉与语音工具 | 38 |
@@ -199,6 +199,7 @@
 | **萝博头 Roboto Origin** | 萝卜派对 (RoboParty) | [GitHub](https://github.com/Roboparty/roboto_origin) | 全栈开源的双足人形机器人，开放全部结构图纸、电子、训练与ROS2部署代码，零件可全部通过淘宝采购复刻。 |
 | **OpenCat** | Petoi | [GitHub](https://github.com/PetoiCamp/OpenCat-Quadruped-Robot) | 开源四足机器人平台 |
 | **小米CyberDog开源四足机器人** | 小米科技 | [GitHub](https://github.com/MiRoboticsLab/cyberdog_ros2) | 小米CyberDog四足机器人的开源软件和硬件资料。 |
+| **Mini Pupper v4 RL** | MangDang | [GitHub](https://github.com/mangdangroboticsclub/mini_pupper_4_rl) | 小型四足机器人的步态强化学习训练代码与策略，配有[仿真模型](https://github.com/mangdangroboticsclub/mini_pupper_4_sim)和[训练教程](https://mini-pupper-rl-tutorial.readthedocs.io/)。训练与仿真仓库采用 Apache-2.0，作者演示使用的 ROS 2 导航集成尚待公开。 |
 | **unitree_rl_gym** | 宇树科技 (Unitree) | [GitHub](https://github.com/unitreerobotics/unitree_rl_gym) | 宇树科技四足/人形机器人强化学习训练框架，基于Isaac Gym。 |
 | **unitree_rl_lab** | 宇树科技 (Unitree) | [IsaacLab](https://github.com/unitreerobotics/unitree_rl_lab) \| [MuJoCo](https://github.com/unitreerobotics/unitree_rl_mjlab) | 宇树科技机器人强化学习实现，分别基于Isaac Lab和MuJoCo。 |
 | **Humanoid-Gym** | 多校联合 (RoboterAX等) | [GitHub](https://github.com/roboterax/humanoid-gym) | 基于Isaac Gym的人形机器人强化学习训练框架，支持零样本迁移至真实机器人。 |
