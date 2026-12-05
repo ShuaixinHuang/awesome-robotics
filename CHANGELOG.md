@@ -1,5 +1,9 @@
 # awesome-robotics 更新记录
 
+## 2026-12-05
+
+- 收录 [RViz Scene Lighting](https://github.com/Raptor-zip/rviz-scene-lighting)。总数 199，机器人方向 142。核查了上游文档和 MIT 许可证，未构建或运行插件。
+
 ## 2026-12-04
 
 - 收录 [CIO-LIO](https://github.com/Cionix90/cio_lio)，补充可逐帧输出位姿协方差的 ROS 2 激光雷达惯性里程计。总数 198，机器人方向 141。核查了上游 README 和许可证，未运行里程计或复测基准。
