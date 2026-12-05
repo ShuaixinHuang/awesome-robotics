@@ -2,6 +2,8 @@
 
 ## 2026-12-05
 
+- 收录 [RobotCAD](https://github.com/drfenixion/freecad.robotcad)，补充 FreeCAD 机器人设计与 ROS 2 导出工具。总数 200，机器人方向 143。核查了[作者公告](https://discourse.openrobotics.org/t/60618)、发布页和仓库许可证，未安装或运行工作台。
+
 - 收录 [RViz Scene Lighting](https://github.com/Raptor-zip/rviz-scene-lighting)。总数 199，机器人方向 142。核查了上游文档和 MIT 许可证，未构建或运行插件。
 
 ## 2026-12-04
