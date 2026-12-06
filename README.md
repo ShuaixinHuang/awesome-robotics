@@ -12,7 +12,7 @@
 
 连接代码、硬件、模型与学习资料。
 
-**200 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
+**201 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
 
 [🚀 快速开始](#quick-start) · [🧭 资源导航](#navigation) · [🆕 本期精选](#weekly) · [参与贡献](CONTRIBUTING.md) · [English quick guide](docs/start-here-en.md)
 
@@ -34,7 +34,7 @@
 
 | 方向 | 内容概览 | 条目数 |
 | :--- | :--- | ---: |
-| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 143 |
+| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 144 |
 | [🔌 嵌入式系统](#embedded) | 开发板、边缘视觉、智能硬件与 DIY 电子项目 | 14 |
 | [⚙️ 架构与操作系统](#arch-os) | RISC-V、实时操作系统与机器人运行时 | 5 |
 | [🧠 机器学习](#ml) | 视觉语言模型、推理引擎、视觉与语音工具 | 38 |
@@ -223,6 +223,7 @@
 | **SO-ARM 102** | Robonine | [GitHub](https://github.com/roboninecom/SO-ARM-102) | 可 3D 打印的主从机械臂，具有五个机械臂自由度和一个独立平行夹爪控制坐标；公开 STEP、STL/3MF、物料清单、装配说明和 URDF/Xacro，采用 LeRobot SO-101 工作流程。[硬件预览视频](https://github.com/roboninecom/SO-ARM-102/blob/a62866a6d65efa4be7fd421e318ce8e649ac806a/assets/video/so-arm-102-preview.mp4)。 |
 | **ACT** | Tony Z. Zhao 等 | [GitHub](https://github.com/tonyzhaozh/act) | Action Chunking with Transformers 的官方实现，包含双臂操作仿真任务、训练与评估代码；真机使用需配合 ALOHA。 |
 | **Diffusion Policy** | Cheng Chi 等 / Stanford REAL | [GitHub](https://github.com/real-stanford/diffusion_policy) | 通过动作扩散学习视觉运动策略的官方实现，提供机器人操作策略训练与评估代码，适合作为模仿学习研究基线。 |
+| **ManyForge** | Marco Pastorio | [GitHub](https://github.com/pastoriomarco/manyforge) | 机械臂可视化编程框架，核心组件无需 ROS，可通过 ROS 2 集成，将同一程序用于仿真和真机。[v0.4.2](https://github.com/pastoriomarco/manyforge/releases/tag/v0.4.2) 提供 amd64 与 arm64 容器镜像。Apache-2.0。 |
 | **MoveIt 2** | MoveIt 社区 | [GitHub](https://github.com/moveit/moveit2) | ROS 2 机器人操作框架，整合运动规划、运动学、碰撞检测与执行接口，用于机械臂应用开发。 |
 | **teleop2servo** | AGH-CEAI | [GitHub](https://github.com/AGH-CEAI/teleop2servo) | 面向 ROS 2 Humble 的 MoveIt 2 Servo 输入工具，将键盘或游戏手柄输入转换为末端速度或关节速度指令。Apache-2.0。 |
 | **batchplan-ros** | natsuku-lab | [GitHub](https://github.com/natsuku-lab/batchplan-ros) | ROS 2 批量运动规划工具，提供独立规划节点和可选的 MoveIt 插件，支持多臂逆运动学及碰撞感知规划。官方提供可在 CPU 上运行的 Panda 模拟硬件演示。Apache-2.0。 |

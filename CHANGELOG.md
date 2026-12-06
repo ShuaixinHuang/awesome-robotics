@@ -1,5 +1,9 @@
 # awesome-robotics 更新记录
 
+## 2026-12-06
+
+- 收录 [ManyForge](https://github.com/pastoriomarco/manyforge)，补充机械臂可视化编程和仿真工具。总数 201，机器人方向 144。核查了[作者公告](https://discourse.openrobotics.org/t/59559)、v0.4.2 发布页和仓库许可证，未运行容器、仿真或真机。
+
 ## 2026-12-05
 
 - 收录 [RobotCAD](https://github.com/drfenixion/freecad.robotcad)，补充 FreeCAD 机器人设计与 ROS 2 导出工具。总数 200，机器人方向 143。核查了[作者公告](https://discourse.openrobotics.org/t/60618)、发布页和仓库许可证，未安装或运行工作台。
