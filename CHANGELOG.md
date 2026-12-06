@@ -2,6 +2,8 @@
 
 ## 2026-12-06
 
+- 收录 [Kinetifact](https://github.com/f-drakeland/kinetifact)，补充保留关节行为的 URDF 到 GLB 转换工具。总数 202，机器人方向 145。核查了[作者公告](https://discourse.openrobotics.org/t/60639)、v0.1.0 发布页和许可证，未运行转换或演示。
+
 - 收录 [ManyForge](https://github.com/pastoriomarco/manyforge)，补充机械臂可视化编程和仿真工具。总数 201，机器人方向 144。核查了[作者公告](https://discourse.openrobotics.org/t/59559)、v0.4.2 发布页和仓库许可证，未运行容器、仿真或真机。
 
 ## 2026-12-05

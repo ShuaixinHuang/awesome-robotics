@@ -12,7 +12,7 @@
 
 连接代码、硬件、模型与学习资料。
 
-**201 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
+**202 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
 
 [🚀 快速开始](#quick-start) · [🧭 资源导航](#navigation) · [🆕 本期精选](#weekly) · [参与贡献](CONTRIBUTING.md) · [English quick guide](docs/start-here-en.md)
 
@@ -34,7 +34,7 @@
 
 | 方向 | 内容概览 | 条目数 |
 | :--- | :--- | ---: |
-| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 144 |
+| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 145 |
 | [🔌 嵌入式系统](#embedded) | 开发板、边缘视觉、智能硬件与 DIY 电子项目 | 14 |
 | [⚙️ 架构与操作系统](#arch-os) | RISC-V、实时操作系统与机器人运行时 | 5 |
 | [🧠 机器学习](#ml) | 视觉语言模型、推理引擎、视觉与语音工具 | 38 |
@@ -346,6 +346,7 @@
 | **robot_stream** | robot-stream | [GitHub](https://github.com/robot-stream/robot_stream) | ROS 2 Humble 网关与 Flutter/Dart 软件包，提供 WebRTC/WHEP 视频、遥测及 Nav2 导航界面。包含参考应用，BSD-3-Clause。 |
 | **rqt_execution_flow** | nivednivu1997 | [GitHub](https://github.com/nivednivu1997/rqt_execution_flow) | ROS 2 Jazzy 的 rqt 插件，以调用树查看动作目标与服务调用的状态，支持记录和回放。服务调用可视化需要启用 service introspection；Apache-2.0。 |
 | **RViz Scene Lighting** | Raptor-zip | [GitHub](https://github.com/Raptor-zip/rviz-scene-lighting) | RViz2 显示插件，为标记和模型提供固定在场景中的六向照明。上游已验证 ROS 2 Humble，Jazzy 运行验证待完成。MIT。 |
+| **Kinetifact** | f-drakeland | [GitHub](https://github.com/f-drakeland/kinetifact) | 将 URDF 机器人描述转换为 GLB，并用 glTF 的 KHR_interactivity 扩展保存关节行为。v0.1.0 支持带限位的旋转关节和移动关节。Apache-2.0。 |
 | **RobotCAD** | drfenixion | [GitHub](https://github.com/drfenixion/freecad.robotcad) | FreeCAD 机器人设计工作台，支持机械和电子组件建模、物料清单与功耗预算，并可导出 ROS 2 软件包。[v12.11.0](https://github.com/drfenixion/freecad.robotcad/releases/tag/v12.11.0) 新增供 AI 客户端调用的 MCP 接口。LGPL 2.1。 |
 | **Robot Monitor** | PhysicalFleet | [GitHub](https://github.com/PhysicalFleet/robot_monitor) | ROS 2 实时健康监控工具，在浏览器中查看节点、话题、进程和诊断信息，并提示 QoS 不匹配、话题停更和进程资源占用异常。提供演示模式。Apache-2.0。 |
 | **ros2_shm_sensor_transport** | Maik13579 | [GitHub](https://github.com/Maik13579/ros2_shm_sensor_transport) | 在同一台 Linux 主机上通过 POSIX 共享内存在 ROS 2 进程间传输图像和点云，元数据仍走 ROS 中间件。提供 C++、Python 接口和 RViz 显示插件。负载仍需要复制，慢订阅者可能丢帧。Apache-2.0。 |
