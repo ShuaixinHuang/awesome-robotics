@@ -1,5 +1,9 @@
 # awesome-robotics 更新记录
 
+## 2026-12-07
+
+- 收录 [rosbag2](https://github.com/ros2/rosbag2) 和 [MCAP CLI](https://mcap.dev/guides/cli)，新增 [ROS 2 Jazzy 录制、离线检查与回放实践](docs/learning-paths.md#ros2-record-replay)，并补上英文导航。总数 204，机器人方向 147。核查了 Jazzy 与 MCAP 官方文档，未运行 ROS 2 示例。
+
 ## 2026-12-06
 
 - 收录 [Kinetifact](https://github.com/f-drakeland/kinetifact)，补充保留关节行为的 URDF 到 GLB 转换工具。总数 202，机器人方向 145。核查了[作者公告](https://discourse.openrobotics.org/t/60639)、v0.1.0 发布页和许可证，未运行转换或演示。

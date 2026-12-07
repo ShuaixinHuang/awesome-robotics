@@ -17,6 +17,23 @@
 2. 按 [Nav2 Jazzy 入门](https://docs.nav2.org/jazzy/getting_started/index.html) 启动 TurtleBot 仿真与 RViz。按教程设置初始位姿，再选一个可达的导航目标。
 3. 在 RViz 观察规划路径和代价地图，并确认机器人到达目标。若地图、里程计或传感器数据缺失，先核对仿真是否运行，以及 [ros_gz](https://github.com/gazebosim/ros_gz) 桥接配置是否包含所需话题。
 
+<a id="ros2-record-replay"></a>
+
+## 无硬件练习 ROS 2 录制与回放
+
+准备好 ROS 2 Jazzy、`demo_nodes_cpp`、`demo_nodes_py` 和 [MCAP 存储插件](https://index.ros.org/p/rosbag2_storage_mcap/)。每个终端都加载同一套 Jazzy 环境，使用同一个测试用 ROS 域。示例只录制和回放 `/chatter` 文本话题。
+
+1. 在第一个终端运行 `ros2 run demo_nodes_cpp talker`。在第二个终端录制几秒，然后按 Ctrl+C 结束录制，再停止 talker。
+
+   ```bash
+   ros2 bag record -s mcap -o chatter-demo /chatter
+   ```
+
+2. 运行 `ros2 bag info chatter-demo`，确认话题是 `/chatter`、消息类型是 `std_msgs/msg/String`、计数大于零。保留整个 `chatter-demo` 目录，其中包含 `metadata.yaml` 和录制文件。若另装了 [MCAP CLI](https://mcap.dev/guides/cli)，可将目录中实际的 `.mcap` 文件传给 `mcap info`，在没有 ROS 2 的机器上查看频道和消息数。
+3. 先在一个终端运行 `ros2 run demo_nodes_py listener`，再在另一个终端运行 `ros2 bag play chatter-demo`。当原来的 talker 已停止，listener 仍能收到录下的消息，就跑通了回放。
+
+参考 [Jazzy 录制与回放教程](https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html)和 [Jazzy MCAP 插件说明](https://github.com/ros2/rosbag2/blob/jazzy/rosbag2_storage_mcap/README.md)。有了包含点云或遥测数据的录包后，可在 [资源目录](../README.md#robots) 查找 LidarView 或 PlotJuggler。
+
 ## 选择前确认
 
 - **数据与硬件：** 确认关节顺序、单位、频率、相机标定和动作空间。训练与部署配置应保持一致。
