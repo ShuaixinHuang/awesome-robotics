@@ -2,6 +2,8 @@
 
 ## 2026-12-07
 
+- 收录 [shmem_buffer_backend](https://index.ros.org/p/shmem_buffer_backend/)，补充 ROS 2 Lyrical 的共享内存后端及包名变更。总数 205，机器人方向 148。核查了 ROS Index、[作者发布说明](https://discourse.openrobotics.org/t/58414/5)和仓库许可证，未安装或运行。
+
 - 收录 [rosbag2](https://github.com/ros2/rosbag2) 和 [MCAP CLI](https://mcap.dev/guides/cli)，新增 [ROS 2 Jazzy 录制、离线检查与回放实践](docs/learning-paths.md#ros2-record-replay)，并补上英文导航。总数 204，机器人方向 147。核查了 Jazzy 与 MCAP 官方文档，未运行 ROS 2 示例。
 
 ## 2026-12-06
