@@ -12,7 +12,7 @@
 
 连接代码、硬件、模型与学习资料。
 
-**205 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
+**206 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
 
 [🚀 快速开始](#quick-start) · [🧭 资源导航](#navigation) · [🆕 本期精选](#weekly) · [参与贡献](CONTRIBUTING.md) · [English quick guide](docs/start-here-en.md)
 
@@ -34,7 +34,7 @@
 
 | 方向 | 内容概览 | 条目数 |
 | :--- | :--- | ---: |
-| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 148 |
+| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 149 |
 | [🔌 嵌入式系统](#embedded) | 开发板、边缘视觉、智能硬件与 DIY 电子项目 | 14 |
 | [⚙️ 架构与操作系统](#arch-os) | RISC-V、实时操作系统与机器人运行时 | 5 |
 | [🧠 机器学习](#ml) | 视觉语言模型、推理引擎、视觉与语音工具 | 38 |
@@ -362,6 +362,7 @@
 | **RobotCAD** | drfenixion | [GitHub](https://github.com/drfenixion/freecad.robotcad) | FreeCAD 机器人设计工作台，支持机械和电子组件建模、物料清单与功耗预算，并可导出 ROS 2 软件包。[v12.11.0](https://github.com/drfenixion/freecad.robotcad/releases/tag/v12.11.0) 新增供 AI 客户端调用的 MCP 接口。[v12.11.1](https://github.com/drfenixion/freecad.robotcad/releases/tag/v12.11.1) 修复 FreeCAD 26.3 及以上版本调用 MCP 工具时的进程崩溃。LGPL 2.1。 |
 | **Robot Monitor** | PhysicalFleet | [GitHub](https://github.com/PhysicalFleet/robot_monitor) | ROS 2 实时健康监控工具，在浏览器中查看节点、话题、进程和诊断信息，并提示 QoS 不匹配、话题停更和进程资源占用异常。提供演示模式。Apache-2.0。 |
 | **shmem_buffer_backend** | dskkato | [GitHub](https://github.com/dskkato/shmem_buffer_backend) | ROS 2 的 CPU 共享内存后端，用于在同机进程间共享大尺寸 `rosidl::Buffer` 数据。[ROS Index](https://index.ros.org/p/shmem_buffer_backend/) 列出 Lyrical 软件包，新包名为 `shmem_buffer_backend`，旧包名 `shared_buffer_backend` 已弃用。Apache-2.0。 |
+| **ros2gen** | ydkishore30 | [GitHub](https://github.com/ydkishore30/ros2gen) | ROS 2 软件包构建文件同步工具，从 C++ 和 Python 节点及消息、服务、动作定义生成或更新 `CMakeLists.txt`、`package.xml` 和 `setup.py`，可在 CI 中检查文件是否同步。上游目标为 Humble 和 Jazzy。Apache-2.0。 |
 | **ros2_shm_sensor_transport** | Maik13579 | [GitHub](https://github.com/Maik13579/ros2_shm_sensor_transport) | 在同一台 Linux 主机上通过 POSIX 共享内存在 ROS 2 进程间传输图像和点云，元数据仍走 ROS 中间件。提供 C++、Python 接口和 RViz 显示插件。负载仍需要复制，慢订阅者可能丢帧。Apache-2.0。 |
 | **rosbag2** | ROS 2 社区 | [GitHub](https://github.com/ros2/rosbag2) | ROS 2 官方录制与回放工具。可按话题录制消息，用 `ros2 bag info` 核对记录内容，再回放给节点。[Jazzy 的 MCAP 存储插件](https://index.ros.org/p/rosbag2_storage_mcap/)。 |
 | **MCAP CLI** | Foxglove / MCAP 社区 | [官方文档](https://mcap.dev/guides/cli) | 直接检查本地 MCAP 文件的频道、消息数、时长与压缩信息。适合收到录包后先核对内容，再决定如何分析。 |
