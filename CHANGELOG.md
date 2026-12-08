@@ -2,6 +2,8 @@
 
 ## 2026-12-08
 
+- 收录 [ros2_openvino_toolkit](https://github.com/intel/ros2_openvino_toolkit)，补充可配置的 ROS 2 感知推理工具。总数 208，机器人方向 151。核查了[维护者公告](https://discourse.openrobotics.org/t/60730)、上游发布和许可证，未构建或运行推理流程。
+
 - 收录 [nav2_dynamic_footprint](https://github.com/DavidG-Develop/nav2_dynamic_footprint)，用于随关节运动更新 Nav2 代价地图中的机器人轮廓。总数 207，机器人方向 150。核查了[作者公告](https://discourse.openrobotics.org/t/59805)、仓库文档和许可证，未构建或运行节点。
 
 - 收录 [ros2gen](https://github.com/ydkishore30/ros2gen)，用于同步 ROS 2 软件包构建文件。总数 206，机器人方向 149。核查了[作者公告](https://discourse.openrobotics.org/t/60707)、仓库文档和许可证，未运行工具或构建 ROS 2 软件包。
