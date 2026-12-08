@@ -1,5 +1,9 @@
 # awesome-robotics 更新记录
 
+## 2026-12-08
+
+- 收录 [ros2gen](https://github.com/ydkishore30/ros2gen)，用于同步 ROS 2 软件包构建文件。总数 206，机器人方向 149。核查了[作者公告](https://discourse.openrobotics.org/t/60707)、仓库文档和许可证，未运行工具或构建 ROS 2 软件包。
+
 ## 2026-12-07
 
 - 补充 [RobotCAD v12.11.1](https://github.com/drfenixion/freecad.robotcad/releases/tag/v12.11.1) 对 FreeCAD 26.3 及以上版本的 MCP 工具调用崩溃修复。总数 205，机器人方向 148。已核查上游发布说明，未运行 FreeCAD 或 MCP 工具。
