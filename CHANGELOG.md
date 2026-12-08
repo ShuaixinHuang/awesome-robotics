@@ -2,6 +2,8 @@
 
 ## 2026-12-08
 
+- 收录 [Physical AI Rover](https://github.com/eldolor/physical-ai-rover)，补充基于 ROS 2 Humble 的室内物品搜寻原型。总数 209，机器人方向 152。核查了[作者公告](https://discourse.openrobotics.org/t/60742)、仓库文档及主项目许可证，未运行仿真或真机。
+
 - 收录 [ros2_openvino_toolkit](https://github.com/intel/ros2_openvino_toolkit)，补充可配置的 ROS 2 感知推理工具。总数 208，机器人方向 151。核查了[维护者公告](https://discourse.openrobotics.org/t/60730)、上游发布和许可证，未构建或运行推理流程。
 
 - 收录 [nav2_dynamic_footprint](https://github.com/DavidG-Develop/nav2_dynamic_footprint)，用于随关节运动更新 Nav2 代价地图中的机器人轮廓。总数 207，机器人方向 150。核查了[作者公告](https://discourse.openrobotics.org/t/59805)、仓库文档和许可证，未构建或运行节点。
