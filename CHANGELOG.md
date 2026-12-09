@@ -1,5 +1,9 @@
 # awesome-robotics 更新记录
 
+## 2026-12-09
+
+- 收录 [g1-walk-sim2sim](https://github.com/mohamedeyaad/g1-walk-sim2sim)，补充 Unitree G1 步态策略的控制延迟仿真实验。总数 210，机器人方向 153。核查了[作者公告](https://discourse.openrobotics.org/t/60745)、仓库文档和许可证，未运行仿真。
+
 ## 2026-12-08
 
 - 收录 [Physical AI Rover](https://github.com/eldolor/physical-ai-rover)，补充基于 ROS 2 Humble 的室内物品搜寻原型。总数 209，机器人方向 152。核查了[作者公告](https://discourse.openrobotics.org/t/60742)、仓库文档及主项目许可证，未运行仿真或真机。
