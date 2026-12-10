@@ -12,7 +12,7 @@
 
 连接代码、硬件、模型与学习资料。
 
-**210 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
+**211 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
 
 [🚀 快速开始](#quick-start) · [🧭 资源导航](#navigation) · [🆕 本期精选](#weekly) · [参与贡献](CONTRIBUTING.md) · [English quick guide](docs/start-here-en.md)
 
@@ -34,7 +34,7 @@
 
 | 方向 | 内容概览 | 条目数 |
 | :--- | :--- | ---: |
-| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 153 |
+| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 154 |
 | [🔌 嵌入式系统](#embedded) | 开发板、边缘视觉、智能硬件与 DIY 电子项目 | 14 |
 | [⚙️ 架构与操作系统](#arch-os) | RISC-V、实时操作系统与机器人运行时 | 5 |
 | [🧠 机器学习](#ml) | 视觉语言模型、推理引擎、视觉与语音工具 | 38 |
@@ -238,6 +238,7 @@
 | **Diffusion Policy** | Cheng Chi 等 / Stanford REAL | [GitHub](https://github.com/real-stanford/diffusion_policy) | 通过动作扩散学习视觉运动策略的官方实现，提供机器人操作策略训练与评估代码，适合作为模仿学习研究基线。 |
 | **ManyForge** | Marco Pastorio | [GitHub](https://github.com/pastoriomarco/manyforge) | 机械臂可视化编程框架，核心组件无需 ROS，可通过 ROS 2 集成，将同一程序用于仿真和真机。[v0.4.2](https://github.com/pastoriomarco/manyforge/releases/tag/v0.4.2) 提供 amd64 与 arm64 容器镜像。Apache-2.0。 |
 | **MoveIt 2** | MoveIt 社区 | [GitHub](https://github.com/moveit/moveit2) | ROS 2 机器人操作框架，整合运动规划、运动学、碰撞检测与执行接口，用于机械臂应用开发。 |
+| **Arm Planning Is Not Magic** | Autonomics Labs | [课程](https://autonomics-labs.github.io/arm-planning-is-not-magic/v2/) · [GitHub](https://github.com/autonomics-labs/arm-planning-is-not-magic) | 以仿真 UR5 为例的机械臂运动规划课程，涵盖运动学、碰撞检测、RRT 与 PRM、时间参数化和轨迹跟踪，提供交互式可视化、笔记本和练习。仓库采用 MIT 许可证。 |
 | **teleop2servo** | AGH-CEAI | [GitHub](https://github.com/AGH-CEAI/teleop2servo) | 面向 ROS 2 Humble 的 MoveIt 2 Servo 输入工具，将键盘或游戏手柄输入转换为末端速度或关节速度指令。Apache-2.0。 |
 | **batchplan-ros** | natsuku-lab | [GitHub](https://github.com/natsuku-lab/batchplan-ros) | ROS 2 批量运动规划工具，提供独立规划节点和可选的 MoveIt 插件，支持多臂逆运动学及碰撞感知规划。官方提供可在 CPU 上运行的 Panda 模拟硬件演示。Apache-2.0。 |
 | **Intrinsic OMTS** | Intrinsic | [GitHub](https://github.com/intrinsic-ai/intrinsic-omts) | 2026-09-22 宣布开源的机床上下料参考应用，集成行为树、抓取、物体位姿估计与数字孪生；可以修改工作站布局和任务流程。代码为 Apache-2.0，FoundationPose 权重另受 NVIDIA 模型许可约束。 |
