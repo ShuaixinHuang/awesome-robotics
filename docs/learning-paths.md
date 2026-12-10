@@ -34,6 +34,19 @@
 
 参考 [Jazzy 录制与回放教程](https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html)和 [Jazzy MCAP 插件说明](https://github.com/ros2/rosbag2/blob/jazzy/rosbag2_storage_mcap/README.md)。有了包含点云或遥测数据的录包后，可在 [资源目录](../README.md#robots) 查找 LidarView 或 PlotJuggler。
 
+<a id="ros2-tracing"></a>
+
+## 无硬件练习 ROS 2 追踪与回调耗时分析
+
+使用 Linux 和 ROS 2 Jazzy。每个终端都加载同一套 Jazzy 环境并使用同一个测试 ROS 域。按 [ros2_tracing 的 Jazzy 说明](https://github.com/ros2/ros2_tracing/tree/jazzy)检查 LTTng 和追踪工具是否可用，分析工具也选用对应发行版分支。
+
+1. 在第一个终端运行 `ros2 trace`，按提示启动追踪。先启动追踪，再启动节点，以便记录节点和回调的初始化事件。
+2. 在另外两个终端分别运行 `ros2 run demo_nodes_cpp listener` 和 `ros2 run demo_nodes_cpp talker`。确认 listener 收到消息，再按追踪终端的提示结束采集并记下输出目录。
+3. 使用 [tracetools_analysis 的 Jazzy 文档](https://github.com/ros-tracing/tracetools_analysis/tree/jazzy)，将实际追踪目录传给 `ros2 trace-analysis process`。按上游 Python 示例查询订阅回调耗时。能看到多次回调记录就跑通了流程；这里的耗时描述回调执行，端到端消息延迟需要另外配对事件计算。
+4. 需要比较两套配置时，保持负载和软件版本一致，并记录硬件与配置。可从 [RobotPerf 基准说明](https://github.com/robotperf/benchmarks/tree/main/benchmarks)选择接近实际任务的负载。
+
+本路线依据上游文档编写，示例尚未在本仓库运行。
+
 ## 选择前确认
 
 - **数据与硬件：** 确认关节顺序、单位、频率、相机标定和动作空间。训练与部署配置应保持一致。
