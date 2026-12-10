@@ -2,7 +2,9 @@
 
 ## 2026-12-10
 
-- 收录 [ros2_tracing](https://github.com/ros2/ros2_tracing)、[tracetools_analysis](https://github.com/ros-tracing/tracetools_analysis) 和 [RobotPerf](https://github.com/robotperf/benchmarks)，新增 [ROS 2 Jazzy 追踪与回调分析路线](docs/learning-paths.md#ros2-tracing)及英文入口。总数 214，机器人方向 157。已核查上游文档和许可证，未运行追踪或性能基准。
+- 收录 [RobotPerf](https://github.com/robotperf/benchmarks)，在 ROS 2 跟踪实践中补充基准选型与结果记录说明。总数 214，机器人方向 157。核查了上游基准目录和许可证。
+
+- 收录 [ros2_tracing](https://github.com/ros2/ros2_tracing) 和 [tracetools_analysis](https://github.com/ros-tracing/tracetools_analysis)，补充 [Jazzy 回调跟踪实践](docs/learning-paths.md#ros2-callback-tracing)与英文导航。总数 213，机器人方向 156。核查了 Jazzy 官方教程与上游文档，未运行 ROS 2 示例。
 
 - 收录 [Arm Planning Is Not Magic](https://autonomics-labs.github.io/arm-planning-is-not-magic/v2/) 交互式机械臂运动规划课程。总数 211，机器人方向 154。核查了[作者公告](https://discourse.openrobotics.org/t/60783)、课程主页和仓库许可证，未运行笔记本或仿真实验。
 

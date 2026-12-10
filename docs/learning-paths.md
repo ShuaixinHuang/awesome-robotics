@@ -34,18 +34,19 @@
 
 参考 [Jazzy 录制与回放教程](https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html)和 [Jazzy MCAP 插件说明](https://github.com/ros2/rosbag2/blob/jazzy/rosbag2_storage_mcap/README.md)。有了包含点云或遥测数据的录包后，可在 [资源目录](../README.md#robots) 查找 LidarView 或 PlotJuggler。
 
-<a id="ros2-tracing"></a>
+<a id="ros2-callback-tracing"></a>
 
-## 无硬件练习 ROS 2 追踪与回调耗时分析
+## 无硬件练习 ROS 2 回调跟踪
 
-使用 Linux 和 ROS 2 Jazzy。每个终端都加载同一套 Jazzy 环境并使用同一个测试 ROS 域。按 [ros2_tracing 的 Jazzy 说明](https://github.com/ros2/ros2_tracing/tree/jazzy)检查 LTTng 和追踪工具是否可用，分析工具也选用对应发行版分支。
+在 Linux 上准备 ROS 2 Jazzy、`ros-jazzy-demo-nodes-cpp`、`ros-jazzy-ros2trace` 和 `babeltrace`。每个终端加载同一套 Jazzy 环境并使用同一个测试用 ROS 域。
 
-1. 在第一个终端运行 `ros2 trace`，按提示启动追踪。先启动追踪，再启动节点，以便记录节点和回调的初始化事件。
-2. 在另外两个终端分别运行 `ros2 run demo_nodes_cpp listener` 和 `ros2 run demo_nodes_cpp talker`。确认 listener 收到消息，再按追踪终端的提示结束采集并记下输出目录。
-3. 使用 [tracetools_analysis 的 Jazzy 文档](https://github.com/ros-tracing/tracetools_analysis/tree/jazzy)，将实际追踪目录传给 `ros2 trace-analysis process`。按上游 Python 示例查询订阅回调耗时。能看到多次回调记录就跑通了流程；这里的耗时描述回调执行，端到端消息延迟需要另外配对事件计算。
-4. 需要比较两套配置时，保持负载和软件版本一致，并记录硬件与配置。可从 [RobotPerf 基准说明](https://github.com/robotperf/benchmarks/tree/main/benchmarks)选择接近实际任务的负载。
+1. 运行 `ros2 run tracetools status`，确认显示 `Tracing enabled`。在第一终端运行 `ros2 trace --session-name chatter-trace --list`，按提示启动跟踪。先启动跟踪，再启动节点，以便记录节点和订阅初始化事件。
+2. 在另外两个终端分别运行 `ros2 run demo_nodes_cpp talker` 和 `ros2 run demo_nodes_cpp listener`。等 listener 收到几条消息后停止节点，再回到第一终端按提示结束跟踪。
+3. 运行 `babeltrace ~/.ros/tracing/chatter-trace`，检查事件中是否有 `ros2:callback_start` 和 `ros2:callback_end`。如需统计回调耗时，安装 `ros-jazzy-tracetools-analysis`，按 [Jazzy 官方教程](https://docs.ros.org/en/jazzy/Tutorials/Advanced/ROS2-Tracing-Trace-and-Analyze.html)查看 [Jazzy 回调耗时笔记本](https://github.com/ros-tracing/tracetools_analysis/blob/jazzy/tracetools_analysis/analysis/callback_duration.ipynb)，把数据路径改为本次跟踪目录。
 
-本路线依据上游文档编写，示例尚未在本仓库运行。
+如果要比较两套计算平台或 ROS 2 配置，可从 [RobotPerf 基准目录](https://github.com/robotperf/benchmarks/tree/main/benchmarks)选择与任务相近的负载，并先核对该基准的依赖。比较时使用相同的输入和测量方式，记录硬件、软件版本和配置，方便复现结果。
+
+回调耗时反映单次回调从开始到结束的时间。排查从发布到接收的延迟时，还需要对照消息传输和执行器调度事件。
 
 ## 选择前确认
 
