@@ -12,7 +12,7 @@
 
 连接代码、硬件、模型与学习资料。
 
-**213 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
+**214 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
 
 [🚀 快速开始](#quick-start) · [🧭 资源导航](#navigation) · [🆕 本期精选](#weekly) · [参与贡献](CONTRIBUTING.md) · [English quick guide](docs/start-here-en.md)
 
@@ -34,7 +34,7 @@
 
 | 方向 | 内容概览 | 条目数 |
 | :--- | :--- | ---: |
-| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 156 |
+| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 157 |
 | [🔌 嵌入式系统](#embedded) | 开发板、边缘视觉、智能硬件与 DIY 电子项目 | 14 |
 | [⚙️ 架构与操作系统](#arch-os) | RISC-V、实时操作系统与机器人运行时 | 5 |
 | [🧠 机器学习](#ml) | 视觉语言模型、推理引擎、视觉与语音工具 | 38 |
@@ -64,12 +64,13 @@
 
 ## 🆕 本期精选 · 2026-12-10
 
-ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执行了多久，可以另外采集一份运行事件跟踪。本期新增两项工具，并给出无需机器人硬件的 Jazzy 示例。
+ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执行了多久，可以另外采集一份运行事件跟踪。需要在同一负载下比较不同配置时，可以再选择对应的性能基准。
 
 | 项目 | 用途 | 官方来源 |
 | :--- | :--- | :--- |
 | ros2_tracing | 在 Linux 上采集 ROS 2 运行事件并保存为 CTF 跟踪 | [Jazzy 分支](https://github.com/ros2/ros2_tracing/tree/jazzy) |
 | tracetools_analysis | 分析 CTF 跟踪，借助示例笔记本查看订阅回调耗时 | [Jazzy 回调耗时笔记本](https://github.com/ros-tracing/tracetools_analysis/blob/jazzy/tracetools_analysis/analysis/callback_duration.ipynb) |
+| RobotPerf | 按感知、定位、控制、操作或导航选择 ROS 2 性能基准负载 | [上游基准目录](https://github.com/robotperf/benchmarks/tree/main/benchmarks) |
 
 见 [ROS 2 运行事件跟踪实践](docs/learning-paths.md#ros2-callback-tracing)。本期核查了 Jazzy 官方文档与上游仓库，示例尚未在本仓库运行。
 
@@ -385,6 +386,7 @@ ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执�
 | **MCAP CLI** | Foxglove / MCAP 社区 | [官方文档](https://mcap.dev/guides/cli) | 直接检查本地 MCAP 文件的频道、消息数、时长与压缩信息。适合收到录包后先核对内容，再决定如何分析。 |
 | **ros2_tracing** | ROS 2 社区 | [GitHub](https://github.com/ros2/ros2_tracing) | 在 Linux 上用 `ros2 trace` 采集 ROS 2 节点、执行器和订阅回调等运行事件。可按 [Jazzy 路线](docs/learning-paths.md#ros2-callback-tracing)练习。 |
 | **tracetools_analysis** | ros-tracing 社区 | [GitHub](https://github.com/ros-tracing/tracetools_analysis) | 将 ROS 2 跟踪数据转换成可查询的数据表，并用示例笔记本分析订阅回调耗时。选择与 ROS 2 发行版匹配的分支。 |
+| **RobotPerf** | RobotPerf 社区 | [GitHub](https://github.com/robotperf/benchmarks) | 以 ROS 2 为基线的机器人性能基准套件，按感知、定位、控制、操作和导航组织工作负载，可用于比较计算平台或配置。Apache-2.0。 |
 | **pnc-diag-mcp** | VictorLiu0725 | [GitHub](https://github.com/VictorLiu0725/pnc-diag-mcp) | 只读的离线 ROS bag 检查工具，可检查 MCAP、DB3 和 ROS 1 bag 的话题频率与时间间隔。提供 Python CLI 和 MCP 接口，无需安装 ROS 2；Apache-2.0。 |
 | **PlotJuggler** | PlotJuggler 社区 | [GitHub](https://github.com/PlotJuggler/PlotJuggler) | 机器人时序数据可视化工具，可比较遥测曲线和派生序列。[4.2.0](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.0) 新增内置日志面板与状态切换视图；主仓库采用 MPL-2.0。 |
 | **ros2-snapshot** | fitzyracing1 | [GitHub](https://github.com/fitzyracing1/ros2-snapshot) | 将运行中的 ROS 2 图保存为 YAML，记录节点、话题、QoS、服务、动作和参数，可在没有 ROS 2 的环境中离线比较快照。作者在 Humble 和 Jazzy 容器中用示例节点做过 CI 验证。MIT。 |

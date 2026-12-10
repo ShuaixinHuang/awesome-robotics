@@ -44,6 +44,8 @@
 2. 在另外两个终端分别运行 `ros2 run demo_nodes_cpp talker` 和 `ros2 run demo_nodes_cpp listener`。等 listener 收到几条消息后停止节点，再回到第一终端按提示结束跟踪。
 3. 运行 `babeltrace ~/.ros/tracing/chatter-trace`，检查事件中是否有 `ros2:callback_start` 和 `ros2:callback_end`。如需统计回调耗时，安装 `ros-jazzy-tracetools-analysis`，按 [Jazzy 官方教程](https://docs.ros.org/en/jazzy/Tutorials/Advanced/ROS2-Tracing-Trace-and-Analyze.html)查看 [Jazzy 回调耗时笔记本](https://github.com/ros-tracing/tracetools_analysis/blob/jazzy/tracetools_analysis/analysis/callback_duration.ipynb)，把数据路径改为本次跟踪目录。
 
+如果要比较两套计算平台或 ROS 2 配置，可从 [RobotPerf 基准目录](https://github.com/robotperf/benchmarks/tree/main/benchmarks)选择与任务相近的负载，并先核对该基准的依赖。比较时使用相同的输入和测量方式，记录硬件、软件版本和配置，方便复现结果。
+
 回调耗时反映单次回调从开始到结束的时间。排查从发布到接收的延迟时，还需要对照消息传输和执行器调度事件。
 
 ## 选择前确认
