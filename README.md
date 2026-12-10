@@ -12,7 +12,7 @@
 
 连接代码、硬件、模型与学习资料。
 
-**214 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
+**215 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
 
 [🚀 快速开始](#quick-start) · [🧭 资源导航](#navigation) · [🆕 本期精选](#weekly) · [参与贡献](CONTRIBUTING.md) · [English quick guide](docs/start-here-en.md)
 
@@ -34,7 +34,7 @@
 
 | 方向 | 内容概览 | 条目数 |
 | :--- | :--- | ---: |
-| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 157 |
+| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 158 |
 | [🔌 嵌入式系统](#embedded) | 开发板、边缘视觉、智能硬件与 DIY 电子项目 | 14 |
 | [⚙️ 架构与操作系统](#arch-os) | RISC-V、实时操作系统与机器人运行时 | 5 |
 | [🧠 机器学习](#ml) | 视觉语言模型、推理引擎、视觉与语音工具 | 38 |
@@ -302,6 +302,7 @@ ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执�
 | **InternNav** | 上海人工智能实验室（InternRobotics） | [GitHub](https://github.com/InternRobotics/InternNav) | 具身导航工具箱，基于 PyTorch、Habitat 与 Isaac Sim，提供视觉语言导航模型、训练和评测入口。 |
 | **LidarView** | Kitware | [源代码](https://gitlab.kitware.com/LidarView/lidarview) | 基于 ParaView 的激光雷达数据可视化工具。5.3 增加 ROS 2 实时点云接入和 MCAP 读取，可查看点云、图像以及里程计或 IMU 等数据。[发布说明](https://www.kitware.com/lidarview-5-3-now-connected-to-ros2/)。 |
 | **CIO-LIO** | Cionix90 | [GitHub](https://github.com/Cionix90/cio_lio) | ROS 2 激光雷达惯性里程计，将扫描匹配到局部体素地图，并逐帧发布位姿协方差，便于识别走廊等场景中约束较弱的方向。提供 C++ 和 Python 接口。Apache-2.0。 |
+| **OpenCVDataflowGUI** | votecoffee | [GitHub](https://github.com/votecoffee/OpenCVDataflowGUI) | 通过可视化数据流搭建图像与点云处理流程。可选的 [ROS 2 Lyrical 集成](https://github.com/votecoffee/OpenCVDataflowGUI/blob/main/docs/ros2.md) 提供图像、点云和数据处理模块，需要单独配置 ROS Python 运行环境。项目仍在开发中，主项目采用 MIT 许可证。 |
 | **ros2_openvino_toolkit** | Intel | [GitHub](https://github.com/intel/ros2_openvino_toolkit) | ROS 2 感知工具包，通过 YAML 配置目标检测、分割和关键点估计等推理流程，支持 Intel CPU、GPU 和 NPU，并可输出到 ROS 话题或 RViz。OpenVINO 2026.5.0 提供 Humble、Jazzy 和 Lyrical 发布。Apache-2.0。 |
 | **Nav2** | ROS Navigation 社区 | [GitHub](https://github.com/ros-navigation/navigation2) | ROS 2 移动机器人导航框架，提供路径规划、控制、代价地图和行为树等组件，可与定位及建图系统集成。可从 [Jazzy 仿真入门](https://docs.nav2.org/jazzy/getting_started/index.html) 开始。 |
 | **NavRl** | ahmedsleem109 | [GitHub](https://github.com/ahmedsleem109/NavRl) | 基于强化学习的多机器人通行协调实验项目。每台机器人在 Nav2 与底盘之间独立决定通行、让行或后退。提供预训练策略和 CPU 演示，作者公布了 Gazebo 仿真结果。Apache-2.0。 |
