@@ -12,7 +12,7 @@
 
 连接代码、硬件、模型与学习资料。
 
-**211 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
+**213 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
 
 [🚀 快速开始](#quick-start) · [🧭 资源导航](#navigation) · [🆕 本期精选](#weekly) · [参与贡献](CONTRIBUTING.md) · [English quick guide](docs/start-here-en.md)
 
@@ -34,7 +34,7 @@
 
 | 方向 | 内容概览 | 条目数 |
 | :--- | :--- | ---: |
-| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 154 |
+| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 156 |
 | [🔌 嵌入式系统](#embedded) | 开发板、边缘视觉、智能硬件与 DIY 电子项目 | 14 |
 | [⚙️ 架构与操作系统](#arch-os) | RISC-V、实时操作系统与机器人运行时 | 5 |
 | [🧠 机器学习](#ml) | 视觉语言模型、推理引擎、视觉与语音工具 | 38 |
@@ -53,6 +53,7 @@
 | 研究运动控制 | [人形与足式机器人](#legged) | 强化学习、全身控制和硬件资料 |
 | 无硬件学习 ROS 2 移动导航 | [Gazebo、Nav2 实践路线](docs/learning-paths.md#ros2-navigation) | 仿真、定位、路径规划和目标点导航 |
 | 无硬件练习 ROS 2 录包与回放 | [rosbag2、MCAP 实践路线](docs/learning-paths.md#ros2-record-replay) | 话题录制、离线检查和回放 |
+| 排查 ROS 2 回调时序 | [Jazzy 运行事件跟踪](docs/learning-paths.md#ros2-callback-tracing) | 采集运行事件并检查订阅回调耗时 |
 | 构建仿真与采集流程 | [仿真、数据集与遥操作](#simulation) | 仿真器、数据采集与遥操作 |
 
 [↑ 返回顶部](#top)
@@ -61,7 +62,21 @@
 
 <a id="weekly"></a>
 
-## 🆕 本期精选 · 2026-12-07
+## 🆕 本期精选 · 2026-12-10
+
+ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执行了多久，可以另外采集一份运行事件跟踪。本期新增两项工具，并给出无需机器人硬件的 Jazzy 示例。
+
+| 项目 | 用途 | 官方来源 |
+| :--- | :--- | :--- |
+| ros2_tracing | 在 Linux 上采集 ROS 2 运行事件并保存为 CTF 跟踪 | [Jazzy 分支](https://github.com/ros2/ros2_tracing/tree/jazzy) |
+| tracetools_analysis | 分析 CTF 跟踪，借助示例笔记本查看订阅回调耗时 | [Jazzy 回调耗时笔记本](https://github.com/ros-tracing/tracetools_analysis/blob/jazzy/tracetools_analysis/analysis/callback_duration.ipynb) |
+
+见 [ROS 2 运行事件跟踪实践](docs/learning-paths.md#ros2-callback-tracing)。本期核查了 Jazzy 官方文档与上游仓库，示例尚未在本仓库运行。
+
+<details>
+<summary>查看历史精选</summary>
+
+### 历史精选 · 2026-12-07
 
 本期补齐 ROS 2 从录包到复盘的入口。用 Jazzy 自带的示例节点产生 `/chatter` 消息，录成 MCAP，检查消息数量，再回放给订阅节点。可以先跑通这条路线，再处理仿真或实际采集的日志。
 
@@ -71,9 +86,6 @@
 | MCAP CLI | 新增本地检查 MCAP 文件的入口，可查看时长、频道和消息数 | [MCAP CLI 指南](https://mcap.dev/guides/cli) |
 
 见 [ROS 2 录制与回放实践](docs/learning-paths.md#ros2-record-replay)。本期新增收录依据官方文档，示例尚未在本仓库运行。
-
-<details>
-<summary>查看历史精选</summary>
 
 ### 历史精选 · 2026-11-22
 
@@ -371,6 +383,8 @@
 | **ros2_shm_sensor_transport** | Maik13579 | [GitHub](https://github.com/Maik13579/ros2_shm_sensor_transport) | 在同一台 Linux 主机上通过 POSIX 共享内存在 ROS 2 进程间传输图像和点云，元数据仍走 ROS 中间件。提供 C++、Python 接口和 RViz 显示插件。负载仍需要复制，慢订阅者可能丢帧。Apache-2.0。 |
 | **rosbag2** | ROS 2 社区 | [GitHub](https://github.com/ros2/rosbag2) | ROS 2 官方录制与回放工具。可按话题录制消息，用 `ros2 bag info` 核对记录内容，再回放给节点。[Jazzy 的 MCAP 存储插件](https://index.ros.org/p/rosbag2_storage_mcap/)。 |
 | **MCAP CLI** | Foxglove / MCAP 社区 | [官方文档](https://mcap.dev/guides/cli) | 直接检查本地 MCAP 文件的频道、消息数、时长与压缩信息。适合收到录包后先核对内容，再决定如何分析。 |
+| **ros2_tracing** | ROS 2 社区 | [GitHub](https://github.com/ros2/ros2_tracing) | 在 Linux 上用 `ros2 trace` 采集 ROS 2 节点、执行器和订阅回调等运行事件。可按 [Jazzy 路线](docs/learning-paths.md#ros2-callback-tracing)练习。 |
+| **tracetools_analysis** | ros-tracing 社区 | [GitHub](https://github.com/ros-tracing/tracetools_analysis) | 将 ROS 2 跟踪数据转换成可查询的数据表，并用示例笔记本分析订阅回调耗时。选择与 ROS 2 发行版匹配的分支。 |
 | **pnc-diag-mcp** | VictorLiu0725 | [GitHub](https://github.com/VictorLiu0725/pnc-diag-mcp) | 只读的离线 ROS bag 检查工具，可检查 MCAP、DB3 和 ROS 1 bag 的话题频率与时间间隔。提供 Python CLI 和 MCP 接口，无需安装 ROS 2；Apache-2.0。 |
 | **PlotJuggler** | PlotJuggler 社区 | [GitHub](https://github.com/PlotJuggler/PlotJuggler) | 机器人时序数据可视化工具，可比较遥测曲线和派生序列。[4.2.0](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.0) 新增内置日志面板与状态切换视图；主仓库采用 MPL-2.0。 |
 | **ros2-snapshot** | fitzyracing1 | [GitHub](https://github.com/fitzyracing1/ros2-snapshot) | 将运行中的 ROS 2 图保存为 YAML，记录节点、话题、QoS、服务、动作和参数，可在没有 ROS 2 的环境中离线比较快照。作者在 Humble 和 Jazzy 容器中用示例节点做过 CI 验证。MIT。 |

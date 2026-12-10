@@ -34,6 +34,18 @@
 
 参考 [Jazzy 录制与回放教程](https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html)和 [Jazzy MCAP 插件说明](https://github.com/ros2/rosbag2/blob/jazzy/rosbag2_storage_mcap/README.md)。有了包含点云或遥测数据的录包后，可在 [资源目录](../README.md#robots) 查找 LidarView 或 PlotJuggler。
 
+<a id="ros2-callback-tracing"></a>
+
+## 无硬件练习 ROS 2 回调跟踪
+
+在 Linux 上准备 ROS 2 Jazzy、`ros-jazzy-demo-nodes-cpp`、`ros-jazzy-ros2trace` 和 `babeltrace`。每个终端加载同一套 Jazzy 环境并使用同一个测试用 ROS 域。
+
+1. 运行 `ros2 run tracetools status`，确认显示 `Tracing enabled`。在第一终端运行 `ros2 trace --session-name chatter-trace --list`，按提示启动跟踪。先启动跟踪，再启动节点，以便记录节点和订阅初始化事件。
+2. 在另外两个终端分别运行 `ros2 run demo_nodes_cpp talker` 和 `ros2 run demo_nodes_cpp listener`。等 listener 收到几条消息后停止节点，再回到第一终端按提示结束跟踪。
+3. 运行 `babeltrace ~/.ros/tracing/chatter-trace`，检查事件中是否有 `ros2:callback_start` 和 `ros2:callback_end`。如需统计回调耗时，安装 `ros-jazzy-tracetools-analysis`，按 [Jazzy 官方教程](https://docs.ros.org/en/jazzy/Tutorials/Advanced/ROS2-Tracing-Trace-and-Analyze.html)查看 [Jazzy 回调耗时笔记本](https://github.com/ros-tracing/tracetools_analysis/blob/jazzy/tracetools_analysis/analysis/callback_duration.ipynb)，把数据路径改为本次跟踪目录。
+
+回调耗时反映单次回调从开始到结束的时间。排查从发布到接收的延迟时，还需要对照消息传输和执行器调度事件。
+
 ## 选择前确认
 
 - **数据与硬件：** 确认关节顺序、单位、频率、相机标定和动作空间。训练与部署配置应保持一致。
