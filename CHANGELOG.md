@@ -1,5 +1,9 @@
 # awesome-robotics 更新记录
 
+## 2026-12-10
+
+- 收录 [Arm Planning Is Not Magic](https://autonomics-labs.github.io/arm-planning-is-not-magic/v2/) 交互式机械臂运动规划课程。总数 211，机器人方向 154。核查了[作者公告](https://discourse.openrobotics.org/t/60783)、课程主页和仓库许可证，未运行笔记本或仿真实验。
+
 ## 2026-12-09
 
 - 收录 [g1-walk-sim2sim](https://github.com/mohamedeyaad/g1-walk-sim2sim)，补充 Unitree G1 步态策略的控制延迟仿真实验。总数 210，机器人方向 153。核查了[作者公告](https://discourse.openrobotics.org/t/60745)、仓库文档和许可证，未运行仿真。
