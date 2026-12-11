@@ -12,7 +12,7 @@
 
 连接代码、硬件、模型与学习资料。
 
-**218 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
+**219 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
 
 [🚀 快速开始](#quick-start) · [🧭 资源导航](#navigation) · [🆕 本期精选](#weekly) · [参与贡献](CONTRIBUTING.md) · [English quick guide](docs/start-here-en.md)
 
@@ -34,7 +34,7 @@
 
 | 方向 | 内容概览 | 条目数 |
 | :--- | :--- | ---: |
-| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 161 |
+| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 162 |
 | [🔌 嵌入式系统](#embedded) | 开发板、边缘视觉、智能硬件与 DIY 电子项目 | 14 |
 | [⚙️ 架构与操作系统](#arch-os) | RISC-V、实时操作系统与机器人运行时 | 5 |
 | [🧠 机器学习](#ml) | 视觉语言模型、推理引擎、视觉与语音工具 | 38 |
@@ -295,6 +295,7 @@ ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执�
 | **VINS-Mono** | 香港科技大学 | [GitHub](https://github.com/HKUST-Aerial-Robotics/VINS-Mono) | 鲁棒通用的单目视觉惯性状态估计器，VIO/SLAM领域经典项目。 |
 | **VINS-Fusion** | 香港科技大学 | [GitHub](https://github.com/HKUST-Aerial-Robotics/VINS-Fusion) | 基于优化的多传感器状态估计器，支持单/双目相机+IMU融合。 |
 | **LIO-SAM** | TixiaoShan | [GitHub](https://github.com/TixiaoShan/LIO-SAM) | 紧耦合激光惯性里程计（通过平滑和建图），被广泛引用的LiDAR SLAM方案。 |
+| **StrataSLAM** | EasyNavigation | [GitHub](https://github.com/EasyNavigation/StrataSLAM) | 面向 ROS 2 Jazzy 和 Lyrical 的多楼层 SLAM。按楼层生成子地图，再离线融合成全局地图。上游提供双层建筑仿真 rosbag 建图教程。Apache-2.0。 |
 | **FAST_LIO** | 港大MARS实验室 | [GitHub](https://github.com/hku-mars/FAST_LIO) | 计算高效且鲁棒的LiDAR惯性里程计，港大MARS实验室代表作。 |
 | **FAST-LIVO2** | 港大MARS实验室 | [GitHub](https://github.com/hku-mars/FAST-LIVO2) | 快速、直接的LiDAR-惯性-视觉里程计，多传感器紧耦合方案。 |
 | **R3LIVE** | 港大MARS实验室 | [GitHub](https://github.com/hku-mars/r3live) | 鲁棒、实时的RGB彩色LiDAR-惯性-视觉紧耦合状态估计与建图。 |

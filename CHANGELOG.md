@@ -2,6 +2,8 @@
 
 ## 2026-12-11
 
+- 收录 [StrataSLAM](https://github.com/EasyNavigation/StrataSLAM)，补充 ROS 2 多楼层建图资源。总数 219，机器人方向 162。核查了上游文档、许可证和 [v0.6.0 发布说明](https://github.com/EasyNavigation/StrataSLAM/releases/tag/v0.6.0)，未运行 ROS 2 或仿真建图。
+
 - 收录 [plugged-in](https://github.com/Yadunund/plugged-in)，补充 UR5e 视觉引导插接的仿真参考。总数 218，机器人方向 161。核查了上游文档和许可证，未运行仿真或复测成绩。
 
 - 收录 [tf2_shm](https://github.com/Maik13579/tf2_shm)，用于在同一 Linux 主机上共享 ROS 2 坐标变换历史。总数 217，机器人方向 160。核查了[作者公告](https://discourse.openrobotics.org/t/60848)、仓库文档和许可证，未运行节点或复测基准。
