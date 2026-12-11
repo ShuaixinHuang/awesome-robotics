@@ -2,6 +2,8 @@
 
 ## 2026-12-11
 
+- 收录 [tf2_shm](https://github.com/Maik13579/tf2_shm)，用于在同一 Linux 主机上共享 ROS 2 坐标变换历史。总数 217，机器人方向 160。核查了[作者公告](https://discourse.openrobotics.org/t/60848)、仓库文档和许可证，未运行节点或复测基准。
+
 - 根据 [社区投稿 #57](https://github.com/ShuaixinHuang/awesome-robotics/issues/57) 收录 [具身中国](https://embodiedcn.com/) 人形机器人目录及其法语、西语入口。总数 216，机器人方向 159。核查了三站主页，并抽查 Unitree G1 型号页的厂商来源链接。
 
 ## 2026-12-10
