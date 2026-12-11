@@ -1,5 +1,9 @@
 # awesome-robotics 更新记录
 
+## 2026-12-11
+
+- 根据 [社区投稿 #57](https://github.com/ShuaixinHuang/awesome-robotics/issues/57) 收录 [具身中国](https://embodiedcn.com/) 人形机器人目录及其法语、西语入口。总数 216，机器人方向 159。核查了三站主页，并抽查 Unitree G1 型号页的厂商来源链接。
+
 ## 2026-12-10
 
 - 收录 [OpenCVDataflowGUI](https://github.com/votecoffee/OpenCVDataflowGUI)，补充带可选 ROS 2 Lyrical 集成的可视化感知工具。总数 215，机器人方向 158。核查了[作者公告](https://discourse.openrobotics.org/t/60801)、仓库文档和主项目许可证，未运行界面或 ROS 2 集成。
