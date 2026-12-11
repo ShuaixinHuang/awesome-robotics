@@ -12,7 +12,7 @@
 
 连接代码、硬件、模型与学习资料。
 
-**216 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
+**217 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
 
 [🚀 快速开始](#quick-start) · [🧭 资源导航](#navigation) · [🆕 本期精选](#weekly) · [参与贡献](CONTRIBUTING.md) · [English quick guide](docs/start-here-en.md)
 
@@ -34,7 +34,7 @@
 
 | 方向 | 内容概览 | 条目数 |
 | :--- | :--- | ---: |
-| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 159 |
+| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 160 |
 | [🔌 嵌入式系统](#embedded) | 开发板、边缘视觉、智能硬件与 DIY 电子项目 | 14 |
 | [⚙️ 架构与操作系统](#arch-os) | RISC-V、实时操作系统与机器人运行时 | 5 |
 | [🧠 机器学习](#ml) | 视觉语言模型、推理引擎、视觉与语音工具 | 38 |
@@ -379,6 +379,7 @@ ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执�
 | **Kinetifact** | f-drakeland | [GitHub](https://github.com/f-drakeland/kinetifact) | 将 URDF 机器人描述转换为 GLB，并用 glTF 的 KHR_interactivity 扩展保存关节行为。v0.1.0 支持带限位的旋转关节和移动关节。Apache-2.0。 |
 | **RobotCAD** | drfenixion | [GitHub](https://github.com/drfenixion/freecad.robotcad) | FreeCAD 机器人设计工作台，支持机械和电子组件建模、物料清单与功耗预算，并可导出 ROS 2 软件包。[v12.11.0](https://github.com/drfenixion/freecad.robotcad/releases/tag/v12.11.0) 新增供 AI 客户端调用的 MCP 接口。[v12.11.1](https://github.com/drfenixion/freecad.robotcad/releases/tag/v12.11.1) 修复 FreeCAD 26.3 及以上版本调用 MCP 工具时的进程崩溃。LGPL 2.1。 |
 | **Robot Monitor** | PhysicalFleet | [GitHub](https://github.com/PhysicalFleet/robot_monitor) | ROS 2 实时健康监控工具，在浏览器中查看节点、话题、进程和诊断信息，并提示 QoS 不匹配、话题停更和进程资源占用异常。提供演示模式。Apache-2.0。 |
+| **tf2_shm** | Maik13579 | [GitHub](https://github.com/Maik13579/tf2_shm) | 在同一 Linux 主机上共享 ROS 2 坐标变换历史。监听器接收 TF 消息，C++ 和 Python 客户端直接读取共享内存。动态变换须按各子坐标系的时间戳顺序发布。Apache-2.0。 |
 | **shmem_buffer_backend** | dskkato | [GitHub](https://github.com/dskkato/shmem_buffer_backend) | ROS 2 的 CPU 共享内存后端，用于在同机进程间共享大尺寸 `rosidl::Buffer` 数据。[ROS Index](https://index.ros.org/p/shmem_buffer_backend/) 列出 Lyrical 软件包，新包名为 `shmem_buffer_backend`，旧包名 `shared_buffer_backend` 已弃用。Apache-2.0。 |
 | **ros2gen** | ydkishore30 | [GitHub](https://github.com/ydkishore30/ros2gen) | ROS 2 软件包构建文件同步工具，从 C++ 和 Python 节点及消息、服务、动作定义生成或更新 `CMakeLists.txt`、`package.xml` 和 `setup.py`，可在 CI 中检查文件是否同步。上游目标为 Humble 和 Jazzy。Apache-2.0。 |
 | **nav2_dynamic_footprint** | DavidG-Develop | [GitHub](https://github.com/DavidG-Develop/nav2_dynamic_footprint) | ROS 2 组件和独立节点，根据 URDF 碰撞几何与 TF 计算平面凸包，随关节运动更新 Nav2 代价地图中的机器人轮廓。Apache-2.0。 |
