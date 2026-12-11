@@ -12,7 +12,7 @@
 
 连接代码、硬件、模型与学习资料。
 
-**217 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
+**218 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
 
 [🚀 快速开始](#quick-start) · [🧭 资源导航](#navigation) · [🆕 本期精选](#weekly) · [参与贡献](CONTRIBUTING.md) · [English quick guide](docs/start-here-en.md)
 
@@ -34,7 +34,7 @@
 
 | 方向 | 内容概览 | 条目数 |
 | :--- | :--- | ---: |
-| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 160 |
+| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 161 |
 | [🔌 嵌入式系统](#embedded) | 开发板、边缘视觉、智能硬件与 DIY 电子项目 | 14 |
 | [⚙️ 架构与操作系统](#arch-os) | RISC-V、实时操作系统与机器人运行时 | 5 |
 | [🧠 机器学习](#ml) | 视觉语言模型、推理引擎、视觉与语音工具 | 38 |
@@ -251,6 +251,7 @@ ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执�
 | **ACT** | Tony Z. Zhao 等 | [GitHub](https://github.com/tonyzhaozh/act) | Action Chunking with Transformers 的官方实现，包含双臂操作仿真任务、训练与评估代码；真机使用需配合 ALOHA。 |
 | **Diffusion Policy** | Cheng Chi 等 / Stanford REAL | [GitHub](https://github.com/real-stanford/diffusion_policy) | 通过动作扩散学习视觉运动策略的官方实现，提供机器人操作策略训练与评估代码，适合作为模仿学习研究基线。 |
 | **ManyForge** | Marco Pastorio | [GitHub](https://github.com/pastoriomarco/manyforge) | 机械臂可视化编程框架，核心组件无需 ROS，可通过 ROS 2 集成，将同一程序用于仿真和真机。[v0.4.2](https://github.com/pastoriomarco/manyforge/releases/tag/v0.4.2) 提供 amd64 与 arm64 容器镜像。Apache-2.0。 |
+| **plugged-in** | Yadunund | [GitHub](https://github.com/Yadunund/plugged-in) | AI for Industry Challenge 的 UR5e 插接策略，使用腕部相机定位接口并通过阻抗控制插入 SFP 或 SC 插头。上游提供 Gazebo 评估说明。Apache-2.0。 |
 | **MoveIt 2** | MoveIt 社区 | [GitHub](https://github.com/moveit/moveit2) | ROS 2 机器人操作框架，整合运动规划、运动学、碰撞检测与执行接口，用于机械臂应用开发。 |
 | **Arm Planning Is Not Magic** | Autonomics Labs | [课程](https://autonomics-labs.github.io/arm-planning-is-not-magic/v2/) · [GitHub](https://github.com/autonomics-labs/arm-planning-is-not-magic) | 以仿真 UR5 为例的机械臂运动规划课程，涵盖运动学、碰撞检测、RRT 与 PRM、时间参数化和轨迹跟踪，提供交互式可视化、笔记本和练习。仓库采用 MIT 许可证。 |
 | **teleop2servo** | AGH-CEAI | [GitHub](https://github.com/AGH-CEAI/teleop2servo) | 面向 ROS 2 Humble 的 MoveIt 2 Servo 输入工具，将键盘或游戏手柄输入转换为末端速度或关节速度指令。Apache-2.0。 |
