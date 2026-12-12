@@ -1,5 +1,9 @@
 # awesome-robotics 更新记录
 
+## 2026-12-12
+
+- 收录 [ROBOTIS Hand](https://github.com/ROBOTIS-GIT/robotis_hand)，补充灵巧手的 ROS 2 软件包和 MuJoCo 模型。总数 220，机器人方向 163。核查了官方文档、许可证和 [1.1.0 发布说明](https://github.com/ROBOTIS-GIT/robotis_hand/releases/tag/1.1.0)，未运行 ROS 2、仿真或真机。
+
 ## 2026-12-11
 
 - 收录 [StrataSLAM](https://github.com/EasyNavigation/StrataSLAM)，补充 ROS 2 多楼层建图资源。总数 219，机器人方向 162。核查了上游文档、许可证和 [v0.6.0 发布说明](https://github.com/EasyNavigation/StrataSLAM/releases/tag/v0.6.0)，未运行 ROS 2 或仿真建图。
