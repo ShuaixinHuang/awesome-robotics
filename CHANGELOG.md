@@ -2,6 +2,8 @@
 
 ## 2026-12-13
 
+- 收录 [botsim](https://github.com/radevgit/botsim)，补充仓储移动机器人车队调度与交通仿真资源。总数 221，机器人方向 164。核查了[作者公告](https://discourse.openrobotics.org/t/60896)、仓库文档、MIT 许可证和 [v0.2.0 发布页](https://github.com/radevgit/botsim/releases/tag/v0.2.0)，未运行仿真或验证协议互操作性。
+
 - 为已有 Nav2 条目补充 Lyrical 1.5.4 的 API 迁移说明。核查了[正式发布](https://github.com/ros-navigation/navigation2/releases/tag/1.5.4)和[维护者公告](https://discourse.openrobotics.org/t/60876)，未运行导航或验证二进制安装。总数 220，机器人方向 163。
 
 ## 2026-12-12

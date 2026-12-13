@@ -12,7 +12,7 @@
 
 连接代码、硬件、模型与学习资料。
 
-**220 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
+**221 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
 
 [🚀 快速开始](#quick-start) · [🧭 资源导航](#navigation) · [🆕 本期精选](#weekly) · [参与贡献](CONTRIBUTING.md) · [English quick guide](docs/start-here-en.md)
 
@@ -34,7 +34,7 @@
 
 | 方向 | 内容概览 | 条目数 |
 | :--- | :--- | ---: |
-| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 163 |
+| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 164 |
 | [🔌 嵌入式系统](#embedded) | 开发板、边缘视觉、智能硬件与 DIY 电子项目 | 14 |
 | [⚙️ 架构与操作系统](#arch-os) | RISC-V、实时操作系统与机器人运行时 | 5 |
 | [🧠 机器学习](#ml) | 视觉语言模型、推理引擎、视觉与语音工具 | 38 |
@@ -321,6 +321,7 @@ ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执�
 | **Primvaria** | drscaon | [GitHub](https://github.com/drscaon/primvaria) | 机器人操作仿真的 OpenUSD 资产生成器，可生成线缆、紧固件、织物和颗粒材料，并随资产记录采样得到的尺寸和物理参数。提供 MuJoCo 与 Newton 适配层。MIT。 |
 | **Gazebo Sim** | Open Robotics / Gazebo 社区 | [GitHub](https://github.com/gazebosim/gz-sim) | 机器人仿真器，提供物理、传感器和场景建模，可用于仿真移动机器人。ROS 2 版本搭配见[安装指南](https://gazebosim.org/docs/latest/ros_installation/)。Ionic 已于 2026 年 12 月停止维护，Gazebo 团队建议迁移至与 ROS 2 Lyrical 搭配的 Jetty LTS。[官方公告](https://discourse.openrobotics.org/t/60556) · Apache-2.0。 |
 | **ros_gz** | Open Robotics / Gazebo 社区 | [GitHub](https://github.com/gazebosim/ros_gz) | ROS 与 Gazebo 的集成工具，包含消息桥接、仿真启动与模型生成等软件包；Apache-2.0。 |
+| **botsim** | radevgit | [GitHub](https://github.com/radevgit/botsim) | 仓储移动机器人车队仿真器，支持任务调度、交通控制、充电和 LIF 布局，可无界面运行并回放。VDA 5050 3.0.1 消息支持由库提供，无 MQTT 传输。MIT。 |
 | **Genesis** | Genesis-Embodied-AI | [GitHub](https://github.com/Genesis-Embodied-AI/genesis-world) | 面向机器人与具身智能学习的物理仿真平台，提供 Python 接口和多种物理求解器。 |
 | **AgiBot-World** | OpenDriveLab (上海AI实验室) | [GitHub](https://github.com/OpenDriveLab/AgiBot-World) | IROS 2025最佳论文候选，面向可扩展和智能具身系统的大规模操控平台。 |
 | **EmbodiedGen生成式3D世界引擎** | 地平线机器人 (Horizon Robotics) | [GitHub](https://github.com/HorizonRobotics/EmbodiedGen) | 面向具身智能的生成式3D世界引擎，将文本、图像编译为物理合理、可直接仿真的3D资产与场景，支持Isaac/MuJoCo/SAPIEN/Genesis等。 |
