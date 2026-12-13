@@ -308,7 +308,7 @@ ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执�
 | **CIO-LIO** | Cionix90 | [GitHub](https://github.com/Cionix90/cio_lio) | ROS 2 激光雷达惯性里程计，将扫描匹配到局部体素地图，并逐帧发布位姿协方差，便于识别走廊等场景中约束较弱的方向。提供 C++ 和 Python 接口。Apache-2.0。 |
 | **OpenCVDataflowGUI** | votecoffee | [GitHub](https://github.com/votecoffee/OpenCVDataflowGUI) | 通过可视化数据流搭建图像与点云处理流程。可选的 [ROS 2 Lyrical 集成](https://github.com/votecoffee/OpenCVDataflowGUI/blob/main/docs/ros2.md) 提供图像、点云和数据处理模块，需要单独配置 ROS Python 运行环境。项目仍在开发中，主项目采用 MIT 许可证。 |
 | **ros2_openvino_toolkit** | Intel | [GitHub](https://github.com/intel/ros2_openvino_toolkit) | ROS 2 感知工具包，通过 YAML 配置目标检测、分割和关键点估计等推理流程，支持 Intel CPU、GPU 和 NPU，并可输出到 ROS 话题或 RViz。OpenVINO 2026.5.0 提供 Humble、Jazzy 和 Lyrical 发布。Apache-2.0。 |
-| **Nav2** | ROS Navigation 社区 | [GitHub](https://github.com/ros-navigation/navigation2) | ROS 2 移动机器人导航框架，提供路径规划、控制、代价地图和行为树等组件，可与定位及建图系统集成。可从 [Jazzy 仿真入门](https://docs.nav2.org/jazzy/getting_started/index.html) 开始。 |
+| **Nav2** | ROS Navigation 社区 | [GitHub](https://github.com/ros-navigation/navigation2) | ROS 2 移动机器人导航框架，提供路径规划、控制、代价地图和行为树等组件，可与定位及建图系统集成。可从 [Jazzy 仿真入门](https://docs.nav2.org/jazzy/getting_started/index.html) 开始。 [Lyrical 1.5.4](https://github.com/ros-navigation/navigation2/releases/tag/1.5.4) 移除了 Simple Action Server 的目标接收回调参数，以修复切换行为树时的抢占问题。使用该参数的自定义任务服务器需更新构造调用。 |
 | **NavRl** | ahmedsleem109 | [GitHub](https://github.com/ahmedsleem109/NavRl) | 基于强化学习的多机器人通行协调实验项目。每台机器人在 Nav2 与底盘之间独立决定通行、让行或后退。提供预训练策略和 CPU 演示，作者公布了 Gazebo 仿真结果。Apache-2.0。 |
 | **DWARL** | Nobleo Technology | [GitHub](https://github.com/nobleo/dwarl) | 面向差速移动机器人的实验性 Nav2 局部控制器。在 MuJoCo 中训练策略，可在 MuJoCo 或 Gazebo 中评估，再以 ONNX 部署。需自行训练，无预训练导航策略。Apache-2.0。详见[官方文档](https://nobleo.github.io/dwarl/)。 |
 

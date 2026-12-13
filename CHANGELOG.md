@@ -1,5 +1,9 @@
 # awesome-robotics 更新记录
 
+## 2026-12-13
+
+- 为已有 Nav2 条目补充 Lyrical 1.5.4 的 API 迁移说明。核查了[正式发布](https://github.com/ros-navigation/navigation2/releases/tag/1.5.4)和[维护者公告](https://discourse.openrobotics.org/t/60876)，未运行导航或验证二进制安装。总数 220，机器人方向 163。
+
 ## 2026-12-12
 
 - 收录 [ROBOTIS Hand](https://github.com/ROBOTIS-GIT/robotis_hand)，补充灵巧手的 ROS 2 软件包和 MuJoCo 模型。总数 220，机器人方向 163。核查了官方文档、许可证和 [1.1.0 发布说明](https://github.com/ROBOTIS-GIT/robotis_hand/releases/tag/1.1.0)，未运行 ROS 2、仿真或真机。
