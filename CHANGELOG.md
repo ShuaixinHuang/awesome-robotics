@@ -1,5 +1,9 @@
 # awesome-robotics 更新记录
 
+## 2026-12-14
+
+- 收录 [bagwatch](https://github.com/subhapradeep/bagwatch) 和 [ufca_ik_moveit](https://github.com/wanweiwei07/ufca_ik_moveit)，补充 ROS 2 MCAP 离线审计和 MoveIt 2 逆运动学资源。总数 223，机器人方向 166。核查了双方仓库文档、MIT 许可证及作者公告（[bagwatch](https://discourse.openrobotics.org/t/60924)、[ufca_ik_moveit](https://discourse.openrobotics.org/t/60927)），未运行工具、插件或复测性能。
+
 ## 2026-12-13
 
 - 收录 [botsim](https://github.com/radevgit/botsim)，补充仓储移动机器人车队调度与交通仿真资源。总数 221，机器人方向 164。核查了[作者公告](https://discourse.openrobotics.org/t/60896)、仓库文档、MIT 许可证和 [v0.2.0 发布页](https://github.com/radevgit/botsim/releases/tag/v0.2.0)，未运行仿真或验证协议互操作性。
