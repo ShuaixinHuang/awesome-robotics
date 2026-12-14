@@ -12,7 +12,7 @@
 
 连接代码、硬件、模型与学习资料。
 
-**221 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
+**223 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
 
 [🚀 快速开始](#quick-start) · [🧭 资源导航](#navigation) · [🆕 本期精选](#weekly) · [参与贡献](CONTRIBUTING.md) · [English quick guide](docs/start-here-en.md)
 
@@ -34,7 +34,7 @@
 
 | 方向 | 内容概览 | 条目数 |
 | :--- | :--- | ---: |
-| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 164 |
+| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 166 |
 | [🔌 嵌入式系统](#embedded) | 开发板、边缘视觉、智能硬件与 DIY 电子项目 | 14 |
 | [⚙️ 架构与操作系统](#arch-os) | RISC-V、实时操作系统与机器人运行时 | 5 |
 | [🧠 机器学习](#ml) | 视觉语言模型、推理引擎、视觉与语音工具 | 38 |
@@ -252,6 +252,7 @@ ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执�
 | **Diffusion Policy** | Cheng Chi 等 / Stanford REAL | [GitHub](https://github.com/real-stanford/diffusion_policy) | 通过动作扩散学习视觉运动策略的官方实现，提供机器人操作策略训练与评估代码，适合作为模仿学习研究基线。 |
 | **ManyForge** | Marco Pastorio | [GitHub](https://github.com/pastoriomarco/manyforge) | 机械臂可视化编程框架，核心组件无需 ROS，可通过 ROS 2 集成，将同一程序用于仿真和真机。[v0.4.2](https://github.com/pastoriomarco/manyforge/releases/tag/v0.4.2) 提供 amd64 与 arm64 容器镜像。Apache-2.0。 |
 | **ROBOTIS Hand** | ROBOTIS | [GitHub](https://github.com/ROBOTIS-GIT/robotis_hand) \| [官方文档](https://docs.robotis.com/docs/systems/hx5_d20/introduction/) | 灵巧手的官方 ROS 2 软件包，仓库提供 MuJoCo 模型。[1.1.0](https://github.com/ROBOTIS-GIT/robotis_hand/releases/tag/1.1.0) 为 HX5-D20 rev3 新增启动脚本、机器人描述和触觉话题广播支持。Apache-2.0。 |
+| **ufca_ik_moveit** | Weiwei Wan、Kensuke Harada | [GitHub](https://github.com/wanweiwei07/ufca_ik_moveit) | MoveIt 2 逆运动学插件，面向六转动关节机械臂，也支持固定一个关节的七轴机械臂。启动时从机器人模型读取运动链，无需为每款机械臂生成求解器。MIT。 |
 | **plugged-in** | Yadunund | [GitHub](https://github.com/Yadunund/plugged-in) | AI for Industry Challenge 的 UR5e 插接策略，使用腕部相机定位接口并通过阻抗控制插入 SFP 或 SC 插头。上游提供 Gazebo 评估说明。Apache-2.0。 |
 | **MoveIt 2** | MoveIt 社区 | [GitHub](https://github.com/moveit/moveit2) | ROS 2 机器人操作框架，整合运动规划、运动学、碰撞检测与执行接口，用于机械臂应用开发。 |
 | **Arm Planning Is Not Magic** | Autonomics Labs | [课程](https://autonomics-labs.github.io/arm-planning-is-not-magic/v2/) · [GitHub](https://github.com/autonomics-labs/arm-planning-is-not-magic) | 以仿真 UR5 为例的机械臂运动规划课程，涵盖运动学、碰撞检测、RRT 与 PRM、时间参数化和轨迹跟踪，提供交互式可视化、笔记本和练习。仓库采用 MIT 许可证。 |
@@ -390,6 +391,7 @@ ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执�
 | **Physical AI Rover** | eldolor | [GitHub](https://github.com/eldolor/physical-ai-rover) | 面向室内物品搜寻的移动机器人原型，使用 ROS 2 Humble 和 Nav2 进行导航。作者报告已在真实住宅中完成自主勘察，实机搜寻尚待验证。主项目采用 AGPL-3.0-only。 |
 | **ros2_shm_sensor_transport** | Maik13579 | [GitHub](https://github.com/Maik13579/ros2_shm_sensor_transport) | 在同一台 Linux 主机上通过 POSIX 共享内存在 ROS 2 进程间传输图像和点云，元数据仍走 ROS 中间件。提供 C++、Python 接口和 RViz 显示插件。负载仍需要复制，慢订阅者可能丢帧。Apache-2.0。 |
 | **rosbag2** | ROS 2 社区 | [GitHub](https://github.com/ros2/rosbag2) | ROS 2 官方录制与回放工具。可按话题录制消息，用 `ros2 bag info` 核对记录内容，再回放给节点。[Jazzy 的 MCAP 存储插件](https://index.ros.org/p/rosbag2_storage_mcap/)。 |
+| **bagwatch** | subhapradeep | [GitHub](https://github.com/subhapradeep/bagwatch) | 使用 Python 离线审计 ROS 2 MCAP 录包，可检查传感器数据中断和话题时序异常，并顺序扫描缺少摘要的录包。无需 ROS 2 运行时。MIT。 |
 | **MCAP CLI** | Foxglove / MCAP 社区 | [官方文档](https://mcap.dev/guides/cli) | 直接检查本地 MCAP 文件的频道、消息数、时长与压缩信息。适合收到录包后先核对内容，再决定如何分析。 |
 | **ros2_tracing** | ROS 2 社区 | [GitHub](https://github.com/ros2/ros2_tracing) | 在 Linux 上用 `ros2 trace` 采集 ROS 2 节点、执行器和订阅回调等运行事件。可按 [Jazzy 路线](docs/learning-paths.md#ros2-callback-tracing)练习。 |
 | **tracetools_analysis** | ros-tracing 社区 | [GitHub](https://github.com/ros-tracing/tracetools_analysis) | 将 ROS 2 跟踪数据转换成可查询的数据表，并用示例笔记本分析订阅回调耗时。选择与 ROS 2 发行版匹配的分支。 |
