@@ -12,7 +12,7 @@
 
 连接代码、硬件、模型与学习资料。
 
-**223 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
+**224 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
 
 [🚀 快速开始](#quick-start) · [🧭 资源导航](#navigation) · [🆕 本期精选](#weekly) · [参与贡献](CONTRIBUTING.md) · [English quick guide](docs/start-here-en.md)
 
@@ -34,7 +34,7 @@
 
 | 方向 | 内容概览 | 条目数 |
 | :--- | :--- | ---: |
-| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 166 |
+| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 167 |
 | [🔌 嵌入式系统](#embedded) | 开发板、边缘视觉、智能硬件与 DIY 电子项目 | 14 |
 | [⚙️ 架构与操作系统](#arch-os) | RISC-V、实时操作系统与机器人运行时 | 5 |
 | [🧠 机器学习](#ml) | 视觉语言模型、推理引擎、视觉与语音工具 | 38 |
@@ -392,6 +392,7 @@ ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执�
 | **ros2_shm_sensor_transport** | Maik13579 | [GitHub](https://github.com/Maik13579/ros2_shm_sensor_transport) | 在同一台 Linux 主机上通过 POSIX 共享内存在 ROS 2 进程间传输图像和点云，元数据仍走 ROS 中间件。提供 C++、Python 接口和 RViz 显示插件。负载仍需要复制，慢订阅者可能丢帧。Apache-2.0。 |
 | **rosbag2** | ROS 2 社区 | [GitHub](https://github.com/ros2/rosbag2) | ROS 2 官方录制与回放工具。可按话题录制消息，用 `ros2 bag info` 核对记录内容，再回放给节点。[Jazzy 的 MCAP 存储插件](https://index.ros.org/p/rosbag2_storage_mcap/)。 |
 | **bagwatch** | subhapradeep | [GitHub](https://github.com/subhapradeep/bagwatch) | 使用 Python 离线审计 ROS 2 MCAP 录包，可检查传感器数据中断和话题时序异常，并顺序扫描缺少摘要的录包。无需 ROS 2 运行时。MIT。 |
+| **RoboFACTS** | Lorite | [GitHub](https://github.com/Lorite/robofacts) \| [文档](https://lorite.github.io/robofacts/) | 声明式机器人实验框架，可定义实验变量、记录要求和验证条件，并规划试次、检查记录及统计合格试次。提供纯 Python 后端和 ROS 2 Humble 后端。Apache-2.0。 |
 | **MCAP CLI** | Foxglove / MCAP 社区 | [官方文档](https://mcap.dev/guides/cli) | 直接检查本地 MCAP 文件的频道、消息数、时长与压缩信息。适合收到录包后先核对内容，再决定如何分析。 |
 | **ros2_tracing** | ROS 2 社区 | [GitHub](https://github.com/ros2/ros2_tracing) | 在 Linux 上用 `ros2 trace` 采集 ROS 2 节点、执行器和订阅回调等运行事件。可按 [Jazzy 路线](docs/learning-paths.md#ros2-callback-tracing)练习。 |
 | **tracetools_analysis** | ros-tracing 社区 | [GitHub](https://github.com/ros-tracing/tracetools_analysis) | 将 ROS 2 跟踪数据转换成可查询的数据表，并用示例笔记本分析订阅回调耗时。选择与 ROS 2 发行版匹配的分支。 |

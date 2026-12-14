@@ -2,6 +2,8 @@
 
 ## 2026-12-14
 
+- 收录 [RoboFACTS](https://github.com/Lorite/robofacts)，补充机器人实验试次规划与验证工具。总数 224，机器人方向 167。核查了[作者公告](https://discourse.openrobotics.org/t/60936)、项目文档和 Apache-2.0 许可证，未运行实验或后端。
+
 - 收录 [bagwatch](https://github.com/subhapradeep/bagwatch) 和 [ufca_ik_moveit](https://github.com/wanweiwei07/ufca_ik_moveit)，补充 ROS 2 MCAP 离线审计和 MoveIt 2 逆运动学资源。总数 223，机器人方向 166。核查了双方仓库文档、MIT 许可证及作者公告（[bagwatch](https://discourse.openrobotics.org/t/60924)、[ufca_ik_moveit](https://discourse.openrobotics.org/t/60927)），未运行工具、插件或复测性能。
 
 ## 2026-12-13
