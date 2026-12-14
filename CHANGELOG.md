@@ -2,6 +2,8 @@
 
 ## 2026-12-14
 
+- 收录 [SO101-hybrid-manipulation](https://github.com/enesbirlik/so101-hybrid-manipulation)，补充 SO-101 的 ROS 2 集成与方块操作示例。总数 225，机器人方向 168。核查了[作者公告](https://discourse.openrobotics.org/t/60940)、仓库文档和 Apache-2.0 许可证，未运行示例或测试真机。
+
 - 收录 [RoboFACTS](https://github.com/Lorite/robofacts)，补充机器人实验试次规划与验证工具。总数 224，机器人方向 167。核查了[作者公告](https://discourse.openrobotics.org/t/60936)、项目文档和 Apache-2.0 许可证，未运行实验或后端。
 
 - 收录 [bagwatch](https://github.com/subhapradeep/bagwatch) 和 [ufca_ik_moveit](https://github.com/wanweiwei07/ufca_ik_moveit)，补充 ROS 2 MCAP 离线审计和 MoveIt 2 逆运动学资源。总数 223，机器人方向 166。核查了双方仓库文档、MIT 许可证及作者公告（[bagwatch](https://discourse.openrobotics.org/t/60924)、[ufca_ik_moveit](https://discourse.openrobotics.org/t/60927)），未运行工具、插件或复测性能。

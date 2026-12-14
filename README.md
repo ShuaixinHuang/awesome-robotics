@@ -12,7 +12,7 @@
 
 连接代码、硬件、模型与学习资料。
 
-**224 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
+**225 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
 
 [🚀 快速开始](#quick-start) · [🧭 资源导航](#navigation) · [🆕 本期精选](#weekly) · [参与贡献](CONTRIBUTING.md) · [English quick guide](docs/start-here-en.md)
 
@@ -34,7 +34,7 @@
 
 | 方向 | 内容概览 | 条目数 |
 | :--- | :--- | ---: |
-| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 167 |
+| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 168 |
 | [🔌 嵌入式系统](#embedded) | 开发板、边缘视觉、智能硬件与 DIY 电子项目 | 14 |
 | [⚙️ 架构与操作系统](#arch-os) | RISC-V、实时操作系统与机器人运行时 | 5 |
 | [🧠 机器学习](#ml) | 视觉语言模型、推理引擎、视觉与语音工具 | 38 |
@@ -251,6 +251,7 @@ ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执�
 | **ACT** | Tony Z. Zhao 等 | [GitHub](https://github.com/tonyzhaozh/act) | Action Chunking with Transformers 的官方实现，包含双臂操作仿真任务、训练与评估代码；真机使用需配合 ALOHA。 |
 | **Diffusion Policy** | Cheng Chi 等 / Stanford REAL | [GitHub](https://github.com/real-stanford/diffusion_policy) | 通过动作扩散学习视觉运动策略的官方实现，提供机器人操作策略训练与评估代码，适合作为模仿学习研究基线。 |
 | **ManyForge** | Marco Pastorio | [GitHub](https://github.com/pastoriomarco/manyforge) | 机械臂可视化编程框架，核心组件无需 ROS，可通过 ROS 2 集成，将同一程序用于仿真和真机。[v0.4.2](https://github.com/pastoriomarco/manyforge/releases/tag/v0.4.2) 提供 amd64 与 arm64 容器镜像。Apache-2.0。 |
+| **SO101-hybrid-manipulation** | enesbirlik | [GitHub](https://github.com/enesbirlik/so101-hybrid-manipulation) | SO-101 机械臂的开源开发记录，包含 ROS 2 Jazzy、C++ ros2_control 接口、MoveIt 2 和基于 ArUco 的方块抓取与堆叠示例。Apache-2.0。 |
 | **ROBOTIS Hand** | ROBOTIS | [GitHub](https://github.com/ROBOTIS-GIT/robotis_hand) \| [官方文档](https://docs.robotis.com/docs/systems/hx5_d20/introduction/) | 灵巧手的官方 ROS 2 软件包，仓库提供 MuJoCo 模型。[1.1.0](https://github.com/ROBOTIS-GIT/robotis_hand/releases/tag/1.1.0) 为 HX5-D20 rev3 新增启动脚本、机器人描述和触觉话题广播支持。Apache-2.0。 |
 | **ufca_ik_moveit** | Weiwei Wan、Kensuke Harada | [GitHub](https://github.com/wanweiwei07/ufca_ik_moveit) | MoveIt 2 逆运动学插件，面向六转动关节机械臂，也支持固定一个关节的七轴机械臂。启动时从机器人模型读取运动链，无需为每款机械臂生成求解器。MIT。 |
 | **plugged-in** | Yadunund | [GitHub](https://github.com/Yadunund/plugged-in) | AI for Industry Challenge 的 UR5e 插接策略，使用腕部相机定位接口并通过阻抗控制插入 SFP 或 SC 插头。上游提供 Gazebo 评估说明。Apache-2.0。 |
