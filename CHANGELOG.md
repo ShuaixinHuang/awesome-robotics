@@ -1,5 +1,9 @@
 # awesome-robotics 更新记录
 
+## 2026-12-17
+
+- 根据 [LeRobot v0.7.1 官方发布说明](https://github.com/huggingface/lerobot/releases/tag/v0.7.1)，为现有条目补充 Trackio 默认同步行为及本地保留选项。总数 225，机器人方向 168。仅核查发布说明，未运行训练或验证同步。
+
 ## 2026-12-14
 
 - 收录 [SO101-hybrid-manipulation](https://github.com/enesbirlik/so101-hybrid-manipulation)，补充 SO-101 的 ROS 2 集成与方块操作示例。总数 225，机器人方向 168。核查了[作者公告](https://discourse.openrobotics.org/t/60940)、仓库文档和 Apache-2.0 许可证，未运行示例或测试真机。
