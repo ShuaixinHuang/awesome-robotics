@@ -204,7 +204,7 @@ ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执�
 | **MiMo-Embodied跨具身大模型** | 小米 (Xiaomi MiMo) | [GitHub](https://github.com/XiaomiMiMo/MiMo-Embodied) | 小米开源的首个跨具身基础模型，统一自动驾驶与具身智能两大领域，在29项具身与驾驶基准上取得领先性能。 |
 | **RynnVLA-001** | 阿里巴巴达摩院 | [GitHub](https://github.com/alibaba-damo-academy/RynnVLA-001) | 基于视频生成模型预训练的VLA模型，利用人类第一视角视频演示提升机械臂操作能力，已开源训练代码与预训练权重。ICRA 2026。 |
 | **InternVLA-A 系列** | 上海人工智能实验室（InternRobotics） | [GitHub](https://github.com/InternRobotics/InternVLA-A-series) | 统一视觉语言理解、未来预测与动作生成；当前主分支介绍 A1.5，A1 代码位于 InternVLA-A1 分支。仓库注明非商业许可，发布状态见 README。 |
-| **LeRobot** | Hugging Face | [GitHub](https://github.com/huggingface/lerobot) | 基于 PyTorch 的机器人学习工具库，提供统一硬件接口、数据采集、策略训练与评估，覆盖模仿学习和 VLA 等方法。 |
+| **LeRobot** | Hugging Face | [GitHub](https://github.com/huggingface/lerobot) | 基于 PyTorch 的机器人学习工具库，提供统一硬件接口、数据采集、策略训练与评估，覆盖模仿学习和 VLA 等方法。[v0.7.1](https://github.com/huggingface/lerobot/releases/tag/v0.7.1) 起，已登录用户的 Trackio 训练指标默认同步到私有 Hugging Face Space，可用 `--trackio.push_to_hub=false` 保留在本地。 |
 | **OpenVLA** | OpenVLA 团队 | [GitHub](https://github.com/openvla/openvla) | 面向机器人操作的视觉-语言-动作模型，提供模型权重入口、推理与微调代码；基础模型及数据的许可需分别查看。 |
 | **OpenPI** | Physical Intelligence | [GitHub](https://github.com/Physical-Intelligence/openpi) | π₀、π₀-FAST 与 π₀.₅ 等机器人模型的代码和检查点入口，包含推理及自有数据微调示例；实际适配效果依赖机器人与任务。 |
 
