@@ -12,7 +12,7 @@
 
 连接代码、硬件、模型与学习资料。
 
-**225 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
+**228 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
 
 [🚀 快速开始](#quick-start) · [🧭 资源导航](#navigation) · [🆕 本期精选](#weekly) · [参与贡献](CONTRIBUTING.md) · [English quick guide](docs/start-here-en.md)
 
@@ -34,7 +34,7 @@
 
 | 方向 | 内容概览 | 条目数 |
 | :--- | :--- | ---: |
-| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 168 |
+| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 171 |
 | [🔌 嵌入式系统](#embedded) | 开发板、边缘视觉、智能硬件与 DIY 电子项目 | 14 |
 | [⚙️ 架构与操作系统](#arch-os) | RISC-V、实时操作系统与机器人运行时 | 5 |
 | [🧠 机器学习](#ml) | 视觉语言模型、推理引擎、视觉与语音工具 | 38 |
@@ -62,7 +62,22 @@
 
 <a id="weekly"></a>
 
-## 🆕 本期精选 · 2026-12-10
+## 🆕 本期精选 · 2026-12-18
+
+### 做定位实验时，怎样选工具？
+
+| 手头的数据 | 想解决的问题 | 官方入口 |
+| :--- | :--- | :--- |
+| 多相机图像，或图像与 IMU 数据 | 标定相机内外参，或估计相机与 IMU 的相对位姿和时间偏移 | [Kalibr](https://github.com/ethz-asl/kalibr) |
+| 连续的激光雷达点云 | 用 ICP 估计传感器运动，可先用 `kiss_icp_pipeline --help` 查看输入选项 | [KISS-ICP](https://github.com/PRBonn/kiss-icp) |
+| 估计轨迹与参考轨迹 | 用 `evo_ape` 查看绝对位姿误差，用 `evo_rpe` 评估一段运动的相对位姿误差 | [evo](https://github.com/MichaelGrupp/evo) |
+
+这三项可独立使用。比较不同算法前，先确认轨迹对应同一段运动，并统一时间戳单位、坐标系和对齐设置。本期核查了上游说明文档，未运行示例。
+
+<details>
+<summary>查看历史精选</summary>
+
+### 历史精选 · 2026-12-10
 
 ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执行了多久，可以另外采集一份运行事件跟踪。需要在同一负载下比较不同配置时，可以再选择对应的性能基准。
 
@@ -73,9 +88,6 @@ ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执�
 | RobotPerf | 按感知、定位、控制、操作或导航选择 ROS 2 性能基准负载 | [上游基准目录](https://github.com/robotperf/benchmarks/tree/main/benchmarks) |
 
 见 [ROS 2 运行事件跟踪实践](docs/learning-paths.md#ros2-callback-tracing)。本期核查了 Jazzy 官方文档与上游仓库，示例尚未在本仓库运行。
-
-<details>
-<summary>查看历史精选</summary>
 
 ### 历史精选 · 2026-12-07
 
@@ -295,6 +307,9 @@ ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执�
 | 项目名称 | 发起人/作者 | 项目地址 | 项目介绍 |
 | :--- | :--- | :---: | :--- |
 | **视觉SLAM十四讲** | 高翔 | [GitHub](https://github.com/gaoxiang12/slambook2) | SLAM领域经典中文教程及配套代码，视觉SLAM入门必读。 |
+| **Kalibr** | ETH Zürich ASL | [GitHub](https://github.com/ethz-asl/kalibr) | 标定多相机系统的内外参，支持相机与 IMU 的空间和时间联合标定。 |
+| **KISS-ICP** | PRBonn | [GitHub](https://github.com/PRBonn/kiss-icp) | 基于迭代最近点（ICP）算法，从激光雷达点云序列估计运动轨迹。 |
+| **evo** | Michael Grupp | [GitHub](https://github.com/MichaelGrupp/evo) | 绘制里程计和 SLAM 轨迹，对照参考轨迹计算绝对与相对位姿误差。 |
 | **VINS-Mono** | 香港科技大学 | [GitHub](https://github.com/HKUST-Aerial-Robotics/VINS-Mono) | 鲁棒通用的单目视觉惯性状态估计器，VIO/SLAM领域经典项目。 |
 | **VINS-Fusion** | 香港科技大学 | [GitHub](https://github.com/HKUST-Aerial-Robotics/VINS-Fusion) | 基于优化的多传感器状态估计器，支持单/双目相机+IMU融合。 |
 | **LIO-SAM** | TixiaoShan | [GitHub](https://github.com/TixiaoShan/LIO-SAM) | 紧耦合激光惯性里程计（通过平滑和建图），被广泛引用的LiDAR SLAM方案。 |

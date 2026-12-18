@@ -1,5 +1,9 @@
 # awesome-robotics 更新记录
 
+## 2026-12-18
+
+- 在 [SLAM、感知与状态估计](README.md#slam) 中新增 [Kalibr](https://github.com/ethz-asl/kalibr)、[KISS-ICP](https://github.com/PRBonn/kiss-icp) 和 [evo](https://github.com/MichaelGrupp/evo)，按输入数据补充选型指南。总数 228，机器人方向 171。仅核查上游文档，未运行示例或测试真机。
+
 ## 2026-12-17
 
 - 根据 [LeRobot v0.7.1 官方发布说明](https://github.com/huggingface/lerobot/releases/tag/v0.7.1)，为现有条目补充 Trackio 默认同步行为及本地保留选项。总数 225，机器人方向 168。仅核查发布说明，未运行训练或验证同步。
