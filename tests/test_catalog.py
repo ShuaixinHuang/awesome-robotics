@@ -70,6 +70,23 @@ class CatalogTests(unittest.TestCase):
                 ],
             )
 
+    def test_query_strings_and_same_page_links_in_guides(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "docs").mkdir()
+            (root / "README.md").write_text('<a id="start"></a>', encoding="utf-8")
+            (root / "docs/guide.md").write_text(
+                '[Good](../README.md?plain=1#start)\n[Local](#gone)\n'
+                '[Bad](../README.md?plain=1#lost)\n[Absent](missing.md?raw=1)\n'
+                '[External](https://example.com/file.md?x=1#intro)\n',
+                encoding="utf-8",
+            )
+            self.assertEqual(check_documentation_links(root), [
+                "docs/guide.md:2: missing explicit anchor in #gone",
+                "docs/guide.md:3: missing explicit anchor in ../README.md?plain=1#lost",
+                "docs/guide.md:4: missing Markdown target missing.md?raw=1",
+            ])
+
     def test_official_source_can_appear_in_description(self):
         row = "| **Fixture** | Example | 见说明 | [Source](https://example.com) |"
         text = self.text.replace("| **LeLab**", row + "\n| **LeLab**", 1)
