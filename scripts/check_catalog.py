@@ -66,6 +66,7 @@ def check_catalog(text):
 
 def check_documentation_links(root):
     """Check relative Markdown links using the catalog's explicit anchors."""
+    root = root.resolve()
     documents = {
         path: path.read_text(encoding="utf-8")
         for path in [*root.glob("*.md"), *(root / "docs").rglob("*.md")]
@@ -78,11 +79,22 @@ def check_documentation_links(root):
     for source, text in documents.items():
         for number, line in enumerate(text.splitlines(), 1):
             for link in re.findall(r"\]\(([^\s)]+)\)", line):
-                if not re.fullmatch(r"(?!//)[^:#?]+\.md(?:#[^\s]*)?", link):
-                    continue
-                target = urlsplit(link)
-                destination = (source.parent / unquote(target.path)).resolve()
                 location = f"{source.relative_to(root)}:{number}"
+                if link.startswith(("//", "/")):
+                    continue
+                try:
+                    target = urlsplit(link)
+                    if target.scheme or target.netloc:
+                        continue
+                    path = unquote(target.path)
+                    if path and not path.lower().endswith(".md"):
+                        continue
+                    if not path and not target.fragment:
+                        continue
+                    destination = (source.parent / path).resolve() if path else source
+                except (ValueError, OSError, RuntimeError):
+                    errors.append(f"{location}: invalid link {link}")
+                    continue
                 if destination not in documents:
                     errors.append(f"{location}: missing Markdown target {link}")
                 elif target.fragment and unquote(target.fragment) not in anchors[destination]:
