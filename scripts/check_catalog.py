@@ -14,6 +14,7 @@ def check_catalog(text):
     errors = []
     counts = dict.fromkeys(SECTIONS, 0)
     names = set()
+    repositories = {}
     anchors = re.findall(r'<a id="([^"]+)"></a>', text)
     if len(anchors) != len(set(anchors)):
         errors.append("Duplicate explicit navigation anchor")
@@ -48,6 +49,24 @@ def check_catalog(text):
         if name in names:
             errors.append(f"Line {number}: duplicate resource name {cells[0]}")
         names.add(name)
+        # Only root URLs in the project column identify the project. Multiple
+        # resources can legitimately link to different paths in one monorepo.
+        for link in re.findall(r"\]\((https?://[^\s)]+)\)", cells[2], re.I):
+            try:
+                target = urlsplit(link)
+            except ValueError:
+                continue
+            if target.hostname not in ("github.com", "www.github.com"):
+                continue
+            match = re.fullmatch(r"/([\w-]+/[\w.-]+)/?", target.path)
+            if not match:
+                continue
+            key = match[1].casefold().removesuffix(".git")
+            first = repositories.setdefault(key, number)
+            if first != number:
+                errors.append(
+                    f"Line {number}: duplicate GitHub repository {key} (first on line {first})"
+                )
         if not re.search(r"\]\(https?://[^\s)]+\)", " ".join(cells[2:])):
             errors.append(f"Line {number}: expected a project or source link")
     summary = re.search(r"\*\*(\d+) 个资源条目\*\*", text)
@@ -79,7 +98,7 @@ def check_documentation_links(root):
     for source, text in documents.items():
         for number, line in enumerate(text.splitlines(), 1):
             for link in re.findall(r"\]\(([^\s)]+)\)", line):
-                location = f"{source.relative_to(root)}:{number}"
+                location = f"{source.relative_to(root).as_posix()}:{number}"
                 if link.startswith(("//", "/")):
                     continue
                 try:

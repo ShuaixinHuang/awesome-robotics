@@ -47,6 +47,24 @@ class CatalogTests(unittest.TestCase):
         self.assertTrue(any("four resource columns" in error for error in errors))
 
 
+    def test_duplicate_repository_under_different_names(self):
+        first = "| **Fixture A** | Team | [Code](https://github.com/Team/Robot.git) | A |"
+        second = "| **Fixture B** | Team | [Source](https://github.com/team/robot/?x=1#docs) | B |"
+        rows = first + "\n" + second + "\n"
+        _, errors = check_catalog(self.text.replace("| **LeLab**", rows + "| **LeLab**", 1))
+        duplicates = [e for e in errors if "duplicate GitHub repository" in e]
+        self.assertEqual(len(duplicates), 1)
+        self.assertIn("team/robot (first on line", duplicates[0])
+
+    def test_repository_subpaths_and_related_links_are_not_duplicates(self):
+        root = "https://github.com/Team/Robot"
+        rows = (
+            f"| **Fixture A** | Team | [Code]({root}) | A |\n"
+            f"| **Fixture B** | Team | [SDK]({root}/tree/main/sdk) | [Related]({root}) |\n"
+        )
+        _, errors = check_catalog(self.text.replace("| **LeLab**", rows + "| **LeLab**", 1))
+        self.assertFalse(any("duplicate GitHub repository" in e for e in errors))
+
     def test_real_documentation_links_pass(self):
         self.assertEqual(check_documentation_links(ROOT), [])
 
