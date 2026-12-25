@@ -12,7 +12,7 @@
 
 连接代码、硬件、模型与学习资料。
 
-**228 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
+**229 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
 
 [🚀 快速开始](#quick-start) · [🧭 资源导航](#navigation) · [🆕 本期精选](#weekly) · [参与贡献](CONTRIBUTING.md) · [English quick guide](docs/start-here-en.md)
 
@@ -34,7 +34,7 @@
 
 | 方向 | 内容概览 | 条目数 |
 | :--- | :--- | ---: |
-| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 171 |
+| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 172 |
 | [🔌 嵌入式系统](#embedded) | 开发板、边缘视觉、智能硬件与 DIY 电子项目 | 14 |
 | [⚙️ 架构与操作系统](#arch-os) | RISC-V、实时操作系统与机器人运行时 | 5 |
 | [🧠 机器学习](#ml) | 视觉语言模型、推理引擎、视觉与语音工具 | 38 |
@@ -244,6 +244,7 @@ ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执�
 | **Dreamwaq轮足机器人强化学习库** | yusongmin1 (哈尔滨工程大学) | [GitHub](https://github.com/yusongmin1/Dreamwaq) | 面向轮足机器人的强化学习框架，复现DreamWaQ系列的CVAE隐式地形估计算法并支持视觉-本体感知融合，基于Isaac Gym训练、MuJoCo Sim2Sim验证，已在山猫M20轮足机器人实机部署，另含Go2倒立/后腿站立任务。（原始方法见KAIST的[DreamWaQ](https://arxiv.org/abs/2301.10602)，ICRA 2023；其改进版[DreamWaQ++](https://dreamwaqpp.github.io/)发表于T-RO 2026，暂未开源。） |
 | **g1-walk-sim2sim** | mohamedeyaad | [GitHub](https://github.com/mohamedeyaad/g1-walk-sim2sim) | Unitree G1 步态仿真项目，在 ROS 2 Jazzy 中运行 ONNX 策略，以 MuJoCo 模拟机器人并比较控制延迟对步态稳定性的影响。上游实验仅覆盖仿真。MIT。 |
 | **Microduck** | Pollen Robotics | [GitHub](https://github.com/pollen-robotics/microduck) | 小型双足机器鸭的软件仓库，包含运动控制、感知与系统服务；强化学习训练代码通过 README 中的 microduck_rl 入口提供。 |
+| **itwalks** | abdumutalipabay0 | [GitHub](https://github.com/abdumutalipabay0/itwalks) | 面向编码智能体的步态工具，用 MuJoCo 为舵机驱动的小型足式机器人搜索步态，在 100 个仿真环境中测试，并生成 3D 页面、视频和 Arduino、ESP32、Pico 程序。目前只有仿真结果，尚无实机。MIT。 |
 
 <a id="manipulation"></a>
 

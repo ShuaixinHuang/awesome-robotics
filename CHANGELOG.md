@@ -1,5 +1,9 @@
 # awesome-robotics 更新记录
 
+## 2026-12-26
+
+- 收录 [itwalks](https://github.com/abdumutalipabay0/itwalks)，补充小型舵机足式机器人的步态搜索工具。总数 229，机器人方向 172。由项目作者提交；上游结果均来自仿真，未在真机上测试。
+
 ## 2026-12-18
 
 - 在 [SLAM、感知与状态估计](README.md#slam) 中新增 [Kalibr](https://github.com/ethz-asl/kalibr)、[KISS-ICP](https://github.com/PRBonn/kiss-icp) 和 [evo](https://github.com/MichaelGrupp/evo)，按输入数据补充选型指南。总数 228，机器人方向 171。仅核查上游文档，未运行示例或测试真机。
