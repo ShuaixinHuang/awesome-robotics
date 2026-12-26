@@ -1,5 +1,9 @@
 # awesome-robotics 更新记录
 
+## 2026-12-26
+
+- 在[人形与足式机器人](README.md#legged)中收录 [itwalks](https://github.com/abdumutalipabay0/itwalks)，用于小型足式机器人的步态搜索与仿真评估。由项目作者通过 [PR #71](https://github.com/ShuaixinHuang/awesome-robotics/pull/71) 推荐。总数 229，机器人方向 172。2026-12-27 核查了上游 [v0.3.1](https://github.com/abdumutalipabay0/itwalks/releases/tag/v0.3.1) 的源码、[测试记录](https://github.com/abdumutalipabay0/itwalks/blob/v0.3.1/validation/README.md)和 [MIT 许可证](https://github.com/abdumutalipabay0/itwalks/blob/v0.3.1/LICENSE)，未复跑仿真或进行实机测试。
+
 ## 2026-12-18
 
 - 在 [SLAM、感知与状态估计](README.md#slam) 中新增 [Kalibr](https://github.com/ethz-asl/kalibr)、[KISS-ICP](https://github.com/PRBonn/kiss-icp) 和 [evo](https://github.com/MichaelGrupp/evo)，按输入数据补充选型指南。总数 228，机器人方向 171。仅核查上游文档，未运行示例或测试真机。
