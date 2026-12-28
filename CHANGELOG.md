@@ -1,5 +1,9 @@
 # awesome-robotics 更新记录
 
+## 2026-12-28
+
+- 新增 [evo 轨迹评估练习](docs/learning-paths.md#evo-trajectory)，用三帧合成数据比较固定偏移和单步位移误差。在 Windows、Python 3.14.3 和 [evo 1.38.3](https://pypi.org/project/evo/1.38.3/) 下运行了示例，核对了对齐前后的 APE 和两组 RPE。未使用实测轨迹，资源总数仍为 229。
+
 ## 2026-12-26
 
 - 在[人形与足式机器人](README.md#legged)中收录 [itwalks](https://github.com/abdumutalipabay0/itwalks)，用于小型足式机器人的步态搜索与仿真评估。由项目作者通过 [PR #71](https://github.com/ShuaixinHuang/awesome-robotics/pull/71) 推荐。总数 229，机器人方向 172。2026-12-27 核查了上游 [v0.3.1](https://github.com/abdumutalipabay0/itwalks/releases/tag/v0.3.1) 的源码、[测试记录](https://github.com/abdumutalipabay0/itwalks/blob/v0.3.1/validation/README.md)和 [MIT 许可证](https://github.com/abdumutalipabay0/itwalks/blob/v0.3.1/LICENSE)，未复跑仿真或进行实机测试。
