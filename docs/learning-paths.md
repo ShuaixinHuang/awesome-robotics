@@ -9,6 +9,46 @@
 | 已有数据研究 VLA | [OpenPI](https://github.com/Physical-Intelligence/openpi#readme) | 先运行官方推理示例，再检查数据格式、动作空间和模型配置，按官方示例微调 | 自有样本能通过数据转换与推理；评估与训练数据分离 |
 | ROS 2 机械臂应用 | [MoveIt 2 教程](https://moveit.picknik.ai/main/index.html) | 先在示例机器人中规划，再接入自己的 URDF、关节限制和控制器 | 仿真中完成碰撞检查、规划与执行 |
 
+<a id="evo-trajectory"></a>
+
+## 用 evo 区分绝对位姿误差和相对位姿误差
+
+如果整条估计轨迹沿 x 轴偏了 2 米，每一步的位移还能完全正确吗？用三帧合成数据就能验证，无需 ROS 或机器人硬件。
+
+在已激活的 Python 3.11+ 虚拟环境中运行 `python -m pip install evo==1.38.3`（[安装说明](https://pypi.org/project/evo/1.38.3/)）。在空目录中将下面两段分别保存为纯文本文件。按 [TUM 格式](https://github.com/MichaelGrupp/evo/wiki/Formats)，每行依次为 `时间戳 x y z qx qy qz qw`，用单个空格分隔。这里时间以秒计，位置以米计，姿态保持不变。
+
+参考轨迹 `ref.txt` 先沿 x 轴走 1 米，再沿 y 轴走 1 米。
+
+```text
+0 0 0 0 0 0 0 1
+1 1 0 0 0 0 0 1
+2 1 1 0 0 0 0 1
+```
+
+估计轨迹 `est.txt` 的每个 x 坐标都增加了 2 米。
+
+```text
+0 2 0 0 0 0 0 1
+1 3 0 0 0 0 0 1
+2 3 1 0 0 0 0 1
+```
+
+在这两个文件所在的目录中运行以下命令，比较输出中平移误差的均方根（`rmse`）。
+
+```bash
+evo_ape tum ref.txt est.txt
+evo_rpe tum ref.txt est.txt --delta 1 --delta_unit f
+evo_ape tum ref.txt est.txt --align
+```
+
+| [评估方式](https://github.com/MichaelGrupp/evo/wiki/Metrics) | 预期 rmse | 原因 |
+| --- | ---: | --- |
+| 绝对位姿误差（APE） | 2 米 | 同一时刻的两个位置始终相距 2 米。 |
+| 相对位姿误差（RPE），间隔 1 帧 | 0 米 | 两条轨迹在相邻帧之间的位移完全相同。 |
+| 刚体对齐后的 APE | 约 0 米 | 对齐消除了整条轨迹的固定偏移。 |
+
+再把 `est.txt` 最后一行的 y 坐标从 1 改成 2，只重跑第二条命令。两步的位移误差分别为 0 米和 1 米，RPE 的均方根应约为 0.707 米。比较实际定位算法时，记录所用的帧间隔和对齐方式。如果关心地图中的绝对位置，保留对齐前的结果。
+
 <a id="ros2-navigation"></a>
 
 ## 无硬件练习 ROS 2 移动导航
