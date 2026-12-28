@@ -74,6 +74,35 @@ evo_ape tum ref.txt est.txt --align
 
 参考 [Jazzy 录制与回放教程](https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html)和 [Jazzy MCAP 插件说明](https://github.com/ros2/rosbag2/blob/jazzy/rosbag2_storage_mcap/README.md)。有了包含点云或遥测数据的录包后，可在 [资源目录](../README.md#robots) 查找 LidarView 或 PlotJuggler。
 
+<a id="rosbags-offline"></a>
+
+### 没有安装 ROS，怎样读取录包中的文本？
+
+将上一步生成的整个 `chatter-demo` 目录复制到分析用的电脑。在 Python 3.10+ 虚拟环境中运行 `python -m pip install rosbags==0.11.11`（[版本说明](https://pypi.org/project/rosbags/0.11.11/)）。把下面的代码保存为与 `chatter-demo` 同级的 `read_chatter.py`，在脚本所在目录运行 `python read_chatter.py`。
+
+```python
+from pathlib import Path
+
+from rosbags.highlevel import AnyReader
+
+with AnyReader([Path("chatter-demo")]) as reader:
+    connections = [
+        c
+        for c in reader.connections
+        if c.topic == "/chatter" and c.msgtype == "std_msgs/msg/String"
+    ]
+    if not connections:
+        raise SystemExit("No /chatter topic of type std_msgs/msg/String")
+    count = 0
+    for connection, _, raw in reader.messages(connections=connections):
+        if count == 0:
+            print("First message:", reader.deserialize(raw, connection.msgtype).data)
+        count += 1
+    print("Messages:", count)
+```
+
+核对第一条消息是否为 talker 发布的文本，并将 `Messages` 与 `ros2 bag info` 中 `/chatter` 的条数比较。若只有计数且为 0，说明找到了话题，但没有读到消息。示例使用带消息定义的 MCAP 录包，旧录包缺少定义时请参阅 [AnyReader 的类型配置](https://ternaris.gitlab.io/rosbags/topics/highlevel.html)。
+
 <a id="ros2-callback-tracing"></a>
 
 ## 无硬件练习 ROS 2 回调跟踪

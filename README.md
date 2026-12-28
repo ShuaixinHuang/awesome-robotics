@@ -12,7 +12,7 @@
 
 连接代码、硬件、模型与学习资料。
 
-**229 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
+**230 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
 
 [🚀 快速开始](#quick-start) · [🧭 资源导航](#navigation) · [🆕 本期精选](#weekly) · [参与贡献](CONTRIBUTING.md) · [English quick guide](docs/start-here-en.md)
 
@@ -34,7 +34,7 @@
 
 | 方向 | 内容概览 | 条目数 |
 | :--- | :--- | ---: |
-| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 172 |
+| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 173 |
 | [🔌 嵌入式系统](#embedded) | 开发板、边缘视觉、智能硬件与 DIY 电子项目 | 14 |
 | [⚙️ 架构与操作系统](#arch-os) | RISC-V、实时操作系统与机器人运行时 | 5 |
 | [🧠 机器学习](#ml) | 视觉语言模型、推理引擎、视觉与语音工具 | 38 |
@@ -52,7 +52,7 @@
 | 开发机械臂应用 | [机械臂、抓取与操作](#manipulation) | 驱动、运动规划、抓取与操作基准 |
 | 研究运动控制 | [人形与足式机器人](#legged) | 强化学习、全身控制和硬件资料 |
 | 无硬件学习 ROS 2 移动导航 | [Gazebo、Nav2 实践路线](docs/learning-paths.md#ros2-navigation) | 仿真、定位、路径规划和目标点导航 |
-| 无硬件练习 ROS 2 录包与回放 | [rosbag2、MCAP 实践路线](docs/learning-paths.md#ros2-record-replay) | 话题录制、离线检查和回放 |
+| 无硬件练习 ROS 2 录包与回放 | [录制与回放](docs/learning-paths.md#ros2-record-replay) · [用 Python 离线读取](docs/learning-paths.md#rosbags-offline) | 话题录制、消息内容检查和回放 |
 | 排查 ROS 2 回调时序 | [Jazzy 运行事件跟踪](docs/learning-paths.md#ros2-callback-tracing) | 采集运行事件并检查订阅回调耗时 |
 | 构建仿真与采集流程 | [仿真、数据集与遥操作](#simulation) | 仿真器、数据采集与遥操作 |
 
@@ -408,6 +408,7 @@ ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执�
 | **Physical AI Rover** | eldolor | [GitHub](https://github.com/eldolor/physical-ai-rover) | 面向室内物品搜寻的移动机器人原型，使用 ROS 2 Humble 和 Nav2 进行导航。作者报告已在真实住宅中完成自主勘察，实机搜寻尚待验证。主项目采用 AGPL-3.0-only。 |
 | **ros2_shm_sensor_transport** | Maik13579 | [GitHub](https://github.com/Maik13579/ros2_shm_sensor_transport) | 在同一台 Linux 主机上通过 POSIX 共享内存在 ROS 2 进程间传输图像和点云，元数据仍走 ROS 中间件。提供 C++、Python 接口和 RViz 显示插件。负载仍需要复制，慢订阅者可能丢帧。Apache-2.0。 |
 | **rosbag2** | ROS 2 社区 | [GitHub](https://github.com/ros2/rosbag2) | ROS 2 官方录制与回放工具。可按话题录制消息，用 `ros2 bag info` 核对记录内容，再回放给节点。[Jazzy 的 MCAP 存储插件](https://index.ros.org/p/rosbag2_storage_mcap/)。 |
+| **Rosbags** | Ternaris | [官方文档](https://ternaris.gitlab.io/rosbags/) · [GitLab](https://gitlab.com/ternaris/rosbags) | 无需安装 ROS 即可用 Python 读写 ROS 1 和 ROS 2 录包。用 [AnyReader](https://ternaris.gitlab.io/rosbags/topics/highlevel.html) 按话题筛选并解码消息，见 [MCAP 离线读取示例](docs/learning-paths.md#rosbags-offline)。 |
 | **bagwatch** | subhapradeep | [GitHub](https://github.com/subhapradeep/bagwatch) | 使用 Python 离线审计 ROS 2 MCAP 录包，可检查传感器数据中断和话题时序异常，并顺序扫描缺少摘要的录包。无需 ROS 2 运行时。MIT。 |
 | **RoboFACTS** | Lorite | [GitHub](https://github.com/Lorite/robofacts) \| [文档](https://lorite.github.io/robofacts/) | 声明式机器人实验框架，可定义实验变量、记录要求和验证条件，并规划试次、检查记录及统计合格试次。提供纯 Python 后端和 ROS 2 Humble 后端。Apache-2.0。 |
 | **MCAP CLI** | Foxglove / MCAP 社区 | [官方文档](https://mcap.dev/guides/cli) | 直接检查本地 MCAP 文件的频道、消息数、时长与压缩信息。适合收到录包后先核对内容，再决定如何分析。 |
