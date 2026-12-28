@@ -2,6 +2,8 @@
 
 ## 2026-12-28
 
+- 收录 [Rosbags](https://ternaris.gitlab.io/rosbags/)，为 ROS 2 录制与回放路线补充[用 Python 离线读取消息的示例](docs/learning-paths.md#rosbags-offline)。总数 230，机器人方向 173。在 Windows、Python 3.14.3 和 [Rosbags 0.11.11](https://pypi.org/project/rosbags/0.11.11/) 下用合成 MCAP 验证了多话题筛选、首条文本和计数，以及话题缺失、类型不符和空话题的情况。未运行 ROS 2 节点或使用实机录包。
+
 - 新增 [evo 轨迹评估练习](docs/learning-paths.md#evo-trajectory)，用三帧合成数据比较固定偏移和单步位移误差。在 Windows、Python 3.14.3 和 [evo 1.38.3](https://pypi.org/project/evo/1.38.3/) 下运行了示例，核对了对齐前后的 APE 和两组 RPE。未使用实测轨迹，资源总数仍为 229。
 
 ## 2026-12-26
