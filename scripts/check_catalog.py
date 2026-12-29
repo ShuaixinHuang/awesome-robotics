@@ -10,15 +10,46 @@ ROOT = Path(__file__).resolve().parents[1]
 SECTIONS = ("robots", "embedded", "arch-os", "ml")
 
 
+def without_fenced_code(text):
+    """Ignore fenced blocks without shifting line numbers in diagnostics."""
+    lines = []
+    fence = None
+    for line in text.splitlines():
+        marker = re.match(r" {0,3}(`{3,}|~{3,})(.*)", line)
+        if fence:
+            # A closer uses the same character and must be at least as long.
+            if marker and marker[1].startswith(fence) and not marker[2].strip():
+                fence = None
+            lines.append("")
+        elif marker and (marker[1].startswith("~") or "`" not in marker[2]):
+            fence = marker[1]
+            lines.append("")
+        else:
+            lines.append(line)
+    return "\n".join(lines)
+
+
+def without_code_spans(text):
+    # Keep escaped backslashes and backticks literal. Only equally long runs
+    # of backticks delimit a single-line code span.
+    return re.sub(
+        r"\\[\\`]|(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)",
+        lambda match: " " if match[1] else match[0],
+        text,
+    )
+
+
 def check_catalog(text):
     errors = []
     counts = dict.fromkeys(SECTIONS, 0)
     names = set()
     repositories = {}
-    anchors = re.findall(r'<a id="([^"]+)"></a>', text)
+    text = without_fenced_code(text)
+    navigation = without_code_spans(text)
+    anchors = re.findall(r'<a id="([^"]+)"></a>', navigation)
     if len(anchors) != len(set(anchors)):
         errors.append("Duplicate explicit navigation anchor")
-    for target in re.findall(r"\]\(#([^)]+)\)", text):
+    for target in re.findall(r"\]\(#([^)]+)\)", navigation):
         if target not in anchors:
             errors.append(f"Missing explicit navigation anchor: #{target}")
     section = None
@@ -87,7 +118,7 @@ def check_documentation_links(root):
     """Check relative Markdown links using the catalog's explicit anchors."""
     root = root.resolve()
     documents = {
-        path: path.read_text(encoding="utf-8")
+        path: without_code_spans(without_fenced_code(path.read_text(encoding="utf-8")))
         for path in [*root.glob("*.md"), *(root / "docs").rglob("*.md")]
     }
     anchors = {
