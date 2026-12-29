@@ -121,6 +121,35 @@ evo_ape tum ref.txt est.txt --align
 
 再把 `est.txt` 最后一行的 y 坐标从 1 改成 2，只重跑第二条命令。两步的位移误差分别为 0 米和 1 米，RPE 的均方根应约为 0.707 米。比较实际定位算法时，记录所用的帧间隔和对齐方式。如果关心地图中的绝对位置，保留对齐前的结果。
 
+<a id="grid-path-cost"></a>
+
+## 小车多走两步，为什么能提前到达？
+
+小车从 `(0, 0)` 走到 `(4, 0)`，只能沿[两行五列的栅格](https://networkx.org/documentation/stable/reference/generated/networkx.generators.lattice.grid_2d_graph.html)上下左右移动。普通路段每步耗时 1 秒。`(2, 0)` 和 `(3, 0)` 之间有一道门，双向通行都要花 5 秒，包含等待时间。绕到另一行可以避开这道门。
+
+在 Python 3.12 虚拟环境中运行 `python -m pip install networkx==3.7`（[版本说明](https://pypi.org/project/networkx/3.7/)）。下面用 [shortest_path](https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.shortest_paths.generic.shortest_path.html) 找步数最少的路线，用 [A*](https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.shortest_paths.astar.astar_path.html) 按通行时间选路，再用 [path_weight](https://networkx.org/documentation/stable/reference/generated/networkx.classes.function.path_weight.html) 核算两条路线的耗时。
+
+```python
+import networkx as nx
+
+grid = nx.grid_2d_graph(5, 2)
+start, goal = (0, 0), (4, 0)
+nx.set_edge_attributes(grid, 1, "seconds")
+grid[(2, 0)][(3, 0)]["seconds"] = 5
+
+def manhattan(a, b):
+    return abs(a[0] - b[0]) + abs(a[1] - b[1])
+
+fewest = nx.shortest_path(grid, start, goal)
+fastest = nx.astar_path(grid, start, goal, heuristic=manhattan, weight="seconds")
+for path in (fewest, fastest):
+    print(len(path) - 1, "steps,", nx.path_weight(grid, path, "seconds"), "seconds")
+```
+
+直行输出 `4 steps, 8 seconds`，其中三步各用 1 秒，过门用 5 秒。绕行输出 `6 steps, 6 seconds`。这里每步至少用 1 秒，所以用横纵坐标差的绝对值之和（曼哈顿距离）估计剩余秒数不会高估。
+
+把过门时间从 5 改成 2，再运行一次，两行都应输出 `4 steps, 5 seconds`。改成 3 时，两条路线都用 6 秒，A* 可能返回任意一条。这个例子只比较静态栅格上的通行时间，未计入转弯耗时或车身尺寸。
+
 <a id="ros2-navigation"></a>
 
 ## 无硬件练习 ROS 2 移动导航

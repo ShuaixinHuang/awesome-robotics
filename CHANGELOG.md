@@ -2,6 +2,8 @@
 
 ## 2026-12-29
 
+- 收录 [NetworkX](https://github.com/networkx/networkx)，新增[移动机器人栅格选路练习](docs/learning-paths.md#grid-path-cost)。总数 233，机器人方向 176。在 Windows、Python 3.12.10 和 [NetworkX 3.7](https://pypi.org/project/networkx/3.7/) 下调整过门时间，验证了绕行更快、直行更快和两者耗时相同三种情况。仅使用合成栅格，未运行 ROS 或连接硬件。
+
 - 修复目录检查漏掉未加粗项目名的问题。资源表中的普通文本条目也会计入总数和分类数量，并检查重复项目、列数和来源链接。资源总数保持 232，机器人方向 175。
 
 - 收录 [Xacro](https://github.com/ros/xacro)，新增[双相机支架间距练习](docs/learning-paths.md#xacro-mounts)。总数 232，机器人方向 175。在 Windows、Python 3.12.10 和 [Xacro 2.2.0](https://pypi.org/project/xacro/2.2.0/) 下生成两份 URDF，核对了 20 厘米和 30 厘米间距下的父子连杆和关节位置。未运行仿真或连接硬件。
