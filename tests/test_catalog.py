@@ -1,3 +1,4 @@
+import re
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -17,6 +18,56 @@ class CatalogTests(unittest.TestCase):
     def test_missing_anchor_is_reported(self):
         _, errors = check_catalog(self.text.replace('<a id="vla"></a>', ""))
         self.assertTrue(any("#vla" in error for error in errors))
+
+    def test_robot_topic_navigation_catches_valid_but_wrong_targets(self):
+        for replacement, message in (
+            ("](#slam)", "duplicate robot topic link #slam"),
+            ("](#ml)", "not a robot topic: #ml"),
+        ):
+            with self.subTest(replacement=replacement):
+                intro, marker, robots = self.text.partition('<a id="robots"></a>')
+                text = intro + marker + robots.replace("](#driving)", replacement, 1)
+                _, errors = check_catalog(text)
+                self.assertTrue(any(message in e for e in errors), errors)
+                self.assertTrue(
+                    any("missing robot topic link #driving" in e for e in errors), errors
+                )
+
+    def test_quick_start_link_cannot_replace_a_missing_topic_entry(self):
+        intro, marker, robots = self.text.partition('<a id="robots"></a>')
+        self.assertIn("](#slam)", intro)
+        text = intro + marker + robots.replace("](#slam)", "]", 1)
+        _, errors = check_catalog(text)
+        self.assertTrue(any("missing robot topic link #slam" in e for e in errors), errors)
+
+    def test_robot_links_must_be_in_the_contiguous_topic_table(self):
+        intro, marker, robots = self.text.partition('<a id="robots"></a>')
+        intro += marker + "\n\n[Home](#top) | [More](#ml)\n"
+        _, errors = check_catalog(intro + robots)
+        self.assertEqual(errors, [])
+        lines = robots.splitlines()
+        row = next(i for i, line in enumerate(lines) if "](#driving)" in line)
+        lines.insert(row, "")
+        _, errors = check_catalog(intro + "\n".join(lines))
+        self.assertTrue(any("missing robot topic link #driving" in e for e in errors))
+
+    def test_robot_topic_summary_tracks_headings_and_ignores_code_samples(self):
+        text = re.sub(r"\d+ 个机器人专题", "0 个机器人专题", self.text, count=1)
+        _, errors = check_catalog(text)
+        self.assertTrue(any("Robot topic total must be" in e for e in errors), errors)
+        text = self.text.replace("#driving", "#road-vehicles").replace(
+            'id="driving"', 'id="road-vehicles"'
+        )
+        sample = '\n~~~md\n<a id="sample"></a>\n### Demo\n| [Try](#sample) |\n~~~\n'
+        text = text.replace('<a id="robots"></a>', '<a id="robots"></a>' + sample)
+        _, errors = check_catalog(text)
+        self.assertEqual(errors, [])
+
+    def test_new_topic_needs_an_explicit_anchor(self):
+        anchor = '<a id="tools"></a>'
+        text = self.text.replace(anchor, "### New topic\n\n" + anchor, 1)
+        _, errors = check_catalog(text)
+        self.assertTrue(any("robot topic needs an explicit anchor" in e for e in errors))
 
     def test_readme_examples_are_not_navigation(self):
         example = (

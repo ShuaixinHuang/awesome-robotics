@@ -39,6 +39,61 @@ def without_code_spans(text):
     )
 
 
+def check_robot_topics(navigation):
+    """Match the robot navigation table to the section's level-three headings."""
+    errors = []
+    topics = {}
+    links = {}
+    in_robots = False
+    in_table = False
+    pending = None
+    heading_count = 0
+    for number, line in enumerate(navigation.splitlines(), 1):
+        anchor = re.fullmatch(r'<a id="([^"]+)"></a>', line)
+        if anchor and anchor[1] in (*SECTIONS, "top", "credits"):
+            in_robots = anchor[1] == "robots"
+            pending = None
+            continue
+        if not in_robots:
+            continue
+        if anchor:
+            pending = anchor[1]
+        elif line.startswith("### "):
+            heading_count += 1
+            if pending is None:
+                errors.append(f"Line {number}: robot topic needs an explicit anchor")
+            else:
+                topics[pending] = number
+            pending = None
+        elif not heading_count:
+            # Only collect rows after the Markdown table delimiter. An ordinary
+            # line of links separated by pipes is not part of the topic table.
+            if "|" not in line:
+                in_table = False
+                continue
+            if not in_table:
+                cells = line.strip().strip("|").split("|")
+                in_table = len(cells) > 1 and all(
+                    re.fullmatch(r":?-+:?", cell.strip()) for cell in cells
+                )
+                continue
+            for target in re.findall(r"\]\(#([^)]+)\)", line):
+                if target in links:
+                    errors.append(f"Line {number}: duplicate robot topic link #{target}")
+                links[target] = number
+
+    for topic, number in topics.items():
+        if topic not in links:
+            errors.append(f"Line {number}: missing robot topic link #{topic}")
+    for target, number in links.items():
+        if target not in topics:
+            errors.append(f"Line {number}: not a robot topic: #{target}")
+    summary = re.search(r"\*\*(\d+) 个机器人专题\*\*", navigation)
+    if summary is None or int(summary[1]) != heading_count:
+        errors.append(f"Robot topic total must be {heading_count}")
+    return errors
+
+
 def check_catalog(text):
     errors = []
     counts = dict.fromkeys(SECTIONS, 0)
@@ -46,6 +101,7 @@ def check_catalog(text):
     repositories = {}
     text = without_fenced_code(text)
     navigation = without_code_spans(text)
+    errors.extend(check_robot_topics(navigation))
     anchors = re.findall(r'<a id="([^"]+)"></a>', navigation)
     if len(anchors) != len(set(anchors)):
         errors.append("Duplicate explicit navigation anchor")
