@@ -2,6 +2,8 @@
 
 ## 2026-12-29
 
+- 将原来标为开发板的 [ESP-IDF](https://github.com/espressif/esp-idf) 更正为固件开发框架，另收录 [ESP32-DevKitC V4 开发板手册](https://docs.espressif.com/projects/esp-dev-kits/zh_CN/latest/esp32/esp32-devkitc/user_guide.html)。总数 234，嵌入式系统 15。在 Windows、Python 3.12.10 下使用 [ESP-IDF v6.1.1](https://github.com/espressif/esp-idf/releases/tag/v6.1.1) 的工具实跑[分区表练习](docs/learning-paths.md#esp32-partitions)，验证了自动对齐和分区重叠报错，未编译固件或连接开发板。
+
 - 收录 [NetworkX](https://github.com/networkx/networkx)，新增[移动机器人栅格选路练习](docs/learning-paths.md#grid-path-cost)。总数 233，机器人方向 176。在 Windows、Python 3.12.10 和 [NetworkX 3.7](https://pypi.org/project/networkx/3.7/) 下调整过门时间，验证了绕行更快、直行更快和两者耗时相同三种情况。仅使用合成栅格，未运行 ROS 或连接硬件。
 
 - 修复目录检查漏掉未加粗项目名的问题。资源表中的普通文本条目也会计入总数和分类数量，并检查重复项目、列数和来源链接。资源总数保持 232，机器人方向 175。
