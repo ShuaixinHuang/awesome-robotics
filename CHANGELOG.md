@@ -2,6 +2,8 @@
 
 ## 2026-12-29
 
+- 收录 [Xacro](https://github.com/ros/xacro)，新增[双相机支架间距练习](docs/learning-paths.md#xacro-mounts)。总数 232，机器人方向 175。在 Windows、Python 3.12.10 和 [Xacro 2.2.0](https://pypi.org/project/xacro/2.2.0/) 下生成两份 URDF，核对了 20 厘米和 30 厘米间距下的父子连杆和关节位置。未运行仿真或连接硬件。
+
 - 收录 [SciPy RigidTransform](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.transform.RigidTransform.html)，新增[用已知点检查四元数顺序的练习](docs/learning-paths.md#sensor-transform)。总数 231，机器人方向 174。在 Windows、Python 3.14.3 和 [SciPy 1.17.0](https://pypi.org/project/scipy/1.17.0/) 下验证了默认顺序、分量错位和指定 `scalar_first=True` 三种情况。仅使用合成坐标，未接入 ROS 或实机。
 
 - 修复离线导航检查对代码示例的误判。单行行内代码和围栏代码块中的示例链接、锚点不再参与导航检查，实际失效的链接仍按原文件行号报告。资源总数保持 230。

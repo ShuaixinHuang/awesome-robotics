@@ -5,6 +5,7 @@ Explore a Chinese-language catalog of robotics and embodied AI resources, with l
 | If you want to… | Start with |
 | --- | --- |
 | Explore simulation without robot hardware | Load a sample robot from [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie), then browse [simulation and datasets](../README.md#simulation). |
+| Generate a URDF from one parameter | Use [Xacro](https://github.com/ros/xacro/wiki) to [change the spacing between two camera mounts (Chinese)](learning-paths.md#xacro-mounts) and check both joint origins without ROS. |
 | Collect data for a robot arm | Follow the [LeRobot documentation](https://huggingface.co/docs/lerobot) and replay a recorded episode before training. |
 | Check a sensor-to-base transform | Use [SciPy RigidTransform](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.transform.RigidTransform.html) and a [known point (Chinese)](learning-paths.md#sensor-transform) to catch a quaternion ordering mistake that a round trip can miss. |
 | Try a vision-language-action policy | Run the upstream [OpenPI inference example](https://github.com/Physical-Intelligence/openpi#readme) and browse [other VLA projects](../README.md#vla). |
