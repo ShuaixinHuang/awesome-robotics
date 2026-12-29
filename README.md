@@ -47,7 +47,7 @@
 
 | 目标 | 入口 | 适合查找 |
 | --- | --- | --- |
-| 学习机器人感知与定位 | [SLAM、感知与状态估计](#slam) · [用 evo 评估轨迹](docs/learning-paths.md#evo-trajectory) | 教材代码、视觉惯性定位、激光建图、轨迹误差 |
+| 学习机器人感知与定位 | [SLAM、感知与状态估计](#slam) · [按录包话题选 VINS 配置](docs/learning-paths.md#vins-euroc-inputs) · [用 evo 评估轨迹](docs/learning-paths.md#evo-trajectory) | 教材代码、视觉惯性定位、激光建图、轨迹误差 |
 | 核对传感器坐标变换 | [用 SciPy 检查已知点](docs/learning-paths.md#sensor-transform) | 四元数顺序、旋转与平移、逆变换 |
 | 生成参数化机器人模型 | [用 Xacro 调整双相机支架间距](docs/learning-paths.md#xacro-mounts) | URDF、固定关节、左右对称布局 |
 | 判断相机是否跟随机械臂运动 | [从 Cobot Magic 的 URDF 查相机安装位置](docs/learning-paths.md#cobot-camera-links) | URDF、相机支架、关节状态 |
@@ -319,8 +319,8 @@ ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执�
 | **SciPy RigidTransform** | SciPy Developers | [官方文档](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.transform.RigidTransform.html) | 用旋转和平移将传感器测得的点换算到机器人基座坐标系。可用[已知点练习](docs/learning-paths.md#sensor-transform)排查四元数分量顺序错误。 |
 | **KISS-ICP** | PRBonn | [GitHub](https://github.com/PRBonn/kiss-icp) | 基于迭代最近点（ICP）算法，从激光雷达点云序列估计运动轨迹。 |
 | **evo** | Michael Grupp | [GitHub](https://github.com/MichaelGrupp/evo) | 绘制里程计和 SLAM 轨迹，对照参考轨迹计算绝对与相对位姿误差。 |
-| **VINS-Mono** | 香港科技大学 | [GitHub](https://github.com/HKUST-Aerial-Robotics/VINS-Mono) | 鲁棒通用的单目视觉惯性状态估计器，VIO/SLAM领域经典项目。 |
-| **VINS-Fusion** | 香港科技大学 | [GitHub](https://github.com/HKUST-Aerial-Robotics/VINS-Fusion) | 基于优化的多传感器状态估计器，支持单/双目相机+IMU融合。 |
+| **VINS-Mono** | 香港科技大学 | [GitHub](https://github.com/HKUST-Aerial-Robotics/VINS-Mono) | 用单目图像和 IMU 数据估计位姿。可从 [EuRoC 启动文件](https://github.com/HKUST-Aerial-Robotics/VINS-Mono/blob/90dabb5ec79946ae42fd2e1e91d4e69aabe1e25d/vins_estimator/launch/euroc.launch)找到对应的[相机和 IMU 配置](https://github.com/HKUST-Aerial-Robotics/VINS-Mono/blob/90dabb5ec79946ae42fd2e1e91d4e69aabe1e25d/config/euroc/euroc_config.yaml)。 |
+| **VINS-Fusion** | 香港科技大学 | [GitHub](https://github.com/HKUST-Aerial-Robotics/VINS-Fusion) | 支持单目加 IMU、双目加 IMU，也能仅用双目图像估计位姿。用 [EuRoC 配置对照表](docs/learning-paths.md#vins-euroc-inputs)检查录包是否缺少所需话题。 |
 | **LIO-SAM** | TixiaoShan | [GitHub](https://github.com/TixiaoShan/LIO-SAM) | 紧耦合激光惯性里程计（通过平滑和建图），被广泛引用的LiDAR SLAM方案。 |
 | **StrataSLAM** | EasyNavigation | [GitHub](https://github.com/EasyNavigation/StrataSLAM) | 面向 ROS 2 Jazzy 和 Lyrical 的多楼层 SLAM。按楼层生成子地图，再离线融合成全局地图。上游提供双层建筑仿真 rosbag 建图教程。Apache-2.0。 |
 | **FAST_LIO** | 港大MARS实验室 | [GitHub](https://github.com/hku-mars/FAST_LIO) | 计算高效且鲁棒的LiDAR惯性里程计，港大MARS实验室代表作。 |

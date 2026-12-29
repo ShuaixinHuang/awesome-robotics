@@ -148,6 +148,43 @@ np.testing.assert_allclose(base_point, [0.5, 1, 0.2], atol=1e-9)
 
 再把四元数改成 `[s, 0, 0, s]`，模拟把 `w` 放在首位却仍按默认顺序读取的情况。此时得到 `(1.5, 0, 0.2)`，往返断言仍通过，因为同一个错误变换和它的逆会相互抵消。最后一项已知点断言会失败。若输入确实是 `w, x, y, z`，使用 `Rotation.from_quat([s, 0, 0, s], scalar_first=True)` 再试。
 
+<a id="vins-euroc-inputs"></a>
+
+## 只有左右相机图像，VINS-Fusion 能跑哪种配置？
+
+假设录包里只有 `/cam0/image_raw` 和 `/cam1/image_raw`，可以选仅双目配置。VINS-Fusion 的三份 [EuRoC 示例](https://github.com/HKUST-Aerial-Robotics/VINS-Fusion/blob/be55a937a57436548ddfb1bd324bc1e9a9e828e0/README.md#3-euroc-example)都写了 `imu_topic` 和 `image1_topic`。ROS 1 的 `vins_node` 启动时会[读取两个参数](https://github.com/HKUST-Aerial-Robotics/VINS-Fusion/blob/be55a937a57436548ddfb1bd324bc1e9a9e828e0/vins_estimator/src/estimator/parameters.cpp#L82-L162)，按 `num_of_cam` 决定订阅几路图像，按 `imu` 决定[是否订阅惯性数据](https://github.com/HKUST-Aerial-Robotics/VINS-Fusion/blob/be55a937a57436548ddfb1bd324bc1e9a9e828e0/vins_estimator/src/rosNodeTest.cpp#L253-L263)。
+
+| 示例配置 | `num_of_cam` | `imu` | 所需传感器话题 |
+| --- | --- | --- | --- |
+| [单目加 IMU](https://github.com/HKUST-Aerial-Robotics/VINS-Fusion/blob/be55a937a57436548ddfb1bd324bc1e9a9e828e0/config/euroc/euroc_mono_imu_config.yaml) | 1 | 1 | `/cam0/image_raw`、`/imu0` |
+| [双目加 IMU](https://github.com/HKUST-Aerial-Robotics/VINS-Fusion/blob/be55a937a57436548ddfb1bd324bc1e9a9e828e0/config/euroc/euroc_stereo_imu_config.yaml) | 2 | 1 | `/cam0/image_raw`、`/cam1/image_raw`、`/imu0` |
+| [仅双目](https://github.com/HKUST-Aerial-Robotics/VINS-Fusion/blob/be55a937a57436548ddfb1bd324bc1e9a9e828e0/config/euroc/euroc_stereo_config.yaml) | 2 | 0 | `/cam0/image_raw`、`/cam1/image_raw` |
+
+在 Python 3.14 虚拟环境中运行 `python -m pip install opencv-python==4.13.0.92`。下面用 [OpenCV](https://pypi.org/project/opencv-python/4.13.0.92/) 的 `FileStorage` 读取三份配置，逐一打印缺失的话题。运行时需要联网，无需安装 ROS 或下载数据集。
+
+```python
+from urllib.request import urlopen
+
+import cv2
+
+base = ("https://raw.githubusercontent.com/HKUST-Aerial-Robotics/VINS-Fusion/"
+        "be55a937a57436548ddfb1bd324bc1e9a9e828e0/config/euroc/")
+available = {"/cam0/image_raw", "/cam1/image_raw"}
+
+for mode in ("mono_imu", "stereo_imu", "stereo"):
+    with urlopen(base + f"euroc_{mode}_config.yaml", timeout=15) as response:
+        yaml = response.read().decode("utf-8")
+    cfg = cv2.FileStorage(yaml, cv2.FILE_STORAGE_READ | cv2.FILE_STORAGE_MEMORY)
+    count = int(cfg.getNode("num_of_cam").real())
+    needed = {cfg.getNode(f"image{i}_topic").string() for i in range(count)}
+    if cfg.getNode("imu").real():
+        needed.add(cfg.getNode("imu_topic").string())
+    cfg.release()
+    print(mode, sorted(needed - available))
+```
+
+前两行都缺 `/imu0`，只有 `stereo` 输出空列表。再把 `available` 改成 `{"/cam0/image_raw", "/imu0"}`，此时只有 `mono_imu` 的话题齐全。换成自己的录包时，除了话题名，还要核对时间同步和相机标定参数。
+
 <a id="evo-trajectory"></a>
 
 ## 用 evo 区分绝对位姿误差和相对位姿误差
