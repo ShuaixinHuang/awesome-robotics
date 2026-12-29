@@ -12,7 +12,7 @@
 
 连接代码、硬件、模型与学习资料。
 
-**233 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
+**234 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
 
 [🚀 快速开始](#quick-start) · [🧭 资源导航](#navigation) · [🆕 本期精选](#weekly) · [参与贡献](CONTRIBUTING.md) · [English quick guide](docs/start-here-en.md)
 
@@ -35,7 +35,7 @@
 | 方向 | 内容概览 | 条目数 |
 | :--- | :--- | ---: |
 | [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 176 |
-| [🔌 嵌入式系统](#embedded) | 开发板、边缘视觉、智能硬件与 DIY 电子项目 | 14 |
+| [🔌 嵌入式系统](#embedded) | 开发板、固件开发、边缘视觉、智能硬件与 DIY 电子项目 | 15 |
 | [⚙️ 架构与操作系统](#arch-os) | RISC-V、实时操作系统与机器人运行时 | 5 |
 | [🧠 机器学习](#ml) | 视觉语言模型、推理引擎、视觉与语音工具 | 38 |
 
@@ -58,6 +58,7 @@
 | 无硬件练习 ROS 2 录包与回放 | [录制与回放](docs/learning-paths.md#ros2-record-replay) · [用 Python 离线读取](docs/learning-paths.md#rosbags-offline) | 话题录制、消息内容检查和回放 |
 | 排查 ROS 2 回调时序 | [Jazzy 运行事件跟踪](docs/learning-paths.md#ros2-callback-tracing) | 采集运行事件并检查订阅回调耗时 |
 | 构建仿真与采集流程 | [仿真、数据集与遥操作](#simulation) | 仿真器、数据采集与遥操作 |
+| 给 ESP32 传感器节点预留配置空间 | [离线检查分区表](docs/learning-paths.md#esp32-partitions) | NVS 容量、应用分区对齐、地址重叠 |
 
 [↑ 返回顶部](#top)
 
@@ -451,7 +452,8 @@ ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执�
 | **妖姬 – 增强现实电子植物** | 云飞机器人实验室 | [GitHub](https://github.com/automaticdai/arduino-yaoji) | 妖姬是云飞实验室在极客大赛中的48小时极限创作作品。妖姬是一款概念式的互动电子植物，采用了Arduino + Android的方案，融合了信息与物理的概念式作品。 |
 | **YF Smart Home** | 云飞机器人实验室 | [GitHub](https://github.com/yfrobotics/yf-home-iot) | 云飞智能家居项目旨在探索新的智能家居系统解决方案。 |
 | **树莓派温湿度气象站** | 云飞机器人实验室 | [GitHub](https://github.com/automaticdai/rpi-environmental-sensing) | 基于树莓派的开源温湿度气象站。 |
-| **ESP32智能家居开发板** | 乐鑫科技 (Espressif) | [GitHub](https://github.com/espressif/esp-idf) | ESP32系列芯片的官方开发框架和示例项目。 |
+| **ESP32-DevKitC V4** | 乐鑫科技 (Espressif) | [开发板手册](https://docs.espressif.com/projects/esp-dev-kits/zh_CN/latest/esp32/esp32-devkitc/user_guide.html) | 接入传感器前查阅 J1、J3 排针表并核对板载模组。搭载 ESP32-WROVER 系列模组的版本将 GPIO16 和 GPIO17 留作内部使用。 |
+| **ESP-IDF** | 乐鑫科技 (Espressif) | [GitHub](https://github.com/espressif/esp-idf) · [ESP32 入门](https://docs.espressif.com/projects/esp-idf/zh_CN/stable/esp32/get-started/index.html) | 乐鑫官方固件开发框架。可先用[分区表工具](docs/learning-paths.md#esp32-partitions)离线检查传感器配置扩容后应用程序的起始地址。 |
 | **LicheeRV开发板项目** | 矽速科技 (Sipeed) | [GitHub](https://github.com/sipeed/LicheeRV-Nano-Build) | LicheeRV-Nano的构建项目和开发工具。 |
 | **MaixPy** | 矽速科技（Sipeed） | [GitHub](https://github.com/sipeed/MaixPy) | 面向 MaixCAM 系列的 Python 边缘视觉与 AI 开发工具；K210 的 MicroPython 版本属于 MaixPy-v1。 |
 

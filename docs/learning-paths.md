@@ -218,6 +218,31 @@ with AnyReader([Path("chatter-demo")]) as reader:
 
 回调耗时反映单次回调从开始到结束的时间。排查从发布到接收的延迟时，还需要对照消息传输和执行器调度事件。
 
+<a id="esp32-partitions"></a>
+
+## 给 ESP32 传感器配置多留 4 KiB，应用分区会移动多少？
+
+假设传感器节点用非易失性存储（NVS）保存配置。要把容量从 28 KiB 增至 32 KiB，可以先用 ESP-IDF 的[分区表工具](https://docs.espressif.com/projects/esp-idf/zh_CN/v6.1.1/esp32/api-guides/partition-tables.html)检查后面应用程序的位置。这个练习只处理本地文件，无需开发板。
+
+在空目录中保存乐鑫 [ESP-IDF v6.1.1 的 `gen_esp32part.py`](https://github.com/espressif/esp-idf/blob/v6.1.1/components/partition_table/gen_esp32part.py) 源文件。将下面的内容保存为 `layout.csv`，留空两个 `Offset` 字段，让工具计算起始地址。
+
+```csv
+# Name, Type, SubType, Offset, Size
+nvs, data, nvs, , 28K
+factory, app, factory, , 1M
+```
+
+用 Python 3.12 生成二进制分区表，再把它读回为文本。
+
+```bash
+python gen_esp32part.py layout.csv layout.bin
+python gen_esp32part.py layout.bin
+```
+
+第一次输出中，`nvs` 从 `0x9000` 开始，`factory` 从 `0x10000` 开始。把 `28K` 改为 `32K`，重跑两条命令。此时 NVS 后的第一个空闲地址是 `0x11000`，而应用分区必须按 64 KiB 对齐，所以 `factory` 移到 `0x20000`，比原来后移了 64 KiB。
+
+保留 `32K`，把最后一行改成 `factory, app, factory, 0x10000, 1M`，只运行第一条命令。工具应报告 `Partitions overlap`，因为固定的应用起点落在扩容后的 NVS 内。该示例只检查分区布局，未验证固件大小或设备启动。
+
 ## 选择前确认
 
 - **数据与硬件：** 确认关节顺序、单位、频率、相机标定和动作空间。训练与部署配置应保持一致。
