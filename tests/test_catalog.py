@@ -18,6 +18,18 @@ class CatalogTests(unittest.TestCase):
         _, errors = check_catalog(self.text.replace('<a id="vla"></a>', ""))
         self.assertTrue(any("#vla" in error for error in errors))
 
+    def test_readme_examples_are_not_navigation(self):
+        example = (
+            '\n`<a id="vla"></a>` and ``[Sample](#inline)``\n'
+            '````markdown\n```\n[Sample](#fenced)\n<a id="ml"></a>\n'
+            '| **Sample** | Team | [Source](https://example.com) | Example |\n````\n'
+        )
+        text = self.text.replace('<a id="vla"></a>', '<a id="vla"></a>' + example)
+        _, errors = check_catalog(text)
+        self.assertEqual(errors, [])
+        _, errors = check_catalog(self.text.replace('<a id="vla"></a>', "") + example)
+        self.assertTrue(any("#vla" in error for error in errors))
+
     def test_detached_table_rows_are_reported(self):
         _, errors = check_catalog(
             self.text.replace("\n| **robot-data-diff**", "\n\n| **robot-data-diff**")
@@ -67,6 +79,32 @@ class CatalogTests(unittest.TestCase):
 
     def test_real_documentation_links_pass(self):
         self.assertEqual(check_documentation_links(ROOT), [])
+
+    def test_code_samples_neither_define_anchors_nor_create_links(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "README.md").write_text(
+                "[Example](guide.md#example) [Hidden](guide.md#hidden)\n"
+                "[Real](guide.md#real)\n",
+                encoding="utf-8",
+            )
+            (root / "guide.md").write_text(
+                'Use `<a id="example"></a>` before a heading.\n'
+                '   ~~~markdown\n<a id="hidden"></a>\n```\n[Sample](absent.md)\n'
+                '   ~~~~\n<a id="real"></a>\n'
+                '`[Sample](absent.md)` and [Real](missing.md)\n'
+                r'\` [Visible](visible.md) \`',
+                encoding="utf-8",
+            )
+            self.assertCountEqual(
+                check_documentation_links(root),
+                [
+                    "README.md:1: missing explicit anchor in guide.md#example",
+                    "README.md:1: missing explicit anchor in guide.md#hidden",
+                    "guide.md:8: missing Markdown target missing.md",
+                    "guide.md:9: missing Markdown target visible.md",
+                ],
+            )
 
     def test_relative_markdown_targets_and_anchors_are_checked(self):
         with TemporaryDirectory() as directory:

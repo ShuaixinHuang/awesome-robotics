@@ -1,5 +1,9 @@
 # awesome-robotics 更新记录
 
+## 2026-12-29
+
+- 修复离线导航检查对代码示例的误判。单行行内代码和围栏代码块中的示例链接、锚点不再参与导航检查，实际失效的链接仍按原文件行号报告。资源总数保持 230。
+
 ## 2026-12-28
 
 - 收录 [Rosbags](https://ternaris.gitlab.io/rosbags/)，为 ROS 2 录制与回放路线补充[用 Python 离线读取消息的示例](docs/learning-paths.md#rosbags-offline)。总数 230，机器人方向 173。在 Windows、Python 3.14.3 和 [Rosbags 0.11.11](https://pypi.org/project/rosbags/0.11.11/) 下用合成 MCAP 验证了多话题筛选、首条文本和计数，以及话题缺失、类型不符和空话题的情况。未运行 ROS 2 节点或使用实机录包。
