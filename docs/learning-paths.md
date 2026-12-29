@@ -9,6 +9,40 @@
 | 已有数据研究 VLA | [OpenPI](https://github.com/Physical-Intelligence/openpi#readme) | 先运行官方推理示例，再检查数据格式、动作空间和模型配置，按官方示例微调 | 自有样本能通过数据转换与推理；评估与训练数据分离 |
 | ROS 2 机械臂应用 | [MoveIt 2 教程](https://moveit.picknik.ai/main/index.html) | 先在示例机器人中规划，再接入自己的 URDF、关节限制和控制器 | 仿真中完成碰撞检查、规划与执行 |
 
+<a id="arm-tip-singularity"></a>
+
+## 机械臂快伸直时，为什么关节要转得更快？
+
+一条平面机械臂有两根各长 0.5 米的连杆。肩、肘都绕 z 轴转动，零位时两杆沿 x 轴伸直。把末端坐标系的原点放在臂尖，x 轴始终沿第二根连杆指向臂尖。让机械臂分别从三个肘角出发，初始肩角均为 0°。要让臂尖瞬间沿自身 x 轴以 0.1 米/秒向前运动，两个关节各要转多快？
+
+在 Python 3.12 虚拟环境中运行 `python -m pip install modern-robotics==1.1.1 numpy==2.0.2`。用 [Modern Robotics](https://pypi.org/project/modern-robotics/1.1.1/) 的[本体雅可比矩阵](https://modernrobotics.northwestern.edu/nu-gm-book-resource/5-1-2-body-jacobian/)把关节角速度映射到末端速度。零位时，肩、肘距臂尖分别为 1 米和 0.5 米，因此单独以 1 弧度/秒转动时，分别产生 1 米/秒和 0.5 米/秒的末端 y 向速度。
+
+```python
+import modern_robotics as mr
+import numpy as np
+
+# 每列对应一个关节，前三行是角速度，后三行是线速度。
+B = np.array([[0, 0, 1, 0, 1.0, 0],
+              [0, 0, 1, 0, 0.5, 0]]).T
+target = np.array([0.1, 0.0])  # 末端坐标系中的 x、y 速度，单位为米/秒
+for elbow in (90, 5, 0):
+    q = np.deg2rad([0, elbow])
+    J = mr.JacobianBody(B, q)[3:5, :]
+    rates, _, rank, _ = np.linalg.lstsq(J, target, rcond=None)
+    error = np.linalg.norm(J @ rates - target)
+    print(elbow, rank, np.round(rates, 3), round(error, 3))
+```
+
+每次都沿第二根连杆向前，所以目标速度在末端坐标系中相同，在固定坐标系中的方向随肘角改变。这里只关心平面内的线速度，取第 4、5 行，用 [NumPy 最小二乘法](https://numpy.org/doc/2.0/reference/generated/numpy.linalg.lstsq.html)求关节角速度。最后一列是用求出的角速度重算末端速度后，与目标速度之差的长度。
+
+| 初始肘角 | 平面速度矩阵的秩 | 肩、肘角速度（弧度/秒） | 速度误差（米/秒） |
+| ---: | ---: | ---: | ---: |
+| 90° | 2 | 0.200，−0.200 | 0.000 |
+| 5° | 2 | 2.295，−4.581 | 0.000 |
+| 0° | 1 | 0.000，0.000 | 0.100 |
+
+从 90° 到 5°，两次都能达到目标，但肘关节所需的角速度大小已增至约 23 倍。完全伸直时，两个关节都只能让臂尖瞬间沿 y 方向运动，平面速度矩阵的秩降到 1。在这个[奇异位形](https://modernrobotics.northwestern.edu/nu-gm-book-resource/5-3-singularities/)下，任何关节角速度都无法减小 x 向误差，最小二乘法给出的最小范数解为零。这个例子只计算瞬时速度，未考虑关节限速或碰撞。
+
 <a id="xacro-mounts"></a>
 
 ## 用 Xacro 调整双相机支架间距

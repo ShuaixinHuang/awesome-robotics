@@ -12,7 +12,7 @@
 
 连接代码、硬件、模型与学习资料。
 
-**234 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
+**235 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
 
 [🚀 快速开始](#quick-start) · [🧭 资源导航](#navigation) · [🆕 本期精选](#weekly) · [参与贡献](CONTRIBUTING.md) · [English quick guide](docs/start-here-en.md)
 
@@ -34,7 +34,7 @@
 
 | 方向 | 内容概览 | 条目数 |
 | :--- | :--- | ---: |
-| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 176 |
+| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 177 |
 | [🔌 嵌入式系统](#embedded) | 开发板、固件开发、边缘视觉、智能硬件与 DIY 电子项目 | 15 |
 | [⚙️ 架构与操作系统](#arch-os) | RISC-V、实时操作系统与机器人运行时 | 5 |
 | [🧠 机器学习](#ml) | 视觉语言模型、推理引擎、视觉与语音工具 | 38 |
@@ -52,6 +52,7 @@
 | 生成参数化机器人模型 | [用 Xacro 调整双相机支架间距](docs/learning-paths.md#xacro-mounts) | URDF、固定关节、左右对称布局 |
 | 训练机器人操作策略 | [具身智能与 VLA](#vla) | 模型、训练与推理入口 |
 | 开发机械臂应用 | [机械臂、抓取与操作](#manipulation) | 驱动、运动规划、抓取与操作基准 |
+| 理解机械臂伸直时的运动限制 | [用 Modern Robotics 比较三种肘角](docs/learning-paths.md#arm-tip-singularity) | 末端速度、雅可比矩阵、奇异位形 |
 | 研究运动控制 | [人形与足式机器人](#legged) | 强化学习、全身控制和硬件资料 |
 | 理解移动机器人为什么绕路 | [用 NetworkX 比较两条路线](docs/learning-paths.md#grid-path-cost) | 栅格地图、A* 搜索、通行时间 |
 | 无硬件学习 ROS 2 移动导航 | [Gazebo、Nav2 实践路线](docs/learning-paths.md#ros2-navigation) | 仿真、定位、路径规划和目标点导航 |
@@ -273,6 +274,7 @@ ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执�
 | **ufca_ik_moveit** | Weiwei Wan、Kensuke Harada | [GitHub](https://github.com/wanweiwei07/ufca_ik_moveit) | MoveIt 2 逆运动学插件，面向六转动关节机械臂，也支持固定一个关节的七轴机械臂。启动时从机器人模型读取运动链，无需为每款机械臂生成求解器。MIT。 |
 | **plugged-in** | Yadunund | [GitHub](https://github.com/Yadunund/plugged-in) | AI for Industry Challenge 的 UR5e 插接策略，使用腕部相机定位接口并通过阻抗控制插入 SFP 或 SC 插头。上游提供 Gazebo 评估说明。Apache-2.0。 |
 | **MoveIt 2** | MoveIt 社区 | [GitHub](https://github.com/moveit/moveit2) | ROS 2 机器人操作框架，整合运动规划、运动学、碰撞检测与执行接口，用于机械臂应用开发。 |
+| **Modern Robotics** | NxRLab，Huan Weng 等 | [GitHub](https://github.com/NxRLab/ModernRobotics) · [Python 包](https://pypi.org/project/modern-robotics/) | 同名教材的配套代码库，提供 Python、MATLAB 和 Mathematica 实现。可用[两连杆练习](docs/learning-paths.md#arm-tip-singularity)计算不同姿态下实现同一末端速度所需的关节角速度。 |
 | **Arm Planning Is Not Magic** | Autonomics Labs | [课程](https://autonomics-labs.github.io/arm-planning-is-not-magic/v2/) · [GitHub](https://github.com/autonomics-labs/arm-planning-is-not-magic) | 以仿真 UR5 为例的机械臂运动规划课程，涵盖运动学、碰撞检测、RRT 与 PRM、时间参数化和轨迹跟踪，提供交互式可视化、笔记本和练习。仓库采用 MIT 许可证。 |
 | **teleop2servo** | AGH-CEAI | [GitHub](https://github.com/AGH-CEAI/teleop2servo) | 面向 ROS 2 Humble 的 MoveIt 2 Servo 输入工具，将键盘或游戏手柄输入转换为末端速度或关节速度指令。Apache-2.0。 |
 | **batchplan-ros** | natsuku-lab | [GitHub](https://github.com/natsuku-lab/batchplan-ros) | ROS 2 批量运动规划工具，提供独立规划节点和可选的 MoveIt 插件，支持多臂逆运动学及碰撞感知规划。官方提供可在 CPU 上运行的 Panda 模拟硬件演示。Apache-2.0。 |

@@ -2,6 +2,8 @@
 
 ## 2026-12-29
 
+- 收录 [Modern Robotics](https://github.com/NxRLab/ModernRobotics)，新增[两连杆机械臂奇异位形练习](docs/learning-paths.md#arm-tip-singularity)。总数 235，机器人方向 177。已在 Windows、Python 3.12.10、[modern-robotics 1.1.1](https://pypi.org/project/modern-robotics/1.1.1/) 和 [NumPy 2.0.2](https://pypi.org/project/numpy/2.0.2/) 下核对三个肘角的矩阵秩、关节角速度和末端速度误差。仅用理想平面模型计算，未连接硬件。
+
 - 目录检查现在会核对首页的机器人专题数，报告专题导航表中漏掉的入口、重复链接和指向其他分类的链接。现有 8 个机器人专题、234 个资源条目保持不变。
 
 - 根据[官方迁移说明](https://github.com/OpenAtomFoundation/TobudOS)更新 TencentOS Tiny 开源项目的目录入口，保留旧名以便检索，并分别链接 [TobudOS](https://atomgit.com/tobudos) 的内核、开发文档、硬件适配和物联网组件。已核对四个仓库的页面和 Git 默认分支，未编译或上板。总数仍为 234，架构与操作系统 5 项。
