@@ -9,6 +9,51 @@
 | 已有数据研究 VLA | [OpenPI](https://github.com/Physical-Intelligence/openpi#readme) | 先运行官方推理示例，再检查数据格式、动作空间和模型配置，按官方示例微调 | 自有样本能通过数据转换与推理；评估与训练数据分离 |
 | ROS 2 机械臂应用 | [MoveIt 2 教程](https://moveit.picknik.ai/main/index.html) | 先在示例机器人中规划，再接入自己的 URDF、关节限制和控制器 | 仿真中完成碰撞检查、规划与执行 |
 
+<a id="xacro-mounts"></a>
+
+## 用 Xacro 调整双相机支架间距
+
+两个相机支架以 `base_link` 为中心，沿 y 轴对称安装，左侧为正。要把间距从 20 厘米改为 30 厘米，可以用一个[带参数的宏](https://github.com/ros/xacro/wiki)生成左右两组连杆和固定关节，只改一次间距。
+
+在已激活的 Python 3.8+ 虚拟环境中运行 `python -m pip install xacro==2.2.0`（[版本说明](https://pypi.org/project/xacro/2.2.0/)）。本练习无需 ROS 或硬件。将以下内容保存为 `rig.urdf.xacro`，`spacing` 表示两个支架中心之间的距离，单位为米。
+
+```xml
+<?xml version="1.0"?>
+<robot name="camera_rig" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="spacing" default="0.20"/>
+  <xacro:property name="width" value="$(arg spacing)"/>
+  <link name="base_link"/>
+
+  <xacro:macro name="mount" params="side sign">
+    <link name="${side}_mount"/>
+    <joint name="${side}_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="${side}_mount"/>
+      <origin xyz="0 ${sign * width / 2} 0"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:mount side="left" sign="1"/>
+  <xacro:mount side="right" sign="-1"/>
+</robot>
+```
+
+在文件所在目录运行以下命令。第一次使用默认间距，第二次通过命令行覆盖 `spacing`。
+
+```bash
+xacro -o rig-20.urdf rig.urdf.xacro
+xacro -o rig-30.urdf rig.urdf.xacro spacing:=0.30
+```
+
+打开两份 URDF，比较两个关节的 `origin` 中 `xyz` 的第二个数。每侧偏移量是间距的一半，左右坐标相减就能还原间距。
+
+| 输出文件 | `left_joint` 的 y 坐标 | `right_joint` 的 y 坐标 |
+| --- | ---: | ---: |
+| `rig-20.urdf` | 0.10 米 | −0.10 米 |
+| `rig-30.urdf` | 0.15 米 | −0.15 米 |
+
+示例只定义连杆和关节的相对位置，未添加可视几何或碰撞模型。
+
 <a id="sensor-transform"></a>
 
 ## 用已知点检查传感器到基座的坐标变换

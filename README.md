@@ -12,7 +12,7 @@
 
 连接代码、硬件、模型与学习资料。
 
-**231 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
+**232 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
 
 [🚀 快速开始](#quick-start) · [🧭 资源导航](#navigation) · [🆕 本期精选](#weekly) · [参与贡献](CONTRIBUTING.md) · [English quick guide](docs/start-here-en.md)
 
@@ -34,7 +34,7 @@
 
 | 方向 | 内容概览 | 条目数 |
 | :--- | :--- | ---: |
-| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 174 |
+| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 175 |
 | [🔌 嵌入式系统](#embedded) | 开发板、边缘视觉、智能硬件与 DIY 电子项目 | 14 |
 | [⚙️ 架构与操作系统](#arch-os) | RISC-V、实时操作系统与机器人运行时 | 5 |
 | [🧠 机器学习](#ml) | 视觉语言模型、推理引擎、视觉与语音工具 | 38 |
@@ -49,6 +49,7 @@
 | --- | --- | --- |
 | 学习机器人感知与定位 | [SLAM、感知与状态估计](#slam) · [用 evo 评估轨迹](docs/learning-paths.md#evo-trajectory) | 教材代码、视觉惯性定位、激光建图、轨迹误差 |
 | 核对传感器坐标变换 | [用 SciPy 检查已知点](docs/learning-paths.md#sensor-transform) | 四元数顺序、旋转与平移、逆变换 |
+| 生成参数化机器人模型 | [用 Xacro 调整双相机支架间距](docs/learning-paths.md#xacro-mounts) | URDF、固定关节、左右对称布局 |
 | 训练机器人操作策略 | [具身智能与 VLA](#vla) | 模型、训练与推理入口 |
 | 开发机械臂应用 | [机械臂、抓取与操作](#manipulation) | 驱动、运动规划、抓取与操作基准 |
 | 研究运动控制 | [人形与足式机器人](#legged) | 强化学习、全身控制和硬件资料 |
@@ -400,6 +401,7 @@ ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执�
 | **robot_stream** | robot-stream | [GitHub](https://github.com/robot-stream/robot_stream) | ROS 2 Humble 网关与 Flutter/Dart 软件包，提供 WebRTC/WHEP 视频、遥测及 Nav2 导航界面。包含参考应用，BSD-3-Clause。 |
 | **rqt_execution_flow** | nivednivu1997 | [GitHub](https://github.com/nivednivu1997/rqt_execution_flow) | ROS 2 Jazzy 的 rqt 插件，以调用树查看动作目标与服务调用的状态，支持记录和回放。服务调用可视化需要启用 service introspection；Apache-2.0。 |
 | **RViz Scene Lighting** | Raptor-zip | [GitHub](https://github.com/Raptor-zip/rviz-scene-lighting) | RViz2 显示插件，为标记和模型提供固定在场景中的六向照明。上游已验证 ROS 2 Humble，Jazzy 运行验证待完成。MIT。 |
+| **Xacro** | Stuart Glaser、William Woodall、Robert Haschke | [GitHub](https://github.com/ros/xacro) · [官方文档](https://github.com/ros/xacro/wiki) | 用参数和宏生成 URDF 中重复出现的连杆与关节。参考[双相机支架练习](docs/learning-paths.md#xacro-mounts)，修改一个参数即可同步调整两侧位置。 |
 | **Kinetifact** | f-drakeland | [GitHub](https://github.com/f-drakeland/kinetifact) | 将 URDF 机器人描述转换为 GLB，并用 glTF 的 KHR_interactivity 扩展保存关节行为。v0.1.0 支持带限位的旋转关节和移动关节。Apache-2.0。 |
 | **RobotCAD** | drfenixion | [GitHub](https://github.com/drfenixion/freecad.robotcad) | FreeCAD 机器人设计工作台，支持机械和电子组件建模、物料清单与功耗预算，并可导出 ROS 2 软件包。[v12.11.0](https://github.com/drfenixion/freecad.robotcad/releases/tag/v12.11.0) 新增供 AI 客户端调用的 MCP 接口。[v12.11.1](https://github.com/drfenixion/freecad.robotcad/releases/tag/v12.11.1) 修复 FreeCAD 26.3 及以上版本调用 MCP 工具时的进程崩溃。LGPL 2.1。 |
 | **Robot Monitor** | PhysicalFleet | [GitHub](https://github.com/PhysicalFleet/robot_monitor) | ROS 2 实时健康监控工具，在浏览器中查看节点、话题、进程和诊断信息，并提示 QoS 不匹配、话题停更和进程资源占用异常。提供演示模式。Apache-2.0。 |
