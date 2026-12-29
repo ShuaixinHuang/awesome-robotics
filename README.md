@@ -12,7 +12,7 @@
 
 连接代码、硬件、模型与学习资料。
 
-**232 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
+**233 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
 
 [🚀 快速开始](#quick-start) · [🧭 资源导航](#navigation) · [🆕 本期精选](#weekly) · [参与贡献](CONTRIBUTING.md) · [English quick guide](docs/start-here-en.md)
 
@@ -34,7 +34,7 @@
 
 | 方向 | 内容概览 | 条目数 |
 | :--- | :--- | ---: |
-| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 175 |
+| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 176 |
 | [🔌 嵌入式系统](#embedded) | 开发板、边缘视觉、智能硬件与 DIY 电子项目 | 14 |
 | [⚙️ 架构与操作系统](#arch-os) | RISC-V、实时操作系统与机器人运行时 | 5 |
 | [🧠 机器学习](#ml) | 视觉语言模型、推理引擎、视觉与语音工具 | 38 |
@@ -53,6 +53,7 @@
 | 训练机器人操作策略 | [具身智能与 VLA](#vla) | 模型、训练与推理入口 |
 | 开发机械臂应用 | [机械臂、抓取与操作](#manipulation) | 驱动、运动规划、抓取与操作基准 |
 | 研究运动控制 | [人形与足式机器人](#legged) | 强化学习、全身控制和硬件资料 |
+| 理解移动机器人为什么绕路 | [用 NetworkX 比较两条路线](docs/learning-paths.md#grid-path-cost) | 栅格地图、A* 搜索、通行时间 |
 | 无硬件学习 ROS 2 移动导航 | [Gazebo、Nav2 实践路线](docs/learning-paths.md#ros2-navigation) | 仿真、定位、路径规划和目标点导航 |
 | 无硬件练习 ROS 2 录包与回放 | [录制与回放](docs/learning-paths.md#ros2-record-replay) · [用 Python 离线读取](docs/learning-paths.md#rosbags-offline) | 话题录制、消息内容检查和回放 |
 | 排查 ROS 2 回调时序 | [Jazzy 运行事件跟踪](docs/learning-paths.md#ros2-callback-tracing) | 采集运行事件并检查订阅回调耗时 |
@@ -329,6 +330,7 @@ ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执�
 | **CIO-LIO** | Cionix90 | [GitHub](https://github.com/Cionix90/cio_lio) | ROS 2 激光雷达惯性里程计，将扫描匹配到局部体素地图，并逐帧发布位姿协方差，便于识别走廊等场景中约束较弱的方向。提供 C++ 和 Python 接口。Apache-2.0。 |
 | **OpenCVDataflowGUI** | votecoffee | [GitHub](https://github.com/votecoffee/OpenCVDataflowGUI) | 通过可视化数据流搭建图像与点云处理流程。可选的 [ROS 2 Lyrical 集成](https://github.com/votecoffee/OpenCVDataflowGUI/blob/main/docs/ros2.md) 提供图像、点云和数据处理模块，需要单独配置 ROS Python 运行环境。项目仍在开发中，主项目采用 MIT 许可证。 |
 | **ros2_openvino_toolkit** | Intel | [GitHub](https://github.com/intel/ros2_openvino_toolkit) | ROS 2 感知工具包，通过 YAML 配置目标检测、分割和关键点估计等推理流程，支持 Intel CPU、GPU 和 NPU，并可输出到 ROS 话题或 RViz。OpenVINO 2026.5.0 提供 Humble、Jazzy 和 Lyrical 发布。Apache-2.0。 |
+| **NetworkX** | Aric Hagberg 等 | [GitHub](https://github.com/networkx/networkx) · [A* 文档](https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.shortest_paths.astar.astar_path.html) | 用 Python 将移动机器人的通道表示为带权图。在[栅格选路练习](docs/learning-paths.md#grid-path-cost)中调整过门时间，比较步数最少和耗时最短的路线。 |
 | **Nav2** | ROS Navigation 社区 | [GitHub](https://github.com/ros-navigation/navigation2) | ROS 2 移动机器人导航框架，提供路径规划、控制、代价地图和行为树等组件，可与定位及建图系统集成。可从 [Jazzy 仿真入门](https://docs.nav2.org/jazzy/getting_started/index.html) 开始。 [Lyrical 1.5.4](https://github.com/ros-navigation/navigation2/releases/tag/1.5.4) 移除了 Simple Action Server 的目标接收回调参数，以修复切换行为树时的抢占问题。使用该参数的自定义任务服务器需更新构造调用。 |
 | **NavRl** | ahmedsleem109 | [GitHub](https://github.com/ahmedsleem109/NavRl) | 基于强化学习的多机器人通行协调实验项目。每台机器人在 Nav2 与底盘之间独立决定通行、让行或后退。提供预训练策略和 CPU 演示，作者公布了 Gazebo 仿真结果。Apache-2.0。 |
 | **DWARL** | Nobleo Technology | [GitHub](https://github.com/nobleo/dwarl) | 面向差速移动机器人的实验性 Nav2 局部控制器。在 MuJoCo 中训练策略，可在 MuJoCo 或 Gazebo 中评估，再以 ONNX 部署。需自行训练，无预训练导航策略。Apache-2.0。详见[官方文档](https://nobleo.github.io/dwarl/)。 |
