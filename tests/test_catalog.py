@@ -47,6 +47,43 @@ class CatalogTests(unittest.TestCase):
             any("Navigation count for #robots" in error for error in errors)
         )
 
+    def test_plain_project_names_are_counted_and_checked_for_duplicates(self):
+        row = next(
+            line for line in self.text.splitlines() if line.startswith("| **LeLab**")
+        )
+        plain = row.replace("**LeLab**", "LeLab")
+        counts, errors = check_catalog(self.text.replace(row, plain))
+        self.assertEqual(errors, [])
+        duplicate, errors = check_catalog(self.text.replace(row, plain + "\n" + row))
+        self.assertEqual(duplicate["robots"], counts["robots"] + 1)
+        for message in (
+            "duplicate resource name",
+            "duplicate GitHub repository",
+            "Resource total",
+            "Navigation count for #robots",
+        ):
+            self.assertTrue(any(message in error for error in errors), errors)
+
+    def test_compact_table_preserves_escaped_pipes_and_ignores_separator(self):
+        lines = self.text.splitlines()
+        header = lines.index("| 项目名称 | 发起人/作者 | 项目地址 | 项目介绍 |")
+        lines[header:header + 3] = [
+            "项目名称|发起人/作者|项目地址|项目介绍",
+            ":---|:---|:---:|:---",
+            r"Example|Team|[Source](https://example.com)|A \| B",
+        ]
+        _, errors = check_catalog("\n".join(lines))
+        self.assertEqual(errors, [])
+
+    def test_plain_rows_need_four_columns_and_a_source(self):
+        rows = (
+            "| Missing link | Team | None | Example |\n"
+            "| Missing column | Team | [Source](https://example.com) |\n"
+        )
+        _, errors = check_catalog(self.text.replace("| **LeLab**", rows + "| **LeLab**", 1))
+        self.assertTrue(any("expected a project or source link" in e for e in errors))
+        self.assertTrue(any("expected four resource columns" in e for e in errors))
+
     def test_duplicate_names_and_bad_columns_are_reported(self):
         row = next(
             line for line in self.text.splitlines() if line.startswith("| **LeLab**")

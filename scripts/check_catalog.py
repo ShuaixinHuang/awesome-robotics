@@ -60,11 +60,23 @@ def check_catalog(text):
             section = match[1]
         elif match and match[1] in ("top", "credits"):
             section = None
-        if not line.strip():
+        line = line.strip()
+        if "|" not in line:
             table_open = False
-        if line.startswith("| 项目名称 |"):
+            continue
+        if re.match(r"^\|?\s*项目名称\s*\|", line):
             table_open = True
-        if not line.startswith("| **"):
+            continue
+        # The table identifies resources even when project names aren't bold.
+        # Keep catching conventional bold rows detached from their header.
+        if not table_open and not line.startswith("| **"):
+            continue
+        cells = [cell.strip() for cell in re.split(r"(?<!\\)\|", line)]
+        if not cells[0]:
+            cells.pop(0)
+        if not cells[-1]:
+            cells.pop()
+        if len(cells) == 4 and all(re.fullmatch(r":?-+:?", cell) for cell in cells):
             continue
         if section not in counts:
             errors.append(f"Line {number}: resource outside a catalog section")
@@ -72,7 +84,6 @@ def check_catalog(text):
         counts[section] += 1
         if not table_open:
             errors.append(f"Line {number}: resource is detached from its table header")
-        cells = [cell.strip() for cell in re.split(r"(?<!\\)\|", line)[1:-1]]
         if len(cells) != 4:
             errors.append(f"Line {number}: expected four resource columns")
             continue
