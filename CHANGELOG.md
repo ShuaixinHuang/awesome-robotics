@@ -2,6 +2,8 @@
 
 ## 2026-12-29
 
+- 根据[官方迁移说明](https://github.com/OpenAtomFoundation/TobudOS)更新 TencentOS Tiny 开源项目的目录入口，保留旧名以便检索，并分别链接 [TobudOS](https://atomgit.com/tobudos) 的内核、开发文档、硬件适配和物联网组件。已核对四个仓库的页面和 Git 默认分支，未编译或上板。总数仍为 234，架构与操作系统 5 项。
+
 - 将原来标为开发板的 [ESP-IDF](https://github.com/espressif/esp-idf) 更正为固件开发框架，另收录 [ESP32-DevKitC V4 开发板手册](https://docs.espressif.com/projects/esp-dev-kits/zh_CN/latest/esp32/esp32-devkitc/user_guide.html)。总数 234，嵌入式系统 15。在 Windows、Python 3.12.10 下使用 [ESP-IDF v6.1.1](https://github.com/espressif/esp-idf/releases/tag/v6.1.1) 的工具实跑[分区表练习](docs/learning-paths.md#esp32-partitions)，验证了自动对齐和分区重叠报错，未编译固件或连接开发板。
 
 - 收录 [NetworkX](https://github.com/networkx/networkx)，新增[移动机器人栅格选路练习](docs/learning-paths.md#grid-path-cost)。总数 233，机器人方向 176。在 Windows、Python 3.12.10 和 [NetworkX 3.7](https://pypi.org/project/networkx/3.7/) 下调整过门时间，验证了绕行更快、直行更快和两者耗时相同三种情况。仅使用合成栅格，未运行 ROS 或连接硬件。
