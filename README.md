@@ -50,6 +50,7 @@
 | 学习机器人感知与定位 | [SLAM、感知与状态估计](#slam) · [用 evo 评估轨迹](docs/learning-paths.md#evo-trajectory) | 教材代码、视觉惯性定位、激光建图、轨迹误差 |
 | 核对传感器坐标变换 | [用 SciPy 检查已知点](docs/learning-paths.md#sensor-transform) | 四元数顺序、旋转与平移、逆变换 |
 | 生成参数化机器人模型 | [用 Xacro 调整双相机支架间距](docs/learning-paths.md#xacro-mounts) | URDF、固定关节、左右对称布局 |
+| 判断相机是否跟随机械臂运动 | [从 Cobot Magic 的 URDF 查相机安装位置](docs/learning-paths.md#cobot-camera-links) | URDF、相机支架、关节状态 |
 | 训练机器人操作策略 | [具身智能与 VLA](#vla) | 模型、训练与推理入口 |
 | 开发机械臂应用 | [机械臂、抓取与操作](#manipulation) | 驱动、运动规划、抓取与操作基准 |
 | 理解机械臂伸直时的运动限制 | [用 Modern Robotics 比较三种肘角](docs/learning-paths.md#arm-tip-singularity) | 末端速度、雅可比矩阵、奇异位形 |
@@ -260,7 +261,7 @@ ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执�
 | **ManiSkill** | haosulab (Hillbot) | [GitHub](https://github.com/haosulab/ManiSkill) | SAPIEN操控技能框架，GPU并行化机器人仿真器和基准测试平台。 |
 | **AnyGrasp** | 上海AI实验室 | [GitHub](https://github.com/graspnet/anygrasp_sdk) | 高效通用的6自由度抓取位姿估计算法，支持任意物体的机器人抓取检测。 |
 | **vlm_arm** | 同济子豪兄 (TommyZihao) | [GitHub](https://github.com/TommyZihao/vlm_arm) | 机械臂+大模型+多模态 |
-| **AgileX Cobot Magic** | 松灵机器人 (AgileX) | [GitHub](https://github.com/agilexrobotics) | 基于Mobile ALOHA架构的开源双臂移动操作平台，含PiPER机械臂、AGV底盘和深度相机。 |
+| **AgileX Cobot Magic** | 松灵机器人 (AgileX) | [模型仓库](https://github.com/agilexrobotics/mobile_aloha_sim) · [RViz 启动文件](https://github.com/agilexrobotics/mobile_aloha_sim/blob/f799ae0192c0c2bbd502ec4d9bbec8c2633acd1a/aloha_new_description/launch/display_aloha_tracer2_dabai.launch) | 移动双臂操作平台。可在 RViz 查看底盘、机械臂和相机的安装位置，也可用 Python [从 URDF 找出影响各相机位姿的关节](docs/learning-paths.md#cobot-camera-links)。 |
 | **RoboTwin双臂操作基准** | 港大/上海AI Lab/松灵 (陈天行等) | [GitHub](https://github.com/RoboTwin-Platform/RoboTwin) | 面向双臂协作操作的可扩展数据生成器与基准平台，内置强域随机化与50+任务，支持多种主流策略基线评测。CVPR 2025 Highlight。 |
 | **MPlib** | haosulab | [GitHub](https://github.com/haosulab/MPlib) | 轻量级机械臂运动规划库，支持运动规划与碰撞检测，可结合 SAPIEN 使用。 |
 | **PiPER ROS** | 松灵机器人（AgileX Robotics） | [GitHub](https://github.com/agilexrobotics/piper_ros) | PiPER 机械臂 ROS 工作空间，提供机械臂控制、模型与相关示例。 |

@@ -88,6 +88,39 @@ xacro -o rig-30.urdf rig.urdf.xacro spacing:=0.30
 
 示例只定义连杆和关节的相对位置，未添加可视几何或碰撞模型。
 
+<a id="cobot-camera-links"></a>
+
+## Cobot Magic 的三台相机分别跟着什么动？
+
+要把相机测得的点换算到机身坐标系，需要读取拍摄时哪些关节的位置？松灵的 [RViz 启动文件](https://github.com/agilexrobotics/mobile_aloha_sim/blob/f799ae0192c0c2bbd502ec4d9bbec8c2633acd1a/aloha_new_description/launch/display_aloha_tracer2_dabai.launch)加载了一份带三台相机的模型。相机与各自支架之间的关节都是 `fixed`，但支架本身可以移动。
+
+把[这份 URDF](https://raw.githubusercontent.com/agilexrobotics/mobile_aloha_sim/f799ae0192c0c2bbd502ec4d9bbec8c2633acd1a/aloha_new_description/urdf/aloha_tracer2_dabai_dark.urdf)保存为 `cobot.urdf`。在同一目录用 Python 3 运行以下代码，只用标准库，无需安装 ROS 或下载网格文件。以子连杆为索引，从每台相机沿父连杆追溯到机身 `body_Link`，最后按机身到相机的顺序打印活动关节。
+
+```python
+import xml.etree.ElementTree as ET
+
+robot = ET.parse("cobot.urdf").getroot()
+by_child = {j.find("child").get("link"): j for j in robot.findall("joint")}
+
+for camera in ("mid_camera_link", "fl_camera_link", "fr_camera_link"):
+    link = camera
+    moving = []
+    while link != "body_Link":
+        joint = by_child[link]
+        if joint.get("type") != "fixed":
+            moving.append(joint.get("name"))
+        link = joint.find("parent").get("link")
+    print(camera, *reversed(moving))
+```
+
+| 相机连杆 | 从机身到相机经过的活动关节 |
+| --- | --- |
+| `mid_camera_link` | 支架的升降关节 `camera_stand_1_joint` 和俯仰关节 `camera_stand_2_joint` |
+| `fl_camera_link` | 左前机械臂的 `fl_joint1` 至 `fl_joint6` |
+| `fr_camera_link` | 右前机械臂的 `fr_joint1` 至 `fr_joint6` |
+
+例如，仅改变左臂的 `fl_joint2` 时，只有 `fl_camera_link` 相对机身的位姿会变化。夹爪开合关节不在这三条路径上。实际处理图像时，还需结合拍摄时的[关节状态与坐标变换](https://github.com/ros/robot_state_publisher)以及相机标定结果。
+
 <a id="sensor-transform"></a>
 
 ## 用已知点检查传感器到基座的坐标变换

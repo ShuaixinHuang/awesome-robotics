@@ -2,6 +2,8 @@
 
 ## 2026-12-29
 
+- 将 Cobot Magic 的入口从厂商主页改为[官方索引](https://github.com/agilexrobotics/agilexrobotics#readme)列出的[模型仓库](https://github.com/agilexrobotics/mobile_aloha_sim)，补充 RViz 启动文件和[相机关节链练习](docs/learning-paths.md#cobot-camera-links)。已用 Python 解析上游 URDF，核对三台相机到机身的关节路径。未运行 ROS 或连接真机。总数仍为 235，机器人方向 177 项。
+
 - 修正宇树 Go1、Go2 的 ROS 入口，区分 [ROS 1 模型与仿真](https://github.com/unitreerobotics/unitree_ros)、[Go1 真机通信](https://github.com/unitreerobotics/unitree_ros_to_real)和 [Go2、B2 的 ROS 2 状态订阅](https://github.com/unitreerobotics/unitree_ros2)，补充 [unitree_guide](https://github.com/unitreerobotics/unitree_guide) 的仿真依赖。已核对官方说明和订阅示例源码，未编译或运行仿真，未连接真机。总数仍为 235，机器人方向 177 项。
 
 - 收录 [Modern Robotics](https://github.com/NxRLab/ModernRobotics)，新增[两连杆机械臂奇异位形练习](docs/learning-paths.md#arm-tip-singularity)。总数 235，机器人方向 177。已在 Windows、Python 3.12.10、[modern-robotics 1.1.1](https://pypi.org/project/modern-robotics/1.1.1/) 和 [NumPy 2.0.2](https://pypi.org/project/numpy/2.0.2/) 下核对三个肘角的矩阵秩、关节角速度和末端速度误差。仅用理想平面模型计算，未连接硬件。
