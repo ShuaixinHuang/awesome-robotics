@@ -9,6 +9,33 @@
 | 已有数据研究 VLA | [OpenPI](https://github.com/Physical-Intelligence/openpi#readme) | 先运行官方推理示例，再检查数据格式、动作空间和模型配置，按官方示例微调 | 自有样本能通过数据转换与推理；评估与训练数据分离 |
 | ROS 2 机械臂应用 | [MoveIt 2 教程](https://moveit.picknik.ai/main/index.html) | 先在示例机器人中规划，再接入自己的 URDF、关节限制和控制器 | 仿真中完成碰撞检查、规划与执行 |
 
+<a id="sensor-transform"></a>
+
+## 用已知点检查传感器到基座的坐标变换
+
+传感器坐标系的原点在基座坐标系中是 `(0.5, 0, 0.2)` 米。传感器的 x 轴指向基座的 y 轴，两个 z 轴同向。沿传感器 x 轴正向走 1 米，在基座中就应到达 `(0.5, 1, 0.2)` 米。用这个结果检查代码是否正确解释了四元数。
+
+在 Python 3.11+ 虚拟环境中运行 `python -m pip install scipy==1.17.0`（[版本说明](https://pypi.org/project/scipy/1.17.0/)）。以下示例无需 ROS 或硬件。[ROS 2 Jazzy 的 Quaternion 消息](https://github.com/ros2/common_interfaces/blob/jazzy/geometry_msgs/msg/Quaternion.msg)按 `x, y, z, w` 排列，与 [Rotation.from_quat](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.transform.Rotation.from_quat.html) 的默认顺序一致。
+
+```python
+import numpy as np
+from scipy.spatial.transform import RigidTransform, Rotation
+
+s = np.sqrt(0.5)
+rotation = Rotation.from_quat([0, 0, s, s])  # 绕 z 轴正向旋转 90 度
+sensor_to_base = RigidTransform.from_components([0.5, 0, 0.2], rotation)
+sensor_point = [1, 0, 0]
+base_point = sensor_to_base.apply(sensor_point)
+print(base_point)
+restored = sensor_to_base.apply(base_point, inverse=True)
+np.testing.assert_allclose(restored, sensor_point, atol=1e-9)
+np.testing.assert_allclose(base_point, [0.5, 1, 0.2], atol=1e-9)
+```
+
+[from_components](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.transform.RigidTransform.from_components.html) 构造的变换先旋转点，再加上平移量。运行后应打印 `[0.5 1.  0.2]`，两项断言都通过。
+
+再把四元数改成 `[s, 0, 0, s]`，模拟把 `w` 放在首位却仍按默认顺序读取的情况。此时得到 `(1.5, 0, 0.2)`，往返断言仍通过，因为同一个错误变换和它的逆会相互抵消。最后一项已知点断言会失败。若输入确实是 `w, x, y, z`，使用 `Rotation.from_quat([s, 0, 0, s], scalar_first=True)` 再试。
+
 <a id="evo-trajectory"></a>
 
 ## 用 evo 区分绝对位姿误差和相对位姿误差
