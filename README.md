@@ -375,9 +375,9 @@ ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执�
 | 项目名称 | 发起人/作者 | 项目地址 | 项目介绍 |
 | :--- | :--- | :---: | :--- |
 | **宇树科技机器人SDK2** | 宇树科技 (Unitree) | [C++](https://github.com/unitreerobotics/unitree_sdk2) \| [Python](https://github.com/unitreerobotics/unitree_sdk2_python) | 宇树科技新一代机器人SDK，基于CycloneDDS，支持Go2/B2/H1/G1等机器人的开发与控制。 |
-| **宇树科技四足机器人** | 宇树科技 (Unitree) | [GitHub](https://github.com/unitreerobotics/unitree_ros) | 宇树科技四足机器人Go1/Go2的ROS驱动包。 |
-| **宇树科技ROS2** | 宇树科技 (Unitree) | [GitHub](https://github.com/unitreerobotics/unitree_ros2) | 宇树科技Go2/B2机器人的ROS2开发包，接口与unitree_sdk2一致。 |
-| **宇树科技机器人控制教程** | 宇树科技 (Unitree) | [GitHub](https://github.com/unitreerobotics/unitree_guide) | 宇树科技四足机器人控制的开源教程项目，适合入门学习与参考。 |
+| **unitree_ros（ROS 1 模型与仿真）** | 宇树科技 (Unitree) | [GitHub](https://github.com/unitreerobotics/unitree_ros) · [机型索引](https://github.com/unitreerobotics/unitree_ros/blob/master/robots/README.md) | 可在 RViz 查看 Go1、Go2 模型，在 Gazebo 中仿真关节控制。Go1 真机通信见子模块 [unitree_ros_to_real](https://github.com/unitreerobotics/unitree_ros_to_real)，其中 [state_sub](https://github.com/unitreerobotics/unitree_ros_to_real/blob/b989870124913091fbe75e0dcfb047eb4ca00a09/unitree_legged_real/src/exe/state_sub.cpp) 订阅 `high_state` 和 `low_state`。 |
+| **unitree_ros2（ROS 2 通信）** | 宇树科技 (Unitree) | [GitHub](https://github.com/unitreerobotics/unitree_ros2) | 可直接用 ROS 2 消息读取 Go2、B2 的状态。查看机身位置和速度可参考 [read_motion_state](https://github.com/unitreerobotics/unitree_ros2/blob/668d1ec5a05d1c38d3306bdca7d59f2ba3581a88/example/src/src/read_motion_state.cpp)，查看 IMU 和电机数据可参考 [read_low_state](https://github.com/unitreerobotics/unitree_ros2/blob/668d1ec5a05d1c38d3306bdca7d59f2ba3581a88/example/src/src/read_low_state.cpp)。 |
+| **unitree_guide（四足机器人控制教程）** | 宇树科技 (Unitree) | [GitHub](https://github.com/unitreerobotics/unitree_guide) | 在 Gazebo 中练习从站立切换到小跑。按[仿真依赖说明](https://github.com/unitreerobotics/unitree_guide/blob/fdf4d23de6affe8ee38fb4d892f61053fa1fcbcb/README.md#dependencies)准备 `unitree_ros`，从 `unitree_ros_to_real` 中只取消息包 `unitree_legged_msgs`，无需引入真机包 `unitree_legged_real`。 |
 | **超迷你机械臂机器人项目** | 稚晖君 (peng-zhihui) | [GitHub](https://github.com/peng-zhihui/Dummy-Robot) | 视频介绍：[【自制】我造了一台 钢 铁 侠 的 机 械 臂 ！【硬核】](https://www.bilibili.com/video/BV12341117rG) |
 | **MiniRover火星车** | 稚晖君 (peng-zhihui) | [GitHub](https://github.com/peng-zhihui/MiniRover-Hardware) | 自制火星车的开源资料。 |
 | **X-Bot智能机械臂写字机器人** | 稚晖君 (peng-zhihui) | [原仓库（404）](https://github.com/peng-zhihui/X-Bot) | 基于 CoreXY 结构的写字机器人。2026-11-22 核查时原仓库未公开可访问，暂未找到作者的替代入口。 |
