@@ -133,6 +133,20 @@ def table_cells(line):
     return cells
 
 
+def project_targets(cell):
+    """Read inline HTTP(S) links, excluding code, images and escaped brackets."""
+    # One nested bracket pair allows a badge to be the label of a real link.
+    label = r"(?<![!\\])\[(?:[^\[\]]|\[[^\[\]]*\])+\]"
+    pattern = label + r"\((https?://[^\s)]+)\)"
+    for link in re.findall(pattern, without_code_spans(cell), re.I):
+        try:
+            target = urlsplit(link)
+        except ValueError:
+            continue
+        if target.hostname:
+            yield target
+
+
 def check_catalog(text):
     errors = []
     counts = dict.fromkeys(SECTIONS, 0)
@@ -194,13 +208,17 @@ def check_catalog(text):
         if name in names:
             errors.append(f"Line {number}: duplicate resource name {cells[0]}")
         names.add(name)
+        # The catalog also accepts an explicit pointer to a source in the description.
+        if cells[2] == "见说明":
+            if not any(project_targets(cells[3])):
+                errors.append(f"Line {number}: expected a project or source link in column 4")
+            continue
+        targets = list(project_targets(cells[2]))
+        if not targets:
+            errors.append(f"Line {number}: expected a project or source link in column 3")
         # Only root URLs in the project column identify the project. Multiple
         # resources can legitimately link to different paths in one monorepo.
-        for link in re.findall(r"\]\((https?://[^\s)]+)\)", cells[2], re.I):
-            try:
-                target = urlsplit(link)
-            except ValueError:
-                continue
+        for target in targets:
             if target.hostname not in ("github.com", "www.github.com"):
                 continue
             match = re.fullmatch(r"/([\w-]+/[\w.-]+)/?", target.path)
@@ -212,8 +230,6 @@ def check_catalog(text):
                 errors.append(
                     f"Line {number}: duplicate GitHub repository {key} (first on line {first})"
                 )
-        if not re.search(r"\]\(https?://[^\s)]+\)", " ".join(cells[2:])):
-            errors.append(f"Line {number}: expected a project or source link")
     summary = re.search(r"\*\*(\d+) 个资源条目\*\*", text)
     if summary is None or int(summary[1]) != sum(counts.values()):
         errors.append(f"Resource total must be {sum(counts.values())}")

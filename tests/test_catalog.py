@@ -213,6 +213,37 @@ class CatalogTests(unittest.TestCase):
         self.assertTrue(any("expected a project or source link" in e for e in errors))
         self.assertTrue(any("expected four resource columns" in e for e in errors))
 
+    def test_description_links_cannot_replace_the_project_link(self):
+        lines = self.text.splitlines()
+        row = next(i for i, line in enumerate(lines) if line.startswith("| **LeLab**"))
+        expected = check_catalog(self.text)[0]
+        for address in (
+            "",
+            "`[Source](https://example.com)`",
+            "![Logo](https://example.com/icon.png)",
+            r"\[Sample](https://example.com)",
+            "[Broken](https:///project)",
+            "[Broken](https://[invalid)",
+        ):
+            with self.subTest(address=address):
+                lines[row] = f"| Demo | Team | {address} | [Article](https://example.com) |"
+                counts, errors = check_catalog("\n".join(lines))
+                self.assertEqual(counts, expected)
+                self.assertEqual(errors, [
+                    f"Line {row + 1}: expected a project or source link in column 3"
+                ])
+
+    def test_inline_code_does_not_register_a_duplicate_repository(self):
+        lines = self.text.splitlines()
+        row = next(i for i, line in enumerate(lines) if line.startswith("| **LeLab**"))
+        lines[row] = "| A | Team | [Code](https://github.com/Team/Robot) | Demo |"
+        lines[row + 1] = (
+            "| B | Team | [`Site`](HTTP://example.com) "
+            "``[Sample](https://github.com/Team/Robot)`` | Demo |"
+        )
+        _, errors = check_catalog("\n".join(lines))
+        self.assertEqual(errors, [])
+
     def test_duplicate_names_and_bad_columns_are_reported(self):
         row = next(
             line for line in self.text.splitlines() if line.startswith("| **LeLab**")
@@ -227,7 +258,8 @@ class CatalogTests(unittest.TestCase):
 
     def test_duplicate_repository_under_different_names(self):
         first = "| **Fixture A** | Team | [Code](https://github.com/Team/Robot.git) | A |"
-        second = "| **Fixture B** | Team | [Source](https://github.com/team/robot/?x=1#docs) | B |"
+        badge = "![Source](https://example.com/badge.svg)"
+        second = f"| **Fixture B** | Team | [{badge}](https://github.com/team/robot/?x=1#docs) | B |"
         rows = first + "\n" + second + "\n"
         _, errors = check_catalog(self.text.replace("| **LeLab**", rows + "| **LeLab**", 1))
         duplicates = [e for e in errors if "duplicate GitHub repository" in e]
@@ -348,6 +380,9 @@ class CatalogTests(unittest.TestCase):
         text = self.text.replace("| **LeLab**", row + "\n| **LeLab**", 1)
         _, errors = check_catalog(text)
         self.assertFalse(any("expected a project or source link" in error for error in errors))
+        example = row.replace("[Source](https://example.com)", "`[Source](https://example.com)`")
+        _, errors = check_catalog(text.replace(row, example))
+        self.assertTrue(any("expected a project or source link in column 4" in e for e in errors))
 
 
 if __name__ == "__main__":

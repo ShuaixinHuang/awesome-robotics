@@ -2,6 +2,8 @@
 
 ## 2026-12-30
 
+- 修复“项目地址”留空时，介绍中的文章链接仍能让目录检查通过的问题。检查会指出缺少入口的行和列，仓库查重也会忽略行内代码示例。仍为 8 个机器人专题、240 项资源。
+
 - 补齐 RoboPeak [投射键盘](https://github.com/robopeak/laserkbd)和 [3D 扫描仪](https://github.com/robopeak/rp-3d-scanner)的源码入口，保留作者文章和扫描仪旧版归档。新增[光斑偏移练习](docs/learning-paths.md#robopeak-pixel-shift)，用 Python 3.12、3.14 对照客户端公式复算三组合成坐标，未编译客户端或连接硬件。总数仍为 240，嵌入式系统 16 项。
 
 - 补充 YOLOX 的 [ONNX Runtime 示例](https://github.com/Megvii-BaseDetection/YOLOX/blob/6ddff4824372906469a7fae2dc3206c7aa4bbaee/demo/ONNXRuntime/onnx_inference.py)与[检测框还原练习](docs/learning-paths.md#yolox-box-coordinates)。用 Python 3.12、3.14 对比宽屏和正方形输入，另在 Python 3.14 上用合成图像运行官方预处理函数和坐标还原片段，未加载模型或连接相机。总数仍为 240，机器学习 38 项。
