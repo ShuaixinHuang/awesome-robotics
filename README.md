@@ -50,6 +50,7 @@
 | 学习机器人感知与定位 | [SLAM、感知与状态估计](#slam) · [按录包话题选 VINS 配置](docs/learning-paths.md#vins-euroc-inputs) · [用 evo 评估轨迹](docs/learning-paths.md#evo-trajectory) | 教材代码、视觉惯性定位、激光建图、轨迹误差 |
 | 核对传感器坐标变换 | [用 SciPy 检查已知点](docs/learning-paths.md#sensor-transform) | 四元数顺序、旋转与平移、逆变换 |
 | 排查相机测距偏差 | [用 OpenCV 比较两种 ArUco 边长设定](docs/learning-paths.md#aruco-marker-scale) | 角点检测、深度估计、重投影误差 |
+| 排查相机画面中整体偏移的检测框 | [用 YOLOX 示例还原原图坐标](docs/learning-paths.md#yolox-box-coordinates) | 等比缩放、图像填充、检测框坐标 |
 | 排查双目相机缺少右图 | [核对小觅相机型号和图像流模式](docs/learning-paths.md#mynt-eye-stereo) | ROS 1 驱动包、D 系列左右图与深度 |
 | 生成参数化机器人模型 | [用 Xacro 调整双相机支架间距](docs/learning-paths.md#xacro-mounts) | URDF、固定关节、左右对称布局 |
 | 判断相机是否跟随机械臂运动 | [从 Cobot Magic 的 URDF 查相机安装位置](docs/learning-paths.md#cobot-camera-links) | URDF、相机支架、关节状态 |
@@ -504,7 +505,7 @@ ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执�
 | **ncnn** | 腾讯 | [GitHub](https://github.com/Tencent/ncnn) | 高性能神经网络推理框架，针对移动端和嵌入式设备优化，广泛应用于机器人端侧AI推理。 |
 | **MNN** | 阿里巴巴 | [GitHub](https://github.com/alibaba/MNN) | 轻量级深度学习推理引擎，支持多种硬件后端，适用于移动端和边缘设备部署。 |
 | **MiniCPM-o** | 面壁智能 (OpenBMB) | [GitHub](https://github.com/OpenBMB/MiniCPM-o) | Gemini 2.5 Flash级别的多模态语言模型，支持视觉、语音和全双工多模态直播，可在手机端运行。 |
-| **YOLOX** | 旷视科技 (Megvii) | [GitHub](https://github.com/Megvii-BaseDetection/YOLOX) | 旷视科技开源的高性能无锚点YOLO目标检测器。 |
+| **YOLOX** | 旷视科技 (Megvii) | [GitHub](https://github.com/Megvii-BaseDetection/YOLOX) · [ONNX Runtime 示例](https://github.com/Megvii-BaseDetection/YOLOX/blob/6ddff4824372906469a7fae2dc3206c7aa4bbaee/demo/ONNXRuntime/onnx_inference.py) | 无锚点目标检测器。将检测结果叠加到机器人相机画面前，可用[坐标还原练习](docs/learning-paths.md#yolox-box-coordinates)检查图像填充位置是否与推理代码一致。 |
 | **InternVL** | 上海AI实验室 | [GitHub](https://github.com/OpenGVLab/InternVL) | 开源多模态视觉-语言模型，对标GPT-4o，支持图像理解和多模态推理。 |
 | **Yi** | 零一万物 (01.AI) | [GitHub](https://github.com/01-ai/Yi) | 零一万物开源大语言模型系列，从头训练，支持中英双语。 |
 | **CogVLM2** | 智谱AI | [GitHub](https://github.com/THUDM/CogVLM2) | GPT4V级别的开源多模态视觉语言模型。 |

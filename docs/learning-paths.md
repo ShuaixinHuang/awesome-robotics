@@ -223,6 +223,31 @@ for side in (0.05, 0.06):
 
 合成标记占 201 列像素，检测到的左右角点横坐标分别为 100 和 300，相距 200 像素。标记正对相机时，按针孔模型可算出深度为 `800 × 0.05 / 200 = 0.20` 米。把边长多填 20%，深度也会高估 20%，但投影位置保持不变。实测时请量取打印后标记黑框外缘的边长，排除周围白边，再用已知距离独立核对深度。
 
+<a id="yolox-box-coordinates"></a>
+
+## 为什么检测框在正方形图片上正常，换成宽屏画面就偏了？
+
+机器人相机输出 1280 × 720 的画面，模型输入为 640 × 640。YOLOX 官方 Python 示例的[预处理函数](https://github.com/Megvii-BaseDetection/YOLOX/blob/6ddff4824372906469a7fae2dc3206c7aa4bbaee/yolox/data/data_augment.py#L142-L158)把画面等比缩小到 640 × 360，贴在左上角，剩下的 280 行全在下方。[ONNX Runtime 示例](https://github.com/Megvii-BaseDetection/YOLOX/blob/6ddff4824372906469a7fae2dc3206c7aa4bbaee/demo/ONNXRuntime/onnx_inference.py#L59-L78)用解码后的中心点和宽高算出框的左上角与右下角坐标，再除以缩放比例。
+
+假设原图中一个箱子的左上角为 `(560, 320)`，右下角为 `(720, 400)`。缩放后，框的中心为 `(320, 180)`，宽 80、高 40，单位均为像素。用 Python 3 分别按实际填充位置和假设的居中位置还原，无需下载模型。
+
+```python
+cx, cy, w, h = 320, 180, 80, 40
+for height in (720, 1280):
+    scale = min(640 / 1280, 640 / height)
+    padding = 640 - int(height * scale)
+    for top in (0, padding // 2):
+        left = (cx - w / 2) / scale
+        right = (cx + w / 2) / scale
+        upper = (cy - h / 2 - top) / scale
+        lower = (cy + h / 2 - top) / scale
+        print(height, top, (left, upper, right, lower))
+```
+
+原图高度为 720 时，`top=0` 能还原已知框。误以为上方填了 140 行，结果就变成 `(560, 40, 720, 120)`。框的大小没变，整体向上偏了 `140 / 0.5 = 280` 像素。
+
+再看高度为 1280 的正方形对照图。保持箱子的像素坐标不变，两种算法都得到正确结果，因为这次无需填充。排查自己的推理程序时，用一张与相机宽高比一致的图，记录缩放比例以及左侧和上方实际填充的像素数。其他预处理程序可能采用居中填充。
+
 <a id="mynt-eye-stereo"></a>
 
 ## 小觅相机有深度图，为什么收不到右图？
