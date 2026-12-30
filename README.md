@@ -12,7 +12,7 @@
 
 连接代码、硬件、模型与学习资料。
 
-**236 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
+**237 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
 
 [🚀 快速开始](#quick-start) · [🧭 资源导航](#navigation) · [🆕 本期精选](#weekly) · [参与贡献](CONTRIBUTING.md) · [English quick guide](docs/start-here-en.md)
 
@@ -34,7 +34,7 @@
 
 | 方向 | 内容概览 | 条目数 |
 | :--- | :--- | ---: |
-| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 178 |
+| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 179 |
 | [🔌 嵌入式系统](#embedded) | 开发板、固件开发、边缘视觉、智能硬件与 DIY 电子项目 | 15 |
 | [⚙️ 架构与操作系统](#arch-os) | RISC-V、实时操作系统与机器人运行时 | 5 |
 | [🧠 机器学习](#ml) | 视觉语言模型、推理引擎、视觉与语音工具 | 38 |
@@ -50,6 +50,7 @@
 | 学习机器人感知与定位 | [SLAM、感知与状态估计](#slam) · [按录包话题选 VINS 配置](docs/learning-paths.md#vins-euroc-inputs) · [用 evo 评估轨迹](docs/learning-paths.md#evo-trajectory) | 教材代码、视觉惯性定位、激光建图、轨迹误差 |
 | 核对传感器坐标变换 | [用 SciPy 检查已知点](docs/learning-paths.md#sensor-transform) | 四元数顺序、旋转与平移、逆变换 |
 | 排查相机测距偏差 | [用 OpenCV 比较两种 ArUco 边长设定](docs/learning-paths.md#aruco-marker-scale) | 角点检测、深度估计、重投影误差 |
+| 排查双目相机缺少右图 | [核对小觅相机型号和图像流模式](docs/learning-paths.md#mynt-eye-stereo) | ROS 1 驱动包、D 系列左右图与深度 |
 | 生成参数化机器人模型 | [用 Xacro 调整双相机支架间距](docs/learning-paths.md#xacro-mounts) | URDF、固定关节、左右对称布局 |
 | 判断相机是否跟随机械臂运动 | [从 Cobot Magic 的 URDF 查相机安装位置](docs/learning-paths.md#cobot-camera-links) | URDF、相机支架、关节状态 |
 | 训练机器人操作策略 | [具身智能与 VLA](#vla) | 模型、训练与推理入口 |
@@ -328,7 +329,8 @@ ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执�
 | **FAST_LIO** | 港大MARS实验室 | [GitHub](https://github.com/hku-mars/FAST_LIO) | 计算高效且鲁棒的LiDAR惯性里程计，港大MARS实验室代表作。 |
 | **FAST-LIVO2** | 港大MARS实验室 | [GitHub](https://github.com/hku-mars/FAST-LIVO2) | 快速、直接的LiDAR-惯性-视觉里程计，多传感器紧耦合方案。 |
 | **R3LIVE** | 港大MARS实验室 | [GitHub](https://github.com/hku-mars/r3live) | 鲁棒、实时的RGB彩色LiDAR-惯性-视觉紧耦合状态估计与建图。 |
-| **小觅双目相机系列** | 小觅智能 (MYNTAI) | [GitHub](https://github.com/slightech/MYNT-EYE-S-SDK) | 小觅双目相机系列，提供完整的SLAM和视觉算法解决方案。 |
+| **小觅 MYNT EYE S SDK（Standard）** | 小觅智能（Slightech） | [GitHub](https://github.com/slightech/MYNT-EYE-S-SDK) | 用[双目校正示例](https://github.com/slightech/MYNT-EYE-S-SDK/blob/78bbe8c2d69a71c42503fbf53173162b8279e765/samples/get_stereo_rectified.cc)读取 Standard 系列相机校正后的左右图像。 |
+| **小觅 MYNT EYE D SDK（Depth）** | 小觅智能（Slightech） | [GitHub](https://github.com/slightech/MYNT-EYE-D-SDK) | 从 Depth 系列相机获取彩色图和深度图。若有深度却收不到右图，先[核对图像流模式](docs/learning-paths.md#mynt-eye-stereo)。 |
 | **宇树科技4D LiDAR SLAM** | 宇树科技 (Unitree) | [GitHub](https://github.com/unitreerobotics/point_lio_unilidar) | 基于Point-LIO算法适配宇树L1 4D LiDAR的SLAM方案，仅使用点云与内置IMU。 |
 | **Point-LIO** | 香港大学 MARS 实验室 | [GitHub](https://github.com/hku-mars/Point-LIO) | 高带宽激光惯性里程计，面向快速运动下的状态估计与建图。 |
 | **InternNav** | 上海人工智能实验室（InternRobotics） | [GitHub](https://github.com/InternRobotics/InternNav) | 具身导航工具箱，基于 PyTorch、Habitat 与 Isaac Sim，提供视觉语言导航模型、训练和评测入口。 |

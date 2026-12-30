@@ -2,6 +2,8 @@
 
 ## 2026-12-30
 
+- 区分小觅 Standard 与 Depth 相机的 SDK，补充 [D SDK](https://github.com/slightech/MYNT-EYE-D-SDK) 和[右图缺失排查表](docs/learning-paths.md#mynt-eye-stereo)。总数 237，机器人方向 179 项。已用 Python 解析两个 ROS 1 包的配置，核对官方源码中的默认参数和四种图像流模式，未编译 SDK、运行 ROS 或连接相机。
+
 - 修复资源表丢失分隔行或表头少一列时目录检查仍通过的问题。检查会标出表头行号，列数错误的分隔行也不会被误计为新资源。总数仍为 236，机器人方向 178 项。
 
 - 收录 [OpenCV ArUco](https://docs.opencv.org/4.13.0/d5/dae/tutorial_aruco_detection.html)，新增[标记尺寸与深度估计练习](docs/learning-paths.md#aruco-marker-scale)。总数 236，机器人方向 178。已在 Windows、Python 3.14.3、[opencv-python 4.13.0.92](https://pypi.org/project/opencv-python/4.13.0.92/) 和 [NumPy 2.3.5](https://pypi.org/project/numpy/2.3.5/) 下用合成图像验证两种边长设定，未连接相机或机械臂。

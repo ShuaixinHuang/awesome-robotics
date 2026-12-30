@@ -184,6 +184,25 @@ for side in (0.05, 0.06):
 
 合成标记占 201 列像素，检测到的左右角点横坐标分别为 100 和 300，相距 200 像素。标记正对相机时，按针孔模型可算出深度为 `800 × 0.05 / 200 = 0.20` 米。把边长多填 20%，深度也会高估 20%，但投影位置保持不变。实测时请量取打印后标记黑框外缘的边长，排除周围白边，再用已知距离独立核对深度。
 
+<a id="mynt-eye-stereo"></a>
+
+## 小觅相机有深度图，为什么收不到右图？
+
+先按相机型号选 ROS 1 驱动。两个包都有 `mynteye.launch`，Standard 系列用 [`mynt_eye_ros_wrapper`](https://github.com/slightech/MYNT-EYE-S-SDK/blob/78bbe8c2d69a71c42503fbf53173162b8279e765/wrappers/ros/src/mynt_eye_ros_wrapper/launch/mynteye.launch)，Depth 系列用 [`mynteye_wrapper_d`](https://github.com/slightech/MYNT-EYE-D-SDK/blob/0d7bcc63ddf51f37aee40b39873fab3e5e34d5fd/wrappers/ros/src/mynteye_wrapper_d/launch/mynteye.launch)。下面的参数只适用于 Depth 系列。
+
+D SDK 的 [C++ `OpenParams` 构造函数](https://github.com/slightech/MYNT-EYE-D-SDK/blob/0d7bcc63ddf51f37aee40b39873fab3e5e34d5fd/src/mynteyed/device/open_params.cc#L21-L30)和 [ROS 1 启动文件](https://github.com/slightech/MYNT-EYE-D-SDK/blob/0d7bcc63ddf51f37aee40b39873fab3e5e34d5fd/wrappers/ros/src/mynteye_wrapper_d/launch/mynteye.launch#L34-L49)都默认使用 `dev_mode=2`（`DEVICE_ALL`）。这会启用左彩图和深度图，SDK 还要[检查图像流模式](https://github.com/slightech/MYNT-EYE-D-SDK/blob/0d7bcc63ddf51f37aee40b39873fab3e5e34d5fd/src/mynteyed/internal/camera_p.cc#L105-L123)才会启用右彩图。
+
+| `stream_mode` | [彩色流分辨率](https://github.com/slightech/MYNT-EYE-D-SDK/blob/0d7bcc63ddf51f37aee40b39873fab3e5e34d5fd/include/mynteyed/device/types.h#L64-L69) | [启用的彩色图像](https://github.com/slightech/MYNT-EYE-D-SDK/blob/0d7bcc63ddf51f37aee40b39873fab3e5e34d5fd/src/mynteyed/device/device.cc#L562-L565) |
+| --- | --- | --- |
+| 0 | 640×480 | 左图 |
+| 1 | 1280×480 | 左图和右图 |
+| 2（C++ 默认） | 1280×720 | 左图 |
+| 3（ROS 1 启动文件默认） | 2560×720 | 左图和右图 |
+
+例如，要同时获取左右彩图和深度图，可以按[官方支持列表](https://github.com/slightech/MYNT-EYE-D-SDK/blob/0d7bcc63ddf51f37aee40b39873fab3e5e34d5fd/docs/product/support_resolutions.rst#L18-L24)选 USB 3.0、模式 3、30 帧/秒。若把 `stream_mode` 改成 2，深度图仍为 1280×720，但右图会停用。
+
+ROS 1 驱动会[注册右图话题](https://github.com/slightech/MYNT-EYE-D-SDK/blob/0d7bcc63ddf51f37aee40b39873fab3e5e34d5fd/wrappers/ros/src/mynteye_wrapper_d/src/mynteye_wrapper_nodelet.cc#L331-L358)，即使右图流未启用。订阅 [`right_color_topic`](https://github.com/slightech/MYNT-EYE-D-SDK/blob/0d7bcc63ddf51f37aee40b39873fab3e5e34d5fd/wrappers/ros/src/mynteye_wrapper_d/launch/mynteye.launch#L88-L93) 指定的话题，检查是否实际收到图像消息。使用 C++ 时，参照[双目示例](https://github.com/slightech/MYNT-EYE-D-SDK/blob/0d7bcc63ddf51f37aee40b39873fab3e5e34d5fd/samples/src/get_stereo_image.cc#L88-L102)，成功打开相机后用 `cam.IsStreamDataEnabled(ImageType::IMAGE_RIGHT_COLOR)` 检查右图是否启用。
+
 <a id="vins-euroc-inputs"></a>
 
 ## 只有左右相机图像，VINS-Fusion 能跑哪种配置？
