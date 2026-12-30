@@ -126,6 +126,43 @@ class CatalogTests(unittest.TestCase):
         _, errors = check_catalog("\n".join(lines))
         self.assertEqual(errors, [])
 
+    def test_resource_header_requires_four_columns(self):
+        lines = self.text.splitlines()
+        header = lines.index("| 项目名称 | 发起人/作者 | 项目地址 | 项目介绍 |")
+        lines[header] = "| 项目名称 | 发起人/作者 | 项目地址 |"
+        counts, errors = check_catalog("\n".join(lines))
+        self.assertEqual(counts, check_catalog(self.text)[0])
+        self.assertEqual(
+            errors, [f"Line {header + 1}: expected four resource header columns"]
+        )
+
+    def test_resource_delimiter_errors_preserve_counts_and_first_resource(self):
+        lines = self.text.splitlines()
+        header = lines.index("| 项目名称 | 发起人/作者 | 项目地址 | 项目介绍 |")
+        expected = check_catalog(self.text)[0]
+        for delimiter in (
+            [],
+            ["| --- | --- | --- |"],
+            ["| :--- | ::--- | --- | --- |"],
+        ):
+            with self.subTest(delimiter=delimiter):
+                sample = lines.copy()
+                sample[header + 1:header + 2] = delimiter
+                counts, errors = check_catalog("\n".join(sample))
+                self.assertEqual(counts, expected)
+                self.assertEqual(
+                    errors,
+                    [f"Line {header + 1}: expected a four-column delimiter below the header"],
+                )
+
+    def test_resource_header_at_end_of_file_needs_a_delimiter(self):
+        text = self.text.rstrip() + "\n项目名称|作者|项目地址|项目介绍"
+        _, errors = check_catalog(text)
+        line = len(text.splitlines())
+        self.assertEqual(
+            errors, [f"Line {line}: expected a four-column delimiter below the header"]
+        )
+
     def test_plain_rows_need_four_columns_and_a_source(self):
         rows = (
             "| Missing link | Team | None | Example |\n"
