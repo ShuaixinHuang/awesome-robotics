@@ -2,6 +2,8 @@
 
 ## 2026-12-30
 
+- 收录 [Shapely](https://github.com/shapely/shapely)，新增[窄通道转向练习](docs/learning-paths.md#turning-footprint)。在 Windows 上用 Python 3.12、3.14 和 [Shapely 2.2.0](https://pypi.org/project/shapely/2.2.0/) 离线检查两种通道宽度下的车身轮廓，未运行 Nav2 或实车。总数 240，机器人方向 181 项。
+
 - 修复机器人专题导航表多出一列时，GitHub 隐藏入口而目录检查仍通过的问题。检查会指出超出表格宽度的行和缺失的专题入口，也会报告表头与分隔行列数不一致。仍为 8 个专题、239 项资源，其中机器人方向 180 项。
 
 - 更新 MuJoCo 的[版本入口](https://github.com/google-deepmind/mujoco/releases/tag/4.2.0)，补充[单关节臂练习](docs/learning-paths.md#mujoco-site-positions)。在 Windows 上用 Python 3.12、3.14 和 [mujoco-core 4.2.0](https://pypi.org/project/mujoco-core/4.2.0/) 验证了臂尖坐标更新和轨迹快照，未使用图形界面或真实机械臂。总数仍为 239，机器人方向 180 项。
