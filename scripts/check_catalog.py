@@ -94,6 +94,16 @@ def check_robot_topics(navigation):
     return errors
 
 
+def resource_cells(line):
+    """Split cells on unescaped pipes, ignoring optional outer pipes."""
+    cells = [cell.strip() for cell in re.split(r"(?<!\\)\|", line)]
+    if not cells[0]:
+        cells.pop(0)
+    if cells and not cells[-1]:
+        cells.pop()
+    return cells
+
+
 def check_catalog(text):
     errors = []
     counts = dict.fromkeys(SECTIONS, 0)
@@ -109,8 +119,9 @@ def check_catalog(text):
         if target not in anchors:
             errors.append(f"Missing explicit navigation anchor: #{target}")
     section = None
-    table_open = False
-    for number, line in enumerate(text.splitlines(), 1):
+    table_header = None
+    lines = text.splitlines()
+    for number, line in enumerate(lines, 1):
         match = re.fullmatch(r'<a id="([^"]+)"></a>', line)
         if match and match[1] in counts:
             section = match[1]
@@ -118,27 +129,35 @@ def check_catalog(text):
             section = None
         line = line.strip()
         if "|" not in line:
-            table_open = False
+            table_header = None
             continue
         if re.match(r"^\|?\s*项目名称\s*\|", line):
-            table_open = True
+            table_header = number
+            if len(resource_cells(line)) != 4:
+                errors.append(f"Line {number}: expected four resource header columns")
+            # GFM needs a matching delimiter row directly below the header.
+            # Look ahead without consuming the first resource if it is missing.
+            delimiter = resource_cells(lines[number]) if number < len(lines) else []
+            if len(delimiter) != 4 or not all(
+                re.fullmatch(r":?-+:?", cell) for cell in delimiter
+            ):
+                errors.append(
+                    f"Line {number}: expected a four-column delimiter below the header"
+                )
             continue
         # The table identifies resources even when project names aren't bold.
         # Keep catching conventional bold rows detached from their header.
-        if not table_open and not line.startswith("| **"):
+        if table_header is None and not line.startswith("| **"):
             continue
-        cells = [cell.strip() for cell in re.split(r"(?<!\\)\|", line)]
-        if not cells[0]:
-            cells.pop(0)
-        if not cells[-1]:
-            cells.pop()
-        if len(cells) == 4 and all(re.fullmatch(r":?-+:?", cell) for cell in cells):
+        # A malformed alignment row should not inflate the published totals.
+        if number - 1 == table_header and re.fullmatch(r"[-:| \t]+", line):
             continue
+        cells = resource_cells(line)
         if section not in counts:
             errors.append(f"Line {number}: resource outside a catalog section")
             continue
         counts[section] += 1
-        if not table_open:
+        if table_header is None:
             errors.append(f"Line {number}: resource is detached from its table header")
         if len(cells) != 4:
             errors.append(f"Line {number}: expected four resource columns")
