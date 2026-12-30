@@ -4,10 +4,49 @@
 
 | 目标 | 起点 | 下一步 | 跑通的标志 |
 | --- | --- | --- | --- |
-| 零硬件理解仿真 | [MuJoCo 入门](https://mujoco.readthedocs.io/en/stable/overview.html) + [Menagerie 模型](https://github.com/google-deepmind/mujoco_menagerie) | 加载模型，查看关节、执行器与传感器，再修改控制输入 | 能解释模型状态与控制输入的对应关系 |
+| 零硬件理解仿真 | [MuJoCo 入门](https://mujoco.readthedocs.io/en/stable/overview.html) · [单关节臂练习](#mujoco-site-positions) | 核对臂尖位置，再加载 [Menagerie 模型](https://github.com/google-deepmind/mujoco_menagerie)查看关节、执行器与传感器 | 改变关节角后能算出臂尖位置，并保留变化前的坐标 |
 | 机械臂采集与模仿学习 | [LeRobot 官方文档](https://huggingface.co/docs/lerobot)；图形操作可从 [LeLab](https://github.com/huggingface/leLab) 开始 | 选受支持硬件 → 校准 → 遥操作 → 记录 episode → 检查回放 → 训练策略 | 数据的动作、图像和时间轴对应正确，再开始训练 |
 | 已有数据研究 VLA | [OpenPI](https://github.com/Physical-Intelligence/openpi#readme) | 先运行官方推理示例，再检查数据格式、动作空间和模型配置，按官方示例微调 | 自有样本能通过数据转换与推理；评估与训练数据分离 |
 | ROS 2 机械臂应用 | [MoveIt 2 教程](https://moveit.picknik.ai/main/index.html) | 先在示例机器人中规划，再接入自己的 URDF、关节限制和控制器 | 仿真中完成碰撞检查、规划与执行 |
+
+<a id="mujoco-site-positions"></a>
+
+## MuJoCo 里改了关节角，为什么臂尖坐标没变？
+
+一根长 0.4 米的连杆绕原点的 z 轴旋转。起初连杆沿 x 轴正向伸出，转过 90°（π/2 弧度）后应指向 y 轴正向。用一个名为 `tip` 的标记点记录臂尖的位置。这个模型直接写在 Python 里，无需下载机器人模型或打开图形窗口。
+
+在新的 Python 3.12 或 3.14 虚拟环境中运行 `python -m pip install mujoco-core==4.2.0`。安装的是 [MuJoCo 核心包](https://pypi.org/project/mujoco-core/4.2.0/)，代码里仍然写 `import mujoco`。
+
+```python
+import math
+import mujoco
+
+model = mujoco.MjModel.from_xml_string("""
+<mujoco>
+  <worldbody>
+    <body>
+      <joint name="base" type="hinge" axis="0 0 1"/>
+      <geom type="capsule" fromto="0 0 0  0.4 0 0" size="0.01"/>
+      <site name="tip" pos="0.4 0 0"/>
+    </body>
+  </worldbody>
+</mujoco>
+""")
+data = mujoco.MjData(model)
+mujoco.mj_forward(model, data)
+tip = data.site("tip").xpos
+start = tip.copy()
+
+data.joint("base").qpos[0] = math.pi / 2
+print("before", tip.round(3))
+mujoco.mj_forward(model, data)
+print("after", tip.round(3))
+print("saved", start.round(3), "time", data.time)
+```
+
+`before` 仍为 `(0.4, 0, 0)`。写入 `qpos` 只改变了关节角，需要重新计算臂尖的世界坐标。调用 [`mj_forward`](https://github.com/google-deepmind/mujoco/blob/4.2.0/include/mujoco/mujoco.h#L202-L212) 后，`after` 变为 `(0, 0.4, 0)`，仿真时间仍是 0 秒。如果要推进一个仿真步，可以使用 `mj_step`。
+
+再把 `start = tip.copy()` 换成 `start = tip`。此时 `saved` 也会输出终点坐标，因为 [Python 绑定直接访问仿真数据的内存](https://mujoco.readthedocs.io/en/4.2.0/python.html#structs)，两个变量指向同一个数组。记录轨迹时，可以先建一个空列表 `positions = []`，每次更新后用 `positions.append(tip.copy())` 保存一份快照。
 
 <a id="arm-tip-singularity"></a>
 
