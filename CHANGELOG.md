@@ -2,6 +2,8 @@
 
 ## 2026-12-29
 
+- 补充 [VINS-Fusion 仅双目定位](docs/learning-paths.md#vins-euroc-inputs)和 VINS-Mono 的 EuRoC 启动入口。已核对上游订阅条件，在 Windows、Python 3.14.3 和 [opencv-python 4.13.0.92](https://pypi.org/project/opencv-python/4.13.0.92/) 下读取三份配置，用四组模拟话题名验证选择结果。未运行 ROS 或回放数据集。总数仍为 235，机器人方向 177 项。
+
 - 将 Cobot Magic 的入口从厂商主页改为[官方索引](https://github.com/agilexrobotics/agilexrobotics#readme)列出的[模型仓库](https://github.com/agilexrobotics/mobile_aloha_sim)，补充 RViz 启动文件和[相机关节链练习](docs/learning-paths.md#cobot-camera-links)。已用 Python 解析上游 URDF，核对三台相机到机身的关节路径。未运行 ROS 或连接真机。总数仍为 235，机器人方向 177 项。
 
 - 修正宇树 Go1、Go2 的 ROS 入口，区分 [ROS 1 模型与仿真](https://github.com/unitreerobotics/unitree_ros)、[Go1 真机通信](https://github.com/unitreerobotics/unitree_ros_to_real)和 [Go2、B2 的 ROS 2 状态订阅](https://github.com/unitreerobotics/unitree_ros2)，补充 [unitree_guide](https://github.com/unitreerobotics/unitree_guide) 的仿真依赖。已核对官方说明和订阅示例源码，未编译或运行仿真，未连接真机。总数仍为 235，机器人方向 177 项。
