@@ -19,6 +19,15 @@ class CatalogTests(unittest.TestCase):
         _, errors = check_catalog(self.text.replace('<a id="vla"></a>', ""))
         self.assertTrue(any("#vla" in error for error in errors))
 
+    def test_duplicate_readme_anchor_preserves_source_line_numbers(self):
+        anchor = '<a id="sample"></a>'
+        text = f"{anchor}\n~~~html\n{anchor}\n~~~\n{anchor}\n" + self.text
+        counts, errors = check_catalog(text)
+        self.assertEqual(counts, check_catalog(self.text)[0])
+        self.assertEqual(errors, [
+            "README.md:5: duplicate explicit anchor #sample (first on line 1)"
+        ])
+
     def test_robot_topic_navigation_catches_valid_but_wrong_targets(self):
         for replacement, message in (
             ("](#slam)", "duplicate robot topic link #slam"),
@@ -204,6 +213,40 @@ class CatalogTests(unittest.TestCase):
 
     def test_real_documentation_links_pass(self):
         self.assertEqual(check_documentation_links(ROOT), [])
+
+    def test_duplicate_guide_anchor_reports_both_lines_once_per_definition(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "docs").mkdir()
+            (root / "README.md").write_text(
+                "[Guide](docs/guide.md#start) [Again](docs/guide.md#start)\n",
+                encoding="utf-8",
+            )
+            (root / "docs/guide.md").write_text(
+                '<a id="start"></a>\n## First\n\n'
+                '<a id="start"></a>\n## Second\n\n'
+                '<a id="start"></a>\n## Third\n',
+                encoding="utf-8",
+            )
+            self.assertEqual(check_documentation_links(root), [
+                "docs/guide.md:4: duplicate explicit anchor #start (first on line 1)",
+                "docs/guide.md:7: duplicate explicit anchor #start (first on line 1)",
+            ])
+
+    def test_anchor_scope_excludes_other_documents_and_code_samples(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "docs").mkdir()
+            (root / "README.md").write_text(
+                '<a id="start"></a>\n[Guide](docs/guide.md#start)\n', encoding="utf-8"
+            )
+            (root / "docs/guide.md").write_text(
+                '<a id="start"></a>\n[Back](#start) [Home](../README.md#start)\n'
+                'Example: `<a id="start"></a>`\n'
+                '~~~html\n<a id="start"></a>\n~~~\n',
+                encoding="utf-8",
+            )
+            self.assertEqual(check_documentation_links(root), [])
 
     def test_code_samples_neither_define_anchors_nor_create_links(self):
         with TemporaryDirectory() as directory:

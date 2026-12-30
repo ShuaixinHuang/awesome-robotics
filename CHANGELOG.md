@@ -2,6 +2,8 @@
 
 ## 2026-12-30
 
+- 目录检查现在会报告实践路线等文档中的重复显式锚点，列出文件、重复位置和首次定义的行号。不同文档可以复用同名锚点。总数仍为 238，机器人方向 180 项。
+
 - 收录 [RobotPy WPIMath](https://github.com/robotpy/mostrobotpy)，用[差速小车限速练习](docs/learning-paths.md#differential-wheel-limits)比较逐轮截断和按比例缩放对转弯半径的影响。总数 238，机器人方向 180 项。已在 Windows 上用 Python 3.12、3.14 和 [robotpy-wpimath 2026.2.2](https://pypi.org/project/robotpy-wpimath/2026.2.2/) 验证示例中的两档限速，未连接实车。
 
 - 区分小觅 Standard 与 Depth 相机的 SDK，补充 [D SDK](https://github.com/slightech/MYNT-EYE-D-SDK) 和[右图缺失排查表](docs/learning-paths.md#mynt-eye-stereo)。总数 237，机器人方向 179 项。已用 Python 解析两个 ROS 1 包的配置，核对官方源码中的默认参数和四种图像流模式，未编译 SDK、运行 ROS 或连接相机。

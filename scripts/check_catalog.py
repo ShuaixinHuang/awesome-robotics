@@ -39,6 +39,22 @@ def without_code_spans(text):
     )
 
 
+def index_anchors(text, document):
+    """Keep the first definition of each explicit anchor within one document."""
+    first_lines = {}
+    errors = []
+    for number, line in enumerate(text.splitlines(), 1):
+        for name in re.findall(r'<a id="([^"]+)"></a>', line):
+            if name in first_lines:
+                errors.append(
+                    f"{document}:{number}: duplicate explicit anchor #{name} "
+                    f"(first on line {first_lines[name]})"
+                )
+            else:
+                first_lines[name] = number
+    return first_lines, errors
+
+
 def check_robot_topics(navigation):
     """Match the robot navigation table to the section's level-three headings."""
     errors = []
@@ -112,9 +128,8 @@ def check_catalog(text):
     text = without_fenced_code(text)
     navigation = without_code_spans(text)
     errors.extend(check_robot_topics(navigation))
-    anchors = re.findall(r'<a id="([^"]+)"></a>', navigation)
-    if len(anchors) != len(set(anchors)):
-        errors.append("Duplicate explicit navigation anchor")
+    anchors, duplicates = index_anchors(navigation, "README.md")
+    errors.extend(duplicates)
     for target in re.findall(r"\]\(#([^)]+)\)", navigation):
         if target not in anchors:
             errors.append(f"Missing explicit navigation anchor: #{target}")
@@ -207,11 +222,11 @@ def check_documentation_links(root):
         path: without_code_spans(without_fenced_code(path.read_text(encoding="utf-8")))
         for path in [*root.glob("*.md"), *(root / "docs").rglob("*.md")]
     }
-    anchors = {
-        path: set(re.findall(r'<a id="([^"]+)"></a>', text))
-        for path, text in documents.items()
-    }
+    anchors = {}
     errors = []
+    for path, text in documents.items():
+        anchors[path], duplicates = index_anchors(text, path.relative_to(root).as_posix())
+        errors.extend(duplicates)
     for source, text in documents.items():
         for number, line in enumerate(text.splitlines(), 1):
             for link in re.findall(r"\]\(([^\s)]+)\)", line):
@@ -241,7 +256,9 @@ def check_documentation_links(root):
 def main():
     text = (ROOT / "README.md").read_text(encoding="utf-8")
     counts, errors = check_catalog(text)
-    errors.extend(check_documentation_links(ROOT))
+    # Both standalone checks inspect README.md anchors.
+    reported = set(errors)
+    errors.extend(error for error in check_documentation_links(ROOT) if error not in reported)
     print(
         json.dumps(
             {"total": sum(counts.values()), "sections": counts, "errors": errors},
