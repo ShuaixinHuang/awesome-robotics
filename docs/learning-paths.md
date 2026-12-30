@@ -442,6 +442,39 @@ python gen_esp32part.py layout.bin
 
 保留 `32K`，把最后一行改成 `factory, app, factory, 0x10000, 1M`，只运行第一条命令。工具应报告 `Partitions overlap`，因为固定的应用起点落在扩容后的 NVS 内。该示例只检查分区布局，未验证固件大小或设备启动。
 
+<a id="can-signed-current"></a>
+
+## 为什么会把 −1.25 A 的关节电流读成 654.11 A？
+
+假设关节驱动器的两条参考记录分别为 +1.25 A 和 −1.25 A。对应的 CAN 帧 ID 都是 `0x181`（十进制 385），数据分别为 `7D 00` 和 `83 FF`。如果只拿第一条记录核对解码程序，可能看不出符号配置有误。
+
+在 Python 3.12 或 3.14 虚拟环境中运行 `python -m pip install cantools==46.0.0`（[安装包](https://pypi.org/project/cantools/46.0.0/)）。下面的代码用两份 DBC 信号定义解码同一组数据。按 [cantools 的 DBC 解析规则](https://github.com/cantools/cantools/blob/eea4d5588f2f011cda040f77b0f7c069de8047df/src/cantools/database/can/formats/dbc/dbc_loader.py#L1030-L1042)，`0|16` 表示从第 0 位开始取 16 位，`@1-` 表示小端有符号整数，`@1+` 表示小端无符号整数。
+
+```python
+import cantools
+
+for sign, limits in [("-", "-327.68|327.67"), ("+", "0|655.35")]:
+    dbc = f"""
+VERSION ""
+NS_ :
+BS_:
+BU_: Drive Logger
+
+BO_ 385 JointStatus: 2 Drive
+ SG_ Current : 0|16@1{sign} (0.01,0) [{limits}] "A" Logger
+"""
+    db = cantools.database.load_string(dbc, database_format="dbc")
+    for sample in ("7D 00", "83 FF"):
+        data = bytes.fromhex(sample)
+        raw = db.decode_message(0x181, data, scaling=False)["Current"]
+        amps = db.decode_message(0x181, data)["Current"]
+        print(f"@1{sign}  {sample}  raw={raw}  {amps:.2f} A")
+```
+
+用 [`scaling=False`](https://github.com/cantools/cantools/blob/eea4d5588f2f011cda040f77b0f7c069de8047df/src/cantools/database/can/database.py#L694-L718) 查看原始整数，再按 [`原始值 × 0.01 + 0`](https://github.com/cantools/cantools/blob/eea4d5588f2f011cda040f77b0f7c069de8047df/src/cantools/database/conversion.py#L189-L199) 换算成安培。两种定义都把 `7D 00` 读成 125。对于 `83 FF`，无符号结果是 `0xFF83 = 65411`，而有符号结果是 `65411 − 65536 = −125`。只有后者能还原参考值 −1.25 A。
+
+再把第二条数据换成 `FF FF`。使用 `@1-` 应得到 −0.01 A，使用 `@1+` 则得到 655.35 A。排查实际日志时，请先查设备协议，再用已知正负值各核对一次。本例只读取合成数据，不连接总线或发送报文。
+
 ## 选择前确认
 
 - **数据与硬件：** 确认关节顺序、单位、频率、相机标定和动作空间。训练与部署配置应保持一致。
