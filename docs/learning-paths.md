@@ -348,6 +348,35 @@ for path in (fewest, fastest):
 
 把过门时间从 5 改成 2，再运行一次，两行都应输出 `4 steps, 5 seconds`。改成 3 时，两条路线都用 6 秒，A* 可能返回任意一条。这个例子只比较静态栅格上的通行时间，未计入转弯耗时或车身尺寸。
 
+<a id="turning-footprint"></a>
+
+## 小车转到一半还没碰墙，能继续转完 90° 吗？
+
+一辆长 0.80 米、宽 0.40 米的矩形小车停在宽 0.85 米的直通道中央。车头起初沿通道的 x 轴正向，车身绕中心逆时针转动。先检查起点、45° 和终点，再补查 60°。
+
+在 Python 3.11+ 虚拟环境中运行 `python -m pip install shapely==2.2.0`（[安装包](https://pypi.org/project/shapely/2.2.0/)）。用 [box](https://shapely.readthedocs.io/en/stable/reference/shapely.box.html) 画出车身和两侧墙体。[rotate](https://shapely.readthedocs.io/en/stable/manual.html#shapely.affinity.rotate) 默认以度为单位，[intersects](https://shapely.readthedocs.io/en/stable/reference/shapely.intersects.html) 在边界刚好接触时也返回真。
+
+```python
+from shapely import box, intersects
+from shapely.affinity import rotate
+
+body = box(-0.40, -0.20, 0.40, 0.20)
+half_gap = 0.85 / 2
+walls = [box(-1, -1, 1, -half_gap), box(-1, half_gap, 1, 1)]
+
+for angle in (0, 45, 90, 60):
+    pose = rotate(body, angle, origin=(0, 0))
+    _, ymin, _, ymax = pose.bounds
+    hit = any(intersects(pose, wall) for wall in walls)
+    print(angle, f"{ymax - ymin:.3f} m", hit)
+```
+
+从[边界坐标](https://shapely.readthedocs.io/en/stable/reference/shapely.bounds.html)取出最大和最小 y 坐标，相减得到车身在通道横向的跨度。前三次分别为 0.400、0.849 和 0.800 米，都输出 `False`。但 60° 时跨度达到 0.893 米，输出 `True`。仅检查起点、中点和终点会漏掉这次碰撞。
+
+转到约 63.4° 时，车身的一条对角线垂直于墙，横向跨度达到最大值，等于对角线长度 `√(0.80² + 0.40²) ≈ 0.8944` 米。把通道宽度改成 0.90 米再运行，四次都应输出 `False`。
+
+练习只考虑居中旋转的矩形，未模拟定位误差或实车运动。要了解导航系统如何描述车身，可继续看 [Nav2 的机器人轮廓指南](https://docs.nav2.org/jazzy/configuration_and_development/first_time_robot_setup_guide/footprint/setup_footprint/)。
+
 <a id="differential-wheel-limits"></a>
 
 ## 差速小车限速后，为什么转弯半径变大了？
