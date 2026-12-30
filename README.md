@@ -67,6 +67,7 @@
 | 构建仿真与采集流程 | [用 MuJoCo 核对臂尖位置](docs/learning-paths.md#mujoco-site-positions) · [仿真、数据集与遥操作](#simulation) | 关节状态、仿真轨迹、数据采集与遥操作 |
 | 给 ESP32 传感器节点预留配置空间 | [离线检查分区表](docs/learning-paths.md#esp32-partitions) | NVS 容量、应用分区对齐、地址重叠 |
 | 排查关节电流读数异常 | [用 cantools 离线解码 CAN 报文](docs/learning-paths.md#can-signed-current) | DBC 信号定义、有符号整数、电流换算 |
+| 比较激光光斑偏移一个像素的影响 | [读 RoboPeak 扫描仪的测距公式](docs/learning-paths.md#robopeak-pixel-shift) | 光斑中心、三角测距、相对变化 |
 
 [↑ 返回顶部](#top)
 
@@ -457,8 +458,8 @@ ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执�
 | **Step-Scope** | mohamedeyaad | [GitHub](https://github.com/mohamedeyaad/Step-Scope) | 基于惯性传感器和力敏电阻的可穿戴鞋垫原型，使用 ROS 2 Jazzy 可视化足底压力和步态阶段，提供录制数据回放。MIT。 |
 | **PocketLCD: 带充电宝功能的便携显示器** | 稚晖君 (peng-zhihui) | [GitHub](https://github.com/peng-zhihui/PocketLCD) | 介绍视频：[【自制】你的下一个显示器，可能是个充电宝？？](https://www.bilibili.com/video/BV17D4y1X7AT) |
 | **L-ink电子墨水屏NFC智能卡片** | 稚晖君 (peng-zhihui) | [GitHub](https://github.com/peng-zhihui/L-ink_Card) | 为了解决个人使用IC卡时遇到的一些痛点设计的一个迷你NFC智能卡片，基于STM32L051和ST25DV。 |
-| **低成本激光投射虚拟键盘的设计制作** | 陈世凯 (CSK) |  | - [低成本激光投射虚拟键盘的设计制作-上(原理和硬件)](http://www.csksoft.net/blog/post/lowcost.laserkbd_part1.html) <br />- [低成本激光投射虚拟键盘的设计制作-下(算法与实现)](http://www.csksoft.net/blog/post/lowcost.laserkbd_part2.html) |
-| **自制低成本3D激光扫描测距仪** | 陈世凯 (CSK) | [Google Code](https://code.google.com/archive/p/rp-3d-scanner/) | - [自制低成本3D激光扫描测距仪(3D激光雷达)，第一部分](http://www.csksoft.net/blog/post/lowcost_3d_laser_ranger_1.html) <br />- [自制低成本3D激光扫描测距仪(3D激光雷达)，第二部分](http://www.csksoft.net/blog/post/lowcost_3d_laser_ranger_2.html) |
+| **低成本激光投射虚拟键盘的设计制作** | 陈世凯 (CSK) / RoboPeak | [GitHub](https://github.com/robopeak/laserkbd) · [坐标变换源码](https://github.com/robopeak/laserkbd/blob/9ffdbc26cda9eafb702c4f8a20b2c8e9b4c51998/laser_kbd_neo/src/cvpositionest.cpp#L24-L58) | 用标定点求单应矩阵，把图像中的指尖位置映射到键盘平面。参阅作者的[原理和硬件](https://www.csksoft.net/blog/post/lowcost.laserkbd_part1.html)与[算法实现](https://www.csksoft.net/blog/post/lowcost.laserkbd_part2.html)。 |
+| **自制低成本3D激光扫描测距仪** | 陈世凯 (CSK) / RoboPeak | [GitHub](https://github.com/robopeak/rp-3d-scanner) · [Google Code 归档](https://code.google.com/archive/p/rp-3d-scanner/) | 从相机图像提取光斑中心，用三角测距生成点云。可先做[单像素偏移练习](docs/learning-paths.md#robopeak-pixel-shift)，再读作者的[原理分析](https://www.csksoft.net/blog/post/lowcost_3d_laser_ranger_1.html)和[实现与标定](https://www.csksoft.net/blog/post/lowcost_3d_laser_ranger_2.html)。 |
 | **NixieClock辉光管时钟** | Blanboom | [GitHub](https://github.com/blanboom/NixieClock) | 支持蓝牙 4.0 的辉光管时钟。 |
 | **3D8光立方** | 官微宏 (aGuegu) | [项目主页](http://aguegu.net/?page_id=99) | 8 x 8 LED光立方。 |
 | **Gameduino 2/3** | ExCamera / 云飞机器人实验室 | [Gameduino 2 (KS)](https://www.kickstarter.com/projects/2084212109/gameduino-2-this-time-its-personal?ref=discovery&term=Gameduino) \| [Gameduino 3 (KS)](https://www.kickstarter.com/projects/2084212109/gameduino-3?ref=discovery&term=Gameduino) | Gameduino是基于Arduino的图形交互和游戏扩展版。它是目前Arduino平台上性能最好的图形协处理器。它由ExCamera在Kickstarter上成功众筹。云飞实验室参与了工具链开发、中文手册 [(点击这里下载)](http://excamera.com/files/gd2book_cn.pdf) 以及中文推广。 |

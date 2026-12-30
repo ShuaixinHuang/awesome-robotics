@@ -568,6 +568,29 @@ BO_ 385 JointStatus: 2 Drive
 
 再把第二条数据换成 `FF FF`。使用 `@1-` 应得到 −0.01 A，使用 `@1+` 则得到 655.35 A。排查实际日志时，请先查设备协议，再用已知正负值各核对一次。本例只读取合成数据，不连接总线或发送报文。
 
+<a id="robopeak-pixel-shift"></a>
+
+## 光斑中心偏一个像素，测距结果会变多少？
+
+RoboPeak 3D 扫描仪的 Windows 客户端会在图像的每一行[寻找亮度峰值](https://github.com/robopeak/rp-3d-scanner/blob/627fcfaa3b734902b87072655bd428b867bb3edb/pc-client/3d-scanner-win32/src/applet/bridge_extension/3dscanner/pc-client/win32/src/main.cpp#L89-L130)。峰值达到阈值后，程序取峰值所在像素和左右各 10 个像素，按亮度计算加权平均横坐标 `x`。因此光斑中心可以落在两个像素之间。
+
+用 Python 3 对比三个合成坐标。这里只复算 [`calcDistanceByPos` 中的 `center_distance`](https://github.com/robopeak/rp-3d-scanner/blob/627fcfaa3b734902b87072655bd428b867bb3edb/pc-client/3d-scanner-win32/src/applet/bridge_extension/3dscanner/pc-client/win32/src/main.cpp#L183-L215)。第 199 行实际计算时没有加上函数开头注释中的常数 `d`。
+
+```python
+def center_distance(x):
+    return 698.1 / (4.354 - 0.006912 * x)
+
+
+for x in (300, 500, 600):
+    for shift in (1, 0.1):
+        change = center_distance(x + shift) / center_distance(x) - 1
+        print(x, shift, f"{change:.2%}")
+```
+
+向右偏 1 像素时，三个位置的计算值分别增加 0.30%、0.78% 和 3.46%。同样偏移 0.1 像素时，增幅分别为 0.03%、0.08% 和 0.34%。在这三个位置中，`x` 越大，分母越小，同样的像素偏移引起的相对变化越大。
+
+客户端还会结合俯仰角和旋转半径计算最终距离。这组数值只反映原项目标定参数下中间量的变化，不能当作扫描仪的实测精度。换相机后需重新标定。
+
 ## 选择前确认
 
 - **数据与硬件：** 确认关节顺序、单位、频率、相机标定和动作空间。训练与部署配置应保持一致。
