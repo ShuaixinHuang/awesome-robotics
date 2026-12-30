@@ -309,6 +309,46 @@ for path in (fewest, fastest):
 
 把过门时间从 5 改成 2，再运行一次，两行都应输出 `4 steps, 5 seconds`。改成 3 时，两条路线都用 6 秒，A* 可能返回任意一条。这个例子只比较静态栅格上的通行时间，未计入转弯耗时或车身尺寸。
 
+<a id="differential-wheel-limits"></a>
+
+## 差速小车限速后，为什么转弯半径变大了？
+
+一辆轮距 0.50 米的差速小车要以 1 米/秒前进，同时以 2 弧度/秒左转。两轮中点的目标转弯半径是 `1 / 2 = 0.50` 米。按 [WPILib 的换算公式](https://github.com/wpilibsuite/allwpilib/blob/v2026.2.2/wpimath/src/main/native/include/frc/kinematics/DifferentialDriveKinematics.h#L52-L69)，左、右轮分别需要 0.50 和 1.50 米/秒。如果每个轮子最多只能跑 1 米/秒，只给右轮减速会怎样？
+
+在 Python 3.12 或 3.14 虚拟环境中运行 `python -m pip install robotpy-wpimath==2026.2.2`（[安装包](https://pypi.org/project/robotpy-wpimath/2026.2.2/)）。用 [DifferentialDriveKinematics](https://robotpy.readthedocs.io/projects/robotpy/en/2026.2.2/wpimath.kinematics/DifferentialDriveKinematics.html) 在底盘速度与轮速之间换算，比较逐轮截断和按比例缩放。[desaturate](https://robotpy.readthedocs.io/projects/robotpy/en/2026.2.2/wpimath.kinematics/DifferentialDriveWheelSpeeds.html) 会直接修改原对象，所以先打印原始轮速。
+
+```python
+from wpimath.kinematics import (
+    ChassisSpeeds,
+    DifferentialDriveKinematics,
+    DifferentialDriveWheelSpeeds,
+)
+
+drive = DifferentialDriveKinematics(0.50)
+wheels = drive.toWheelSpeeds(ChassisSpeeds(1.0, 0.0, 2.0))
+limit = 1.0
+
+def clip(speed):
+    return min(limit, max(-limit, speed))
+
+def show(label, speeds):
+    body = drive.toChassisSpeeds(speeds)
+    if body.omega:
+        turn = f"radius={abs(body.vx / body.omega):.2f} m"
+    else:
+        turn = "straight" if body.vx else "stopped"
+    print(label, f"left={speeds.left:.2f} right={speeds.right:.2f}", turn)
+
+show("target", wheels)
+show("clipped", DifferentialDriveWheelSpeeds(clip(wheels.left), clip(wheels.right)))
+wheels.desaturate(limit)
+show("scaled", wheels)
+```
+
+逐轮截断后，左右轮速分别为 0.50 和 1.00 米/秒，前进速度降至 0.75 米/秒，角速度却减半至 1 弧度/秒，转弯半径增至 0.75 米。按比例缩放时，两轮速度都乘以 2/3，前进速度和角速度也都乘以 2/3，因此仍沿半径 0.50 米的圆弧行驶，走完同一段弧需要更长时间。
+
+把 `limit` 改为 `0.5` 再运行。逐轮截断会让两轮同速，小车改为直行（`straight`），按比例缩放仍保留原来的转弯半径。练习只计算理想运动学，未考虑打滑或电机加速过程。
+
 <a id="ros2-navigation"></a>
 
 ## 无硬件练习 ROS 2 移动导航

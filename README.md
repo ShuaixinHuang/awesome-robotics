@@ -12,7 +12,7 @@
 
 连接代码、硬件、模型与学习资料。
 
-**237 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
+**238 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
 
 [🚀 快速开始](#quick-start) · [🧭 资源导航](#navigation) · [🆕 本期精选](#weekly) · [参与贡献](CONTRIBUTING.md) · [English quick guide](docs/start-here-en.md)
 
@@ -34,7 +34,7 @@
 
 | 方向 | 内容概览 | 条目数 |
 | :--- | :--- | ---: |
-| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 179 |
+| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 180 |
 | [🔌 嵌入式系统](#embedded) | 开发板、固件开发、边缘视觉、智能硬件与 DIY 电子项目 | 15 |
 | [⚙️ 架构与操作系统](#arch-os) | RISC-V、实时操作系统与机器人运行时 | 5 |
 | [🧠 机器学习](#ml) | 视觉语言模型、推理引擎、视觉与语音工具 | 38 |
@@ -58,6 +58,7 @@
 | 理解机械臂伸直时的运动限制 | [用 Modern Robotics 比较三种肘角](docs/learning-paths.md#arm-tip-singularity) | 末端速度、雅可比矩阵、奇异位形 |
 | 研究运动控制 | [人形与足式机器人](#legged) | 强化学习、全身控制和硬件资料 |
 | 理解移动机器人为什么绕路 | [用 NetworkX 比较两条路线](docs/learning-paths.md#grid-path-cost) | 栅格地图、A* 搜索、通行时间 |
+| 排查差速小车限速后转弯半径增大的原因 | [用 RobotPy 比较两种限速方法](docs/learning-paths.md#differential-wheel-limits) | 左右轮速、底盘角速度、转弯半径 |
 | 无硬件学习 ROS 2 移动导航 | [Gazebo、Nav2 实践路线](docs/learning-paths.md#ros2-navigation) | 仿真、定位、路径规划和目标点导航 |
 | 无硬件练习 ROS 2 录包与回放 | [录制与回放](docs/learning-paths.md#ros2-record-replay) · [用 Python 离线读取](docs/learning-paths.md#rosbags-offline) | 话题录制、消息内容检查和回放 |
 | 排查 ROS 2 回调时序 | [Jazzy 运行事件跟踪](docs/learning-paths.md#ros2-callback-tracing) | 采集运行事件并检查订阅回调耗时 |
@@ -396,6 +397,7 @@ ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执�
 | **awesome-3dcv-papers-daily** | 3D视觉工坊 | [GitHub](https://github.com/qxiaofan/awesome-3dcv-papers-daily) | 主要记录计算机视觉、VSLAM、点云、结构光、机械臂抓取、三维重建、深度学习、自动驾驶等前沿paper与文章。 |
 | **Reachy Mini SDK** | Pollen Robotics | [GitHub](https://github.com/pollen-robotics/reachy_mini) | 桌面交互机器人的 SDK，提供动作、摄像头、音频与 AI 应用开发入口，并支持 MuJoCo 仿真；该链接主要收录软件。 |
 | **PythonRobotics** | Atsushi Sakai 等 | [GitHub](https://github.com/AtsushiSakai/PythonRobotics) | 以 Python 示例和配套讲解展示定位、路径规划及控制等机器人算法，适合学习原理和运行可视化实验。 |
+| **RobotPy WPIMath** | RobotPy Development Team | [GitHub](https://github.com/robotpy/mostrobotpy) | 在 Python 中将差速底盘速度换算成左右轮速，再从限速后的轮速[反算转弯半径](docs/learning-paths.md#differential-wheel-limits)。 |
 | **Intrinsic Core** | Intrinsic | [GitHub](https://github.com/intrinsic-ai/intrinsic-core) | 2026-09-22 宣布开源的机器人本地运行时与 SDK，包含实时控制、运动规划、抓取、感知与 Gazebo 仿真服务，可用于搭建机械臂工作站。代码采用 Apache-2.0；模型及第三方组件许可分别查看。 |
 | **DialoStack** | Álvaro Quintana（aquintan4） | [GitHub](https://github.com/aquintan4/DialoStack) | ROS 2 语音交互工具，支持点单信息收集、主题讲解与问答游戏；Python 状态机管理对话，LLM 负责理解与生成。支持 Gemini / Ollama、麦克风与扬声器，以及 NAO 动作反馈；MIT 许可。 |
 | **ROS 2 Task Resilience** | dlanov | [GitHub](https://github.com/dlanov/ros2-task-resilience) | 任务持久化与进程重启恢复的实验开发者预览，提供 SQLite 状态存储和无需硬件的 Nav2 演示。测试环境为 WSL2 / Ubuntu 24.04 / ROS 2 Jazzy；未实现取消集成或自动重试，Apache-2.0 许可。 |
