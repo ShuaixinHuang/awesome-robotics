@@ -2,6 +2,8 @@
 
 ## 2026-12-30
 
+- 补充 YOLOX 的 [ONNX Runtime 示例](https://github.com/Megvii-BaseDetection/YOLOX/blob/6ddff4824372906469a7fae2dc3206c7aa4bbaee/demo/ONNXRuntime/onnx_inference.py)与[检测框还原练习](docs/learning-paths.md#yolox-box-coordinates)。用 Python 3.12、3.14 对比宽屏和正方形输入，另在 Python 3.14 上用合成图像运行官方预处理函数和坐标还原片段，未加载模型或连接相机。总数仍为 240，机器学习 38 项。
+
 - 收录 [Shapely](https://github.com/shapely/shapely)，新增[窄通道转向练习](docs/learning-paths.md#turning-footprint)。在 Windows 上用 Python 3.12、3.14 和 [Shapely 2.2.0](https://pypi.org/project/shapely/2.2.0/) 离线检查两种通道宽度下的车身轮廓，未运行 Nav2 或实车。总数 240，机器人方向 181 项。
 
 - 修复机器人专题导航表多出一列时，GitHub 隐藏入口而目录检查仍通过的问题。检查会指出超出表格宽度的行和缺失的专题入口，也会报告表头与分隔行列数不一致。仍为 8 个专题、239 项资源，其中机器人方向 180 项。
