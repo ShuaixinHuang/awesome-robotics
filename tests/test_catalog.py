@@ -60,6 +60,38 @@ class CatalogTests(unittest.TestCase):
         _, errors = check_catalog(intro + "\n".join(lines))
         self.assertTrue(any("missing robot topic link #driving" in e for e in errors))
 
+    def test_robot_table_needs_a_matching_header_and_delimiter(self):
+        lines = self.text.splitlines()
+        row = next(i for i, line in enumerate(lines) if "](#driving)" in line)
+        lines[row - 2] += " Extra |"
+        _, errors = check_catalog("\n".join(lines))
+        self.assertEqual(errors, [
+            f"Line {row}: robot topic delimiter has 2 columns but the header has 3"
+        ])
+
+    def test_robot_links_in_excess_cells_are_not_visible(self):
+        lines = self.text.splitlines()
+        row = next(i for i, line in enumerate(lines) if "](#driving)" in line)
+        for extra in ("|", "`|`"):
+            with self.subTest(extra=extra):
+                sample = lines.copy()
+                sample[row] = f"| [VLA](#vla) {extra} | [Driving](#driving) |"
+                _, errors = check_catalog("\n".join(sample))
+                self.assertIn(
+                    f"Line {row + 1}: robot topic table hides cells after column 2", errors
+                )
+                self.assertTrue(any("missing robot topic link #driving" in e for e in errors))
+
+    def test_robot_table_accepts_short_rows_and_escaped_pipes(self):
+        lines = self.text.splitlines()
+        row = next(i for i, line in enumerate(lines) if "](#driving)" in line)
+        lines[row:row + 1] = [
+            r"| [VLA \| models](#vla) `\|` | [Driving](#driving) |",
+            "| `[Sample](#ml)` |",
+        ]
+        _, errors = check_catalog("\n".join(lines))
+        self.assertEqual(errors, [])
+
     def test_robot_topic_summary_tracks_headings_and_ignores_code_samples(self):
         text = re.sub(r"\d+ 个机器人专题", "0 个机器人专题", self.text, count=1)
         _, errors = check_catalog(text)

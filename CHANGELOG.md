@@ -2,6 +2,8 @@
 
 ## 2026-12-30
 
+- 修复机器人专题导航表多出一列时，GitHub 隐藏入口而目录检查仍通过的问题。检查会指出超出表格宽度的行和缺失的专题入口，也会报告表头与分隔行列数不一致。仍为 8 个专题、239 项资源，其中机器人方向 180 项。
+
 - 更新 MuJoCo 的[版本入口](https://github.com/google-deepmind/mujoco/releases/tag/4.2.0)，补充[单关节臂练习](docs/learning-paths.md#mujoco-site-positions)。在 Windows 上用 Python 3.12、3.14 和 [mujoco-core 4.2.0](https://pypi.org/project/mujoco-core/4.2.0/) 验证了臂尖坐标更新和轨迹快照，未使用图形界面或真实机械臂。总数仍为 239，机器人方向 180 项。
 
 - 收录 [cantools](https://github.com/cantools/cantools)，用[关节电流练习](docs/learning-paths.md#can-signed-current)排查 CAN 报文中负数被读成大正数的问题。总数 239，嵌入式系统 16 项。已在 Windows 上用 Python 3.12、3.14 和 [cantools 46.0.0](https://pypi.org/project/cantools/46.0.0/) 离线解码合成数据，未连接硬件。

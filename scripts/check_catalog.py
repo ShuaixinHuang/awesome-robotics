@@ -55,13 +55,13 @@ def index_anchors(text, document):
     return first_lines, errors
 
 
-def check_robot_topics(navigation):
+def check_robot_topics(navigation, source_lines):
     """Match the robot navigation table to the section's level-three headings."""
     errors = []
     topics = {}
     links = {}
     in_robots = False
-    in_table = False
+    table_width = 0
     pending = None
     heading_count = 0
     for number, line in enumerate(navigation.splitlines(), 1):
@@ -84,16 +84,29 @@ def check_robot_topics(navigation):
         elif not heading_count:
             # Only collect rows after the Markdown table delimiter. An ordinary
             # line of links separated by pipes is not part of the topic table.
-            if "|" not in line:
-                in_table = False
+            source = source_lines[number - 1]
+            if "|" not in source:
+                table_width = 0
                 continue
-            if not in_table:
-                cells = line.strip().strip("|").split("|")
-                in_table = len(cells) > 1 and all(
-                    re.fullmatch(r":?-+:?", cell.strip()) for cell in cells
+            # GFM splits cells before parsing inline code, and discards cells
+            # beyond the header width instead of rendering their links.
+            cells = table_cells(source)
+            if not table_width:
+                if len(cells) > 1 and all(re.fullmatch(r":?-+:?", c) for c in cells):
+                    table_width = len(cells)
+                    header_width = len(table_cells(source_lines[number - 2]))
+                    if header_width != table_width:
+                        errors.append(
+                            f"Line {number}: robot topic delimiter has {table_width} "
+                            f"columns but the header has {header_width}"
+                        )
+                continue
+            if len(cells) > table_width:
+                errors.append(
+                    f"Line {number}: robot topic table hides cells after column {table_width}"
                 )
-                continue
-            for target in re.findall(r"\]\(#([^)]+)\)", line):
+            visible = " ".join(without_code_spans(cell) for cell in cells[:table_width])
+            for target in re.findall(r"\]\(#([^)]+)\)", visible):
                 if target in links:
                     errors.append(f"Line {number}: duplicate robot topic link #{target}")
                 links[target] = number
@@ -110,7 +123,7 @@ def check_robot_topics(navigation):
     return errors
 
 
-def resource_cells(line):
+def table_cells(line):
     """Split cells on unescaped pipes, ignoring optional outer pipes."""
     cells = [cell.strip() for cell in re.split(r"(?<!\\)\|", line)]
     if not cells[0]:
@@ -126,8 +139,9 @@ def check_catalog(text):
     names = set()
     repositories = {}
     text = without_fenced_code(text)
+    lines = text.splitlines()
     navigation = without_code_spans(text)
-    errors.extend(check_robot_topics(navigation))
+    errors.extend(check_robot_topics(navigation, lines))
     anchors, duplicates = index_anchors(navigation, "README.md")
     errors.extend(duplicates)
     for target in re.findall(r"\]\(#([^)]+)\)", navigation):
@@ -135,7 +149,6 @@ def check_catalog(text):
             errors.append(f"Missing explicit navigation anchor: #{target}")
     section = None
     table_header = None
-    lines = text.splitlines()
     for number, line in enumerate(lines, 1):
         match = re.fullmatch(r'<a id="([^"]+)"></a>', line)
         if match and match[1] in counts:
@@ -148,11 +161,11 @@ def check_catalog(text):
             continue
         if re.match(r"^\|?\s*项目名称\s*\|", line):
             table_header = number
-            if len(resource_cells(line)) != 4:
+            if len(table_cells(line)) != 4:
                 errors.append(f"Line {number}: expected four resource header columns")
             # GFM needs a matching delimiter row directly below the header.
             # Look ahead without consuming the first resource if it is missing.
-            delimiter = resource_cells(lines[number]) if number < len(lines) else []
+            delimiter = table_cells(lines[number]) if number < len(lines) else []
             if len(delimiter) != 4 or not all(
                 re.fullmatch(r":?-+:?", cell) for cell in delimiter
             ):
@@ -167,7 +180,7 @@ def check_catalog(text):
         # A malformed alignment row should not inflate the published totals.
         if number - 1 == table_header and re.fullmatch(r"[-:| \t]+", line):
             continue
-        cells = resource_cells(line)
+        cells = table_cells(line)
         if section not in counts:
             errors.append(f"Line {number}: resource outside a catalog section")
             continue
