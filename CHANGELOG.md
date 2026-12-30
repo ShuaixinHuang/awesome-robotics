@@ -1,5 +1,9 @@
 # awesome-robotics 更新记录
 
+## 2026-12-30
+
+- 收录 [OpenCV ArUco](https://docs.opencv.org/4.13.0/d5/dae/tutorial_aruco_detection.html)，新增[标记尺寸与深度估计练习](docs/learning-paths.md#aruco-marker-scale)。总数 236，机器人方向 178。已在 Windows、Python 3.14.3、[opencv-python 4.13.0.92](https://pypi.org/project/opencv-python/4.13.0.92/) 和 [NumPy 2.3.5](https://pypi.org/project/numpy/2.3.5/) 下用合成图像验证两种边长设定，未连接相机或机械臂。
+
 ## 2026-12-29
 
 - 补充 [VINS-Fusion 仅双目定位](docs/learning-paths.md#vins-euroc-inputs)和 VINS-Mono 的 EuRoC 启动入口。已核对上游订阅条件，在 Windows、Python 3.14.3 和 [opencv-python 4.13.0.92](https://pypi.org/project/opencv-python/4.13.0.92/) 下读取三份配置，用四组模拟话题名验证选择结果。未运行 ROS 或回放数据集。总数仍为 235，机器人方向 177 项。

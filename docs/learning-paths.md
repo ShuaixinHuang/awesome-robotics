@@ -148,6 +148,42 @@ np.testing.assert_allclose(base_point, [0.5, 1, 0.2], atol=1e-9)
 
 再把四元数改成 `[s, 0, 0, s]`，模拟把 `w` 放在首位却仍按默认顺序读取的情况。此时得到 `(1.5, 0, 0.2)`，往返断言仍通过，因为同一个错误变换和它的逆会相互抵消。最后一项已知点断言会失败。若输入确实是 `w, x, y, z`，使用 `Rotation.from_quat([s, 0, 0, s], scalar_first=True)` 再试。
 
+<a id="aruco-marker-scale"></a>
+
+## ArUco 标记的角点都对上了，测距为什么还会偏？
+
+假设机械臂工作台上的方形标记边长为 5 厘米，相机正对标记。若在程序里把边长填成 6 厘米，能从重投影误差看出问题吗？
+
+在 Python 3.14 虚拟环境中运行 `python -m pip install opencv-python==4.13.0.92 numpy==2.3.5`。用 [OpenCV ArUco](https://docs.opencv.org/4.13.0/d5/dae/tutorial_aruco_detection.html) 生成并检测编号为 7 的标记。下面两次计算共用同一组角点，假设相机无畸变、焦距为 800 像素。用 [solvePnP](https://docs.opencv.org/4.13.0/d5/d1f/calib3d_solvePnP.html) 求位姿，再用 `projectPoints` 把四个角点投回图像，计算它们与检测位置之间的最大距离。
+
+```python
+import cv2
+import numpy as np
+
+aruco = cv2.aruco
+dictionary = aruco.getPredefinedDictionary(aruco.DICT_4X4_50)
+marker = aruco.generateImageMarker(dictionary, 7, 201)
+image = np.pad(marker, 100, constant_values=255)
+corners, ids, _ = aruco.ArucoDetector(dictionary).detectMarkers(image)
+assert ids is not None and ids.tolist() == [[7]]
+pixels = corners[0].reshape(4, 2).astype(np.float64)
+
+K = np.array([[800., 0., 200.], [0., 800., 200.], [0., 0., 1.]])
+# 标记中心为原点，四角依次为左上、右上、右下、左下。
+square = np.array([[-1, 1, 0], [1, 1, 0], [1, -1, 0], [-1, -1, 0]])
+for side in (0.05, 0.06):
+    points = square * (side / 2)
+    ok, rvec, tvec = cv2.solvePnP(points, pixels, K, None)
+    assert ok
+    projected, _ = cv2.projectPoints(points, rvec, tvec, K, None)
+    errors = np.linalg.norm(projected.reshape(4, 2) - pixels, axis=1)
+    print(f"side={side:.2f} m, z={tvec[2, 0]:.3f} m, max_error={errors.max():.4f} px")
+```
+
+边长填 0.05 米时，标记中心在相机坐标系中的深度 `z` 为 0.200 米。改成 0.06 米，深度变为 0.240 米。两次最大误差都显示为 `0.0000` 像素。
+
+合成标记占 201 列像素，检测到的左右角点横坐标分别为 100 和 300，相距 200 像素。标记正对相机时，按针孔模型可算出深度为 `800 × 0.05 / 200 = 0.20` 米。把边长多填 20%，深度也会高估 20%，但投影位置保持不变。实测时请量取打印后标记黑框外缘的边长，排除周围白边，再用已知距离独立核对深度。
+
 <a id="vins-euroc-inputs"></a>
 
 ## 只有左右相机图像，VINS-Fusion 能跑哪种配置？

@@ -12,7 +12,7 @@
 
 连接代码、硬件、模型与学习资料。
 
-**235 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
+**236 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
 
 [🚀 快速开始](#quick-start) · [🧭 资源导航](#navigation) · [🆕 本期精选](#weekly) · [参与贡献](CONTRIBUTING.md) · [English quick guide](docs/start-here-en.md)
 
@@ -34,7 +34,7 @@
 
 | 方向 | 内容概览 | 条目数 |
 | :--- | :--- | ---: |
-| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 177 |
+| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 178 |
 | [🔌 嵌入式系统](#embedded) | 开发板、固件开发、边缘视觉、智能硬件与 DIY 电子项目 | 15 |
 | [⚙️ 架构与操作系统](#arch-os) | RISC-V、实时操作系统与机器人运行时 | 5 |
 | [🧠 机器学习](#ml) | 视觉语言模型、推理引擎、视觉与语音工具 | 38 |
@@ -49,6 +49,7 @@
 | --- | --- | --- |
 | 学习机器人感知与定位 | [SLAM、感知与状态估计](#slam) · [按录包话题选 VINS 配置](docs/learning-paths.md#vins-euroc-inputs) · [用 evo 评估轨迹](docs/learning-paths.md#evo-trajectory) | 教材代码、视觉惯性定位、激光建图、轨迹误差 |
 | 核对传感器坐标变换 | [用 SciPy 检查已知点](docs/learning-paths.md#sensor-transform) | 四元数顺序、旋转与平移、逆变换 |
+| 排查相机测距偏差 | [用 OpenCV 比较两种 ArUco 边长设定](docs/learning-paths.md#aruco-marker-scale) | 角点检测、深度估计、重投影误差 |
 | 生成参数化机器人模型 | [用 Xacro 调整双相机支架间距](docs/learning-paths.md#xacro-mounts) | URDF、固定关节、左右对称布局 |
 | 判断相机是否跟随机械臂运动 | [从 Cobot Magic 的 URDF 查相机安装位置](docs/learning-paths.md#cobot-camera-links) | URDF、相机支架、关节状态 |
 | 训练机器人操作策略 | [具身智能与 VLA](#vla) | 模型、训练与推理入口 |
@@ -316,6 +317,7 @@ ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执�
 | :--- | :--- | :---: | :--- |
 | **视觉SLAM十四讲** | 高翔 | [GitHub](https://github.com/gaoxiang12/slambook2) | SLAM领域经典中文教程及配套代码，视觉SLAM入门必读。 |
 | **Kalibr** | ETH Zürich ASL | [GitHub](https://github.com/ethz-asl/kalibr) | 标定多相机系统的内外参，支持相机与 IMU 的空间和时间联合标定。 |
+| **OpenCV ArUco** | OpenCV 团队 | [标记检测教程](https://docs.opencv.org/4.13.0/d5/dae/tutorial_aruco_detection.html) · [位姿估计](https://docs.opencv.org/4.13.0/d5/d1f/calib3d_solvePnP.html) | 检测方形标记的编号和四个角点，结合相机内参与标记边长估计它在相机坐标系中的位姿。用[合成图像练习](docs/learning-paths.md#aruco-marker-scale)检查边长填错会怎样影响测距。 |
 | **SciPy RigidTransform** | SciPy Developers | [官方文档](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.transform.RigidTransform.html) | 用旋转和平移将传感器测得的点换算到机器人基座坐标系。可用[已知点练习](docs/learning-paths.md#sensor-transform)排查四元数分量顺序错误。 |
 | **KISS-ICP** | PRBonn | [GitHub](https://github.com/PRBonn/kiss-icp) | 基于迭代最近点（ICP）算法，从激光雷达点云序列估计运动轨迹。 |
 | **evo** | Michael Grupp | [GitHub](https://github.com/MichaelGrupp/evo) | 绘制里程计和 SLAM 轨迹，对照参考轨迹计算绝对与相对位姿误差。 |
