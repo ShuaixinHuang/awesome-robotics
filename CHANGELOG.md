@@ -2,6 +2,8 @@
 
 ## 2026-12-30
 
+- 补齐 RoboPeak [投射键盘](https://github.com/robopeak/laserkbd)和 [3D 扫描仪](https://github.com/robopeak/rp-3d-scanner)的源码入口，保留作者文章和扫描仪旧版归档。新增[光斑偏移练习](docs/learning-paths.md#robopeak-pixel-shift)，用 Python 3.12、3.14 对照客户端公式复算三组合成坐标，未编译客户端或连接硬件。总数仍为 240，嵌入式系统 16 项。
+
 - 补充 YOLOX 的 [ONNX Runtime 示例](https://github.com/Megvii-BaseDetection/YOLOX/blob/6ddff4824372906469a7fae2dc3206c7aa4bbaee/demo/ONNXRuntime/onnx_inference.py)与[检测框还原练习](docs/learning-paths.md#yolox-box-coordinates)。用 Python 3.12、3.14 对比宽屏和正方形输入，另在 Python 3.14 上用合成图像运行官方预处理函数和坐标还原片段，未加载模型或连接相机。总数仍为 240，机器学习 38 项。
 
 - 收录 [Shapely](https://github.com/shapely/shapely)，新增[窄通道转向练习](docs/learning-paths.md#turning-footprint)。在 Windows 上用 Python 3.12、3.14 和 [Shapely 2.2.0](https://pypi.org/project/shapely/2.2.0/) 离线检查两种通道宽度下的车身轮廓，未运行 Nav2 或实车。总数 240，机器人方向 181 项。
