@@ -2,6 +2,8 @@
 
 ## 2026-12-31
 
+- 收录 [pySerial](https://github.com/pyserial/pyserial)，新增[轮式编码器串口回环练习](docs/learning-paths.md#serial-encoder-lines)。在 Windows 上用 Python 3.12、3.14 和 [pySerial 3.5](https://pypi.org/project/pyserial/3.5/) 测试每次读取 1 至 15 字节的情况，拼接半行后均能还原三次计数。仅使用合成数据，未连接控制板或编码器。总数 242，嵌入式系统 17 项。
+
 - 收录 [pyproj](https://github.com/pyproj4/pyproj)，新增[卫星定位轨迹方向练习](docs/learning-paths.md#gnss-axis-order)。在 Windows 上用 Python 3.12、3.14 和 [pyproj 3.7.2](https://pypi.org/project/pyproj/3.7.2/) 对比三种传参方式，验证经纬度填反时轨迹方向会改变。仅使用合成坐标，未运行 ROS 或连接接收机。总数 241，机器人方向 182 项。
 
 ## 2026-12-30

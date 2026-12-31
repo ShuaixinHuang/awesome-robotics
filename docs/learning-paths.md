@@ -567,6 +567,45 @@ python gen_esp32part.py layout.bin
 
 保留 `32K`，把最后一行改成 `factory, app, factory, 0x10000, 1M`，只运行第一条命令。工具应报告 `Partitions overlap`，因为固定的应用起点落在扩容后的 NVS 内。该示例只检查分区布局，未验证固件大小或设备启动。
 
+<a id="serial-encoder-lines"></a>
+
+## 轮子一直正转，为什么串口读到的累计计数突然变小？
+
+假设底盘每次发一行十进制编码器计数，用换行符 `\n` 结束。三次计数依次是 1234、1250、1266，每次增加 16。试着只改接收端每次读取的字节数，看能否还原这两个增量。
+
+在 Python 3.12 或 3.14 虚拟环境中运行 `python -m pip install pyserial==3.5`（[安装包](https://pypi.org/project/pyserial/3.5/)）。用 [`loop://` 回环](https://pyserial.readthedocs.io/en/latest/url_handlers.html#loop)把写入的数据送回接收端。设置 `timeout=0` 后，[`read(size)`](https://pyserial.readthedocs.io/en/latest/pyserial_api.html#serial.Serial.read) 立即返回当前能读到的至多 `size` 个字节，可能在数字中间截断。
+
+```python
+import serial
+
+
+def compare(size):
+    chunks, by_chunk, by_line = [], [], []
+    pending = b""
+    with serial.serial_for_url("loop://", timeout=0) as port:
+        port.write(b"1234\n1250\n1266\n")
+        while chunk := port.read(size):
+            chunks.append(chunk)
+            by_chunk.extend(int(x) for x in chunk.splitlines() if x)
+            *lines, pending = (pending + chunk).split(b"\n")
+            by_line.extend(int(x) for x in lines)
+    assert not pending and by_line == [1234, 1250, 1266]
+    print(size, chunks, by_chunk, by_line)
+
+
+compare(5)
+compare(8)
+```
+
+| 每次最多读取 | 每块单独转整数 `by_chunk` | 拼好整行再转整数 `by_line` |
+| --- | --- | --- |
+| 5 字节 | 1234、1250、1266 | 1234、1250、1266 |
+| 8 字节 | 1234、125、0、1266 | 1234、1250、1266 |
+
+5 字节恰好是一整行，掩盖了解析问题。改成 8 字节后，第一块以 `125` 结尾，第二块以 `0\n` 开头。把两块分别解析就会多出一次读数。把最后一个换行符之后的字节保存在 `pending` 里，等下一块到达后拼回去，才能读到 1250。再试 `compare(1)`，观察整行解析的断言是否仍能通过。
+
+本例预先写入全部数据。实际连续采集时，接收缓冲区暂时为空也要保留半行，等后续字节到达。这里只处理以换行符结尾的合成数字，接入设备时还需按协议限制行长并处理无效数据。
+
 <a id="can-signed-current"></a>
 
 ## 为什么会把 −1.25 A 的关节电流读成 654.11 A？
