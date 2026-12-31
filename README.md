@@ -55,6 +55,7 @@
 | 排查相机测距偏差 | [用 OpenCV 比较两种 ArUco 边长设定](docs/learning-paths.md#aruco-marker-scale) | 角点检测、深度估计、重投影误差 |
 | 排查相机画面中整体偏移的检测框 | [用 YOLOX 示例还原原图坐标](docs/learning-paths.md#yolox-box-coordinates) | 等比缩放、图像填充、检测框坐标 |
 | 排查双目相机缺少右图 | [核对小觅相机型号和图像流模式](docs/learning-paths.md#mynt-eye-stereo) | ROS 1 驱动包、D 系列左右图与深度 |
+| 排查 Tello 状态示例在 Python 3 中的类型错误 | [离线读取电量和高度](docs/learning-paths.md#tello-state-bytes) | 字节解码、字段顺序、缺失值 |
 | 生成参数化机器人模型 | [用 Xacro 调整双相机支架间距](docs/learning-paths.md#xacro-mounts) | URDF、固定关节、左右对称布局 |
 | 判断相机是否跟随机械臂运动 | [从 Cobot Magic 的 URDF 查相机安装位置](docs/learning-paths.md#cobot-camera-links) | URDF、相机支架、关节状态 |
 | 训练机器人操作策略 | [具身智能与 VLA](#vla) | 模型、训练与推理入口 |
@@ -306,7 +307,7 @@ ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执�
 | **OpenDroneLab** | palcode | [GitHub](https://github.com/palcode/opendronelab) | 基于 PX4 SITL、ROS 2 Jazzy 和 Gazebo Harmonic 的纯仿真环境，可用仿真真值评估视觉惯性里程计和状态估计，并提供 [MCAP 示例与回放布局](https://github.com/palcode/opendronelab/releases/tag/v0.1.0)。 |
 | **浙江大学FAST实验室无人机项目** | 浙江大学FAST实验室 | [GitHub](https://github.com/ZJU-FAST-Lab/Fast-Drone-250) | 250mm自主无人机的硬件和软件设计。 |
 | **香港科技大学空中机器人项目** | 香港科技大学 | [GitHub](https://github.com/HKUST-Aerial-Robotics/FIESTA) | 空中机器人在线运动规划的快速增量欧几里得距离场。 |
-| **大疆Tello无人机SDK** | 大疆创新 (DJI) | [GitHub](https://github.com/dji-sdk/Tello-Python) | 大疆Tello系列无人机的Python SDK，支持编程控制和图像处理。 |
+| **Ryze Tello SDK 与 Python 示例** | Ryze Tech · dji-sdk | [Ryze SDK 文档下载](https://www.ryzerobotics.com/tello/downloads) · [Tello-Python](https://github.com/dji-sdk/Tello-Python) | 查阅 Tello 状态字段和单位。仓库中的状态与视频示例基于 Python 2.7，使用 Python 3 时可先[离线解析状态报文](docs/learning-paths.md#tello-state-bytes)。 |
 | **GCOPTER** | 浙江大学 FAST 实验室 | [GitHub](https://github.com/ZJU-FAST-Lab/GCOPTER) | 多旋翼飞行器轨迹优化框架，用于生成满足动力学约束的轨迹。 |
 
 <a id="driving"></a>

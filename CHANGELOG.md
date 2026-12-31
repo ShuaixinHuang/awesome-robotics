@@ -16,6 +16,8 @@
 
 - 修复首页[资源导航](README.md#navigation)中隐藏的第四列能让错误计数通过检查的问题。现在按第三列核对资源数，并检查方向总数、重复或缺失的方向入口和表格中断。仍为 4 大方向、243 项资源。
 
+- 更正 Tello 条目的厂商信息，分别给出 [Ryze SDK 文档](https://www.ryzerobotics.com/tello/downloads)与 [Python 2.7 示例](https://github.com/dji-sdk/Tello-Python)。在 Windows 上用 Python 3.12 和 3.14 验证[状态报文解码](docs/learning-paths.md#tello-state-bytes)，仅使用合成数据，未连接无人机。仍为 243 项资源，其中机器人方向 182 项。
+
 ## 2026-12-30
 
 - 修复“项目地址”留空时，介绍中的文章链接仍能让目录检查通过的问题。检查会指出缺少入口的行和列，仓库查重也会忽略行内代码示例。仍为 8 个机器人专题、240 项资源。
