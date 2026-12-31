@@ -2,6 +2,8 @@
 
 ## 2026-12-31
 
+- 收录 [GRI robot-models](https://github.com/global-robot-index/robot-models)，可查人形与四足机器人模型的版本和上游来源。总数 244，机器人项目 183 项。
+
 - 收录 [scikit-learn](https://github.com/scikit-learn/scikit-learn)，新增[示范轨迹划分练习](docs/learning-paths.md#episode-split)。在 Windows 上用 Python 3.12、3.14 和 [scikit-learn 1.8.0](https://pypi.org/project/scikit-learn/1.8.0/) 对比 PushT 的逐帧和分组划分。仅使用示范编号和帧数，未下载视频或训练策略。总数 243，机器学习 39 项。
 
 - 收录 [pySerial](https://github.com/pyserial/pyserial)，新增[轮式编码器串口回环练习](docs/learning-paths.md#serial-encoder-lines)。在 Windows 上用 Python 3.12、3.14 和 [pySerial 3.5](https://pypi.org/project/pyserial/3.5/) 测试每次读取 1 至 15 字节的情况，拼接半行后均能还原三次计数。仅使用合成数据，未连接控制板或编码器。总数 242，嵌入式系统 17 项。
