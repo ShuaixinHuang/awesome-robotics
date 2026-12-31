@@ -1,5 +1,9 @@
 # awesome-robotics 更新记录
 
+## 2026-12-31
+
+- 收录 [pyproj](https://github.com/pyproj4/pyproj)，新增[卫星定位轨迹方向练习](docs/learning-paths.md#gnss-axis-order)。在 Windows 上用 Python 3.12、3.14 和 [pyproj 3.7.2](https://pypi.org/project/pyproj/3.7.2/) 对比三种传参方式，验证经纬度填反时轨迹方向会改变。仅使用合成坐标，未运行 ROS 或连接接收机。总数 241，机器人方向 182 项。
+
 ## 2026-12-30
 
 - 修复“项目地址”留空时，介绍中的文章链接仍能让目录检查通过的问题。检查会指出缺少入口的行和列，仓库查重也会忽略行内代码示例。仍为 8 个机器人专题、240 项资源。
