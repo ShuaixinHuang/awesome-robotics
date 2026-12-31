@@ -22,6 +22,8 @@
 
 - 修复带标题、尖括号或配对圆括号的[行内链接](https://github.github.com/gfm/#links)漏检问题。目录检查现在会指出这类链接中缺失的文档与锚点，也能识别带标题的项目地址并核对重复仓库。仍为 243 项资源。
 
+- 为 Rosbags 补充[离线读取 ROS 2 深度图的练习](docs/learning-paths.md#ros-image-step)。在 Windows 上用 Python 3.14、[Rosbags 0.11.11](https://pypi.org/project/rosbags/0.11.11/) 和 [NumPy 2.6.0](https://pypi.org/project/numpy/2.6.0/) 验证行尾填充和像素字节序对读数的影响，并将合成图像写入 MCAP 后读回核对。未运行 ROS 或连接相机。仍为 243 项资源，其中机器人方向 182 项。
+
 ## 2026-12-30
 
 - 修复“项目地址”留空时，介绍中的文章链接仍能让目录检查通过的问题。检查会指出缺少入口的行和列，仓库查重也会忽略行内代码示例。仍为 8 个机器人专题、240 项资源。

@@ -56,6 +56,7 @@
 | 排查相机画面中整体偏移的检测框 | [用 YOLOX 示例还原原图坐标](docs/learning-paths.md#yolox-box-coordinates) | 等比缩放、图像填充、检测框坐标 |
 | 排查追踪红色标记时误选绿色物体的问题 | [用 OpenCV 比较两种取色方法](docs/learning-paths.md#pi-red-marker) | 树莓派、HSV 色相、最大轮廓 |
 | 排查双目相机缺少右图 | [核对小觅相机型号和图像流模式](docs/learning-paths.md#mynt-eye-stereo) | ROS 1 驱动包、D 系列左右图与深度 |
+| 排查离线读取深度图时第二行开始错位 | [用 Rosbags 和 NumPy 对照解码同一帧](docs/learning-paths.md#ros-image-step) | ROS 2 Image、行尾填充、像素字节序 |
 | 排查 Tello 状态示例在 Python 3 中的类型错误 | [离线读取电量和高度](docs/learning-paths.md#tello-state-bytes) | 字节解码、字段顺序、缺失值 |
 | 生成参数化机器人模型 | [用 Xacro 调整双相机支架间距](docs/learning-paths.md#xacro-mounts) | URDF、固定关节、左右对称布局 |
 | 判断相机是否跟随机械臂运动 | [从 Cobot Magic 的 URDF 查相机安装位置](docs/learning-paths.md#cobot-camera-links) | URDF、相机支架、关节状态 |
@@ -437,7 +438,7 @@ ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执�
 | **Physical AI Rover** | eldolor | [GitHub](https://github.com/eldolor/physical-ai-rover) | 面向室内物品搜寻的移动机器人原型，使用 ROS 2 Humble 和 Nav2 进行导航。作者报告已在真实住宅中完成自主勘察，实机搜寻尚待验证。主项目采用 AGPL-3.0-only。 |
 | **ros2_shm_sensor_transport** | Maik13579 | [GitHub](https://github.com/Maik13579/ros2_shm_sensor_transport) | 在同一台 Linux 主机上通过 POSIX 共享内存在 ROS 2 进程间传输图像和点云，元数据仍走 ROS 中间件。提供 C++、Python 接口和 RViz 显示插件。负载仍需要复制，慢订阅者可能丢帧。Apache-2.0。 |
 | **rosbag2** | ROS 2 社区 | [GitHub](https://github.com/ros2/rosbag2) | ROS 2 官方录制与回放工具。可按话题录制消息，用 `ros2 bag info` 核对记录内容，再回放给节点。[Jazzy 的 MCAP 存储插件](https://index.ros.org/p/rosbag2_storage_mcap/)。 |
-| **Rosbags** | Ternaris | [官方文档](https://ternaris.gitlab.io/rosbags/) · [GitLab](https://gitlab.com/ternaris/rosbags) | 无需安装 ROS 即可用 Python 读写 ROS 1 和 ROS 2 录包。用 [AnyReader](https://ternaris.gitlab.io/rosbags/topics/highlevel.html) 按话题筛选并解码消息，见 [MCAP 离线读取示例](docs/learning-paths.md#rosbags-offline)。 |
+| **Rosbags** | Ternaris | [官方文档](https://ternaris.gitlab.io/rosbags/) · [GitLab](https://gitlab.com/ternaris/rosbags) | 无需安装 ROS 即可用 Python 读写 ROS 1 和 ROS 2 录包。用 [AnyReader](https://ternaris.gitlab.io/rosbags/topics/highlevel.html) 按话题[读取 MCAP 消息](docs/learning-paths.md#rosbags-offline)，或用内置消息定义[排查深度图错位](docs/learning-paths.md#ros-image-step)。 |
 | **bagwatch** | subhapradeep | [GitHub](https://github.com/subhapradeep/bagwatch) | 使用 Python 离线审计 ROS 2 MCAP 录包，可检查传感器数据中断和话题时序异常，并顺序扫描缺少摘要的录包。无需 ROS 2 运行时。MIT。 |
 | **RoboFACTS** | Lorite | [GitHub](https://github.com/Lorite/robofacts) \| [文档](https://lorite.github.io/robofacts/) | 声明式机器人实验框架，可定义实验变量、记录要求和验证条件，并规划试次、检查记录及统计合格试次。提供纯 Python 后端和 ROS 2 Humble 后端。Apache-2.0。 |
 | **MCAP CLI** | Foxglove / MCAP 社区 | [官方文档](https://mcap.dev/guides/cli) | 直接检查本地 MCAP 文件的频道、消息数、时长与压缩信息。适合收到录包后先核对内容，再决定如何分析。 |
