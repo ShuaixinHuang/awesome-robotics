@@ -54,6 +54,7 @@
 | 排查卫星定位轨迹方向错误 | [用 pyproj 比较两种经纬度顺序](docs/learning-paths.md#gnss-axis-order) | GNSS、ROS 2 NavSatFix、UTM 投影 |
 | 排查相机测距偏差 | [用 OpenCV 比较两种 ArUco 边长设定](docs/learning-paths.md#aruco-marker-scale) | 角点检测、深度估计、重投影误差 |
 | 排查相机画面中整体偏移的检测框 | [用 YOLOX 示例还原原图坐标](docs/learning-paths.md#yolox-box-coordinates) | 等比缩放、图像填充、检测框坐标 |
+| 排查追踪红色标记时误选绿色物体的问题 | [用 OpenCV 比较两种取色方法](docs/learning-paths.md#pi-red-marker) | 树莓派、HSV 色相、最大轮廓 |
 | 排查双目相机缺少右图 | [核对小觅相机型号和图像流模式](docs/learning-paths.md#mynt-eye-stereo) | ROS 1 驱动包、D 系列左右图与深度 |
 | 排查 Tello 状态示例在 Python 3 中的类型错误 | [离线读取电量和高度](docs/learning-paths.md#tello-state-bytes) | 字节解码、字段顺序、缺失值 |
 | 生成参数化机器人模型 | [用 Xacro 调整双相机支架间距](docs/learning-paths.md#xacro-mounts) | URDF、固定关节、左右对称布局 |
@@ -403,7 +404,7 @@ ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执�
 | **ElectronBot迷你桌面机器人** | 稚晖君 (peng-zhihui) | [项目主页](https://github.com/peng-zhihui/ElectronBot) | 非常小巧的桌面机器人。 |
 | **解魔方机器人** | 动力老男孩 | [项目主页](http://www.diy-robots.com/?page_id=46) | 基于乐高的解魔方机器人。 |
 | **XLeRobot低成本双臂家用机器人** | 王高天 (Rice University) | [GitHub](https://github.com/Vector-Wangel/XLeRobot) | 约660美元的开源双臂移动家用机器人，兼容LeRobot生态，含3D打印硬件、仿真环境与VR/键盘/手柄遥操作，数小时可组装。 |
-| **基于树莓派的目标识别与追踪** | 云飞机器人实验室 | [GitHub](https://github.com/automaticdai/rpi-object-detection) | 基于树莓派 + Web Camera的视觉追踪项目。 |
+| **基于树莓派的目标识别与追踪** | 云飞机器人实验室（automaticdai） | [GitHub](https://github.com/automaticdai/rpi-object-detection) | 用 USB 摄像头或树莓派相机模块采集画面，点击目标颜色后追踪最大色块的中心。可先用[红色标记练习](docs/learning-paths.md#pi-red-marker)检查取色范围是否包含背景。 |
 | **RoboWiki (云飞机器人中文百科)** | 云飞机器人实验室 | [GitHub](https://github.com/yfrobotics/robowiki) | 机器人领域的维基百科（公共知识编辑）。 |
 | **Awesome-Robotics-Foundation-Models** | robotics-survey | [GitHub](https://github.com/robotics-survey/Awesome-Robotics-Foundation-Models) | 机器人基础模型研究论文和项目汇总，包括RT-1、RT-2、OpenVLA等。 |
 | **awesome-3dcv-papers-daily** | 3D视觉工坊 | [GitHub](https://github.com/qxiaofan/awesome-3dcv-papers-daily) | 主要记录计算机视觉、VSLAM、点云、结构光、机械臂抓取、三维重建、深度学习、自动驾驶等前沿paper与文章。 |

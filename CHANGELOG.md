@@ -18,6 +18,8 @@
 
 - 更正 Tello 条目的厂商信息，分别给出 [Ryze SDK 文档](https://www.ryzerobotics.com/tello/downloads)与 [Python 2.7 示例](https://github.com/dji-sdk/Tello-Python)。在 Windows 上用 Python 3.12 和 3.14 验证[状态报文解码](docs/learning-paths.md#tello-state-bytes)，仅使用合成数据，未连接无人机。仍为 243 项资源，其中机器人方向 182 项。
 
+- 补充[树莓派颜色追踪示例](https://github.com/automaticdai/rpi-object-detection)的相机选择和[红色标记练习](docs/learning-paths.md#pi-red-marker)。在 Windows 上用 Python 3.14 和 [OpenCV 4.13.0.92](https://pypi.org/project/opencv-python/4.13.0.92/) 验证单个色相区间会误选较大的绿色物体，分两段取色后可定位红色标记。仅使用合成画面，未连接树莓派或相机。仍为 243 项资源，其中机器人方向 182 项。
+
 ## 2026-12-30
 
 - 修复“项目地址”留空时，介绍中的文章链接仍能让目录检查通过的问题。检查会指出缺少入口的行和列，仓库查重也会忽略行内代码示例。仍为 8 个机器人专题、240 项资源。
