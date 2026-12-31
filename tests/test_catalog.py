@@ -278,6 +278,66 @@ class CatalogTests(unittest.TestCase):
     def test_real_documentation_links_pass(self):
         self.assertEqual(check_documentation_links(ROOT), [])
 
+    def test_markdown_paths_must_match_the_repository_case(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "docs").mkdir()
+            (root / "README.md").write_text(
+                "[Folder](Docs/guide.md#start)\n"
+                "[File](docs/Guide.md?plain=1#start)\n"
+                "[Extension](docs/guide.MD)\n"
+                "[Correct](./docs/guide.md#start)\n",
+                encoding="utf-8",
+            )
+            (root / "docs/guide.md").write_text(
+                '<a id="start"></a>\n[Back](../readme.md)\n', encoding="utf-8"
+            )
+            self.assertCountEqual(check_documentation_links(root), [
+                "README.md:1: Markdown path case mismatch in Docs/guide.md#start "
+                "(repository path docs/guide.md)",
+                "README.md:2: Markdown path case mismatch in docs/Guide.md?plain=1#start "
+                "(repository path docs/guide.md)",
+                "README.md:3: Markdown path case mismatch in docs/guide.MD "
+                "(repository path docs/guide.md)",
+                "docs/guide.md:2: Markdown path case mismatch in ../readme.md "
+                "(repository path README.md)",
+            ])
+
+    def test_markdown_paths_keep_encoded_names_and_relative_navigation(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "docs/examples").mkdir(parents=True)
+            (root / "README.md").write_text(
+                "[Guide](docs/examples/Quick%20Start.MD?plain=1#intro)\n",
+                encoding="utf-8",
+            )
+            (root / "docs/examples/Quick Start.MD").write_text(
+                '<a id="intro"></a>\n[Home](../../README.md)\n[Here](#intro)\n'
+                '[Broken](../../absent.md)\n',
+                encoding="utf-8",
+            )
+            self.assertEqual(check_documentation_links(root), [
+                "docs/examples/Quick Start.MD:4: missing Markdown target ../../absent.md",
+            ])
+
+    def test_repository_root_links_follow_the_same_path_and_anchor_checks(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "docs").mkdir()
+            (root / "README.md").write_text('<a id="home"></a>', encoding="utf-8")
+            (root / "docs/guide.md").write_text(
+                '[Home](/README.md#home)\n[Wrong case](/readme.md)\n'
+                '[Missing](/docs/absent.md)\n[Bad anchor](/README.md#lost)\n'
+                '[External](//example.com/missing.md)\n',
+                encoding="utf-8",
+            )
+            self.assertEqual(check_documentation_links(root), [
+                "docs/guide.md:2: Markdown path case mismatch in /readme.md "
+                "(repository path README.md)",
+                "docs/guide.md:3: missing Markdown target /docs/absent.md",
+                "docs/guide.md:4: missing explicit anchor in /README.md#lost",
+            ])
+
     def test_duplicate_guide_anchor_reports_both_lines_once_per_definition(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)

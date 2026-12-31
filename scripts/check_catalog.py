@@ -1,6 +1,7 @@
 """Offline checks for resource rows, navigation anchors and published counts."""
 
 import json
+import posixpath
 import re
 import sys
 from pathlib import Path
@@ -247,20 +248,27 @@ def check_catalog(text):
 def check_documentation_links(root):
     """Check relative Markdown links using the catalog's explicit anchors."""
     root = root.resolve()
+    # Use repository paths as strings. Windows Path equality ignores case,
+    # and resolve() can silently correct the spelling of an existing file.
     documents = {
-        path: without_code_spans(without_fenced_code(path.read_text(encoding="utf-8")))
-        for path in [*root.glob("*.md"), *(root / "docs").rglob("*.md")]
+        path.relative_to(root).as_posix(): without_code_spans(
+            without_fenced_code(path.read_text(encoding="utf-8"))
+        )
+        for path in [*root.glob("*.[mM][dD]"), *(root / "docs").rglob("*.[mM][dD]")]
+        if path.is_file()
     }
     anchors = {}
+    spellings = {}
     errors = []
     for path, text in documents.items():
-        anchors[path], duplicates = index_anchors(text, path.relative_to(root).as_posix())
+        spellings.setdefault(path.casefold(), []).append(path)
+        anchors[path], duplicates = index_anchors(text, path)
         errors.extend(duplicates)
     for source, text in documents.items():
         for number, line in enumerate(text.splitlines(), 1):
             for link in re.findall(r"\]\(([^\s)]+)\)", line):
-                location = f"{source.relative_to(root).as_posix()}:{number}"
-                if link.startswith(("//", "/")):
+                location = f"{source}:{number}"
+                if link.startswith("//"):
                     continue
                 try:
                     target = urlsplit(link)
@@ -271,12 +279,23 @@ def check_documentation_links(root):
                         continue
                     if not path and not target.fragment:
                         continue
-                    destination = (source.parent / path).resolve() if path else source
-                except (ValueError, OSError, RuntimeError):
+                except ValueError:
                     errors.append(f"{location}: invalid link {link}")
                     continue
+                destination = source
+                if path:
+                    # GitHub resolves a leading slash from the repository root.
+                    base = "" if path.startswith("/") else posixpath.dirname(source)
+                    destination = posixpath.normpath(posixpath.join(base, path.lstrip("/")))
                 if destination not in documents:
-                    errors.append(f"{location}: missing Markdown target {link}")
+                    matches = spellings.get(destination.casefold(), [])
+                    if len(matches) == 1:
+                        errors.append(
+                            f"{location}: Markdown path case mismatch in {link} "
+                            f"(repository path {matches[0]})"
+                        )
+                    else:
+                        errors.append(f"{location}: missing Markdown target {link}")
                 elif target.fragment and unquote(target.fragment) not in anchors[destination]:
                     errors.append(f"{location}: missing explicit anchor in {link}")
     return errors
