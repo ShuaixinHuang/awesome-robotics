@@ -12,7 +12,7 @@
 
 连接代码、硬件、模型与学习资料。
 
-**241 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
+**242 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
 
 [🚀 快速开始](#quick-start) · [🧭 资源导航](#navigation) · [🆕 本期精选](#weekly) · [参与贡献](CONTRIBUTING.md) · [English quick guide](docs/start-here-en.md)
 
@@ -35,7 +35,7 @@
 | 方向 | 内容概览 | 条目数 |
 | :--- | :--- | ---: |
 | [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 182 |
-| [🔌 嵌入式系统](#embedded) | 开发板、固件开发、CAN 报文解码、边缘视觉、智能硬件与 DIY 电子项目 | 16 |
+| [🔌 嵌入式系统](#embedded) | 开发板、固件开发、串口调试、CAN 报文解码、边缘视觉、智能硬件与 DIY 电子项目 | 17 |
 | [⚙️ 架构与操作系统](#arch-os) | RISC-V、实时操作系统与机器人运行时 | 5 |
 | [🧠 机器学习](#ml) | 视觉语言模型、推理引擎、视觉与语音工具 | 38 |
 
@@ -67,6 +67,7 @@
 | 排查 ROS 2 回调时序 | [Jazzy 运行事件跟踪](docs/learning-paths.md#ros2-callback-tracing) | 采集运行事件并检查订阅回调耗时 |
 | 构建仿真与采集流程 | [用 MuJoCo 核对臂尖位置](docs/learning-paths.md#mujoco-site-positions) · [仿真、数据集与遥操作](#simulation) | 关节状态、仿真轨迹、数据采集与遥操作 |
 | 给 ESP32 传感器节点预留配置空间 | [离线检查分区表](docs/learning-paths.md#esp32-partitions) | NVS 容量、应用分区对齐、地址重叠 |
+| 排查轮子正转时编码器计数突然变小 | [用 pySerial 回环测试两种读法](docs/learning-paths.md#serial-encoder-lines) | 串口、换行符、分段接收 |
 | 排查关节电流读数异常 | [用 cantools 离线解码 CAN 报文](docs/learning-paths.md#can-signed-current) | DBC 信号定义、有符号整数、电流换算 |
 | 比较激光光斑偏移一个像素的影响 | [读 RoboPeak 扫描仪的测距公式](docs/learning-paths.md#robopeak-pixel-shift) | 光斑中心、三角测距、相对变化 |
 
@@ -470,6 +471,7 @@ ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执�
 | **树莓派温湿度气象站** | 云飞机器人实验室 | [GitHub](https://github.com/automaticdai/rpi-environmental-sensing) | 基于树莓派的开源温湿度气象站。 |
 | **ESP32-DevKitC V4** | 乐鑫科技 (Espressif) | [开发板手册](https://docs.espressif.com/projects/esp-dev-kits/zh_CN/latest/esp32/esp32-devkitc/user_guide.html) | 接入传感器前查阅 J1、J3 排针表并核对板载模组。搭载 ESP32-WROVER 系列模组的版本将 GPIO16 和 GPIO17 留作内部使用。 |
 | **ESP-IDF** | 乐鑫科技 (Espressif) | [GitHub](https://github.com/espressif/esp-idf) · [ESP32 入门](https://docs.espressif.com/projects/esp-idf/zh_CN/stable/esp32/get-started/index.html) | 乐鑫官方固件开发框架。可先用[分区表工具](docs/learning-paths.md#esp32-partitions)离线检查传感器配置扩容后应用程序的起始地址。 |
+| **pySerial** | Chris Liechti | [GitHub](https://github.com/pyserial/pyserial) · [串口 API](https://pyserial.readthedocs.io/en/latest/pyserial_api.html) | 用 Python 读写串口。通过[编码器回环练习](docs/learning-paths.md#serial-encoder-lines)检验接收程序能否还原分两次读到的计数，无需连接控制板。 |
 | **cantools** | Erik Moqvist 等 | [GitHub](https://github.com/cantools/cantools) · [文档](https://cantools.readthedocs.io/) | 按 DBC 定义把 CAN 报文中的字节解码成信号。用[关节电流练习](docs/learning-paths.md#can-signed-current)比较原始整数和换算后的安培数，无需 CAN 适配器。 |
 | **LicheeRV开发板项目** | 矽速科技 (Sipeed) | [GitHub](https://github.com/sipeed/LicheeRV-Nano-Build) | LicheeRV-Nano的构建项目和开发工具。 |
 | **MaixPy** | 矽速科技（Sipeed） | [GitHub](https://github.com/sipeed/MaixPy) | 面向 MaixCAM 系列的 Python 边缘视觉与 AI 开发工具；K210 的 MicroPython 版本属于 MaixPy-v1。 |
