@@ -829,6 +829,34 @@ compare(8)
 
 本例预先写入全部数据。实际连续采集时，接收缓冲区暂时为空也要保留半行，等后续字节到达。这里只处理以换行符结尾的合成数字，接入设备时还需按协议限制行长并处理无效数据。
 
+<a id="pms7003-fields"></a>
+
+## 同一帧 PMS7003 数据里，为什么有两个 PM2.5 读数？
+
+树莓派环境监测站的[传感器驱动](https://github.com/automaticdai/rpi-environmental-sensing/blob/b394add1c3bc09677a92877e792dcbc20729e97a/pms7003.py#L20-L35)把两项读数分别命名为 `pm2_5` 和 `pm2_5_atm`。按[攀藤 PMS7003 手册附录一（PDF 镜像，第 13–14 页）](https://aqicn.org/air/sensor/spec/pms7003-english-v2.5.pdf#page=13)，Data 2 是标准颗粒物浓度（CF=1），Data 5 是大气环境下的浓度。两者的单位都是 µg/m³。
+
+用 Python 3 标准库读取一帧合成数据。帧头为 `42 4D`，接着的 `00 1C` 表示后面还有 28 字节。末尾两字节保存前 30 字节的累加和。
+
+```python
+def pm25(frame):
+    if len(frame) != 32 or frame[:4] != bytes.fromhex("42 4D 00 1C"):
+        raise ValueError("Expected one PMS7003 frame")
+    if sum(frame[:-2]) != int.from_bytes(frame[-2:], "big"):
+        raise ValueError("Checksum mismatch")
+    return {
+        "pm2_5": int.from_bytes(frame[6:8], "big"),
+        "pm2_5_atm": int.from_bytes(frame[12:14], "big"),
+    }
+
+frame = bytes.fromhex(
+    "42 4D 00 1C 00 12 00 26 00 33 00 0D 00 1E 00 28 "
+    "04 B0 03 52 01 C2 00 8C 00 0A 00 01 97 00 04 63"
+)
+print(pm25(frame))
+```
+
+输出为 `{'pm2_5': 38, 'pm2_5_atm': 30}`。上游[主程序](https://github.com/automaticdai/rpi-environmental-sensing/blob/b394add1c3bc09677a92877e792dcbc20729e97a/main.py#L165-L210)选取 `pm2_5` 写入日志，并在启用 MQTT 时发布到 `<sensor_name>/PM2_5`。如果仪表盘从同一帧选取 `pm2_5_atm`，就会显示 30。比较两套记录前先核对字段和采样时刻。再把示例中的 `26` 改成 `27`，保留原来的校验和，观察程序怎样拒绝这帧数据。
+
 <a id="can-signed-current"></a>
 
 ## 为什么会把 −1.25 A 的关节电流读成 654.11 A？

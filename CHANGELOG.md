@@ -24,6 +24,8 @@
 
 - 为 Rosbags 补充[离线读取 ROS 2 深度图的练习](docs/learning-paths.md#ros-image-step)。在 Windows 上用 Python 3.14、[Rosbags 0.11.11](https://pypi.org/project/rosbags/0.11.11/) 和 [NumPy 2.6.0](https://pypi.org/project/numpy/2.6.0/) 验证行尾填充和像素字节序对读数的影响，并将合成图像写入 MCAP 后读回核对。未运行 ROS 或连接相机。仍为 243 项资源，其中机器人方向 182 项。
 
+- 补充[树莓派环境监测站](https://github.com/automaticdai/rpi-environmental-sensing)的颗粒物采集与 MQTT 发布说明。用 Python 3.12 和 3.14 离线核对[同一帧中的两组 PM2.5 读数](docs/learning-paths.md#pms7003-fields)，仅使用合成数据，未连接传感器或 MQTT 服务。仍为 243 项资源，其中嵌入式系统 17 项。
+
 ## 2026-12-30
 
 - 修复“项目地址”留空时，介绍中的文章链接仍能让目录检查通过的问题。检查会指出缺少入口的行和列，仓库查重也会忽略行内代码示例。仍为 8 个机器人专题、240 项资源。
