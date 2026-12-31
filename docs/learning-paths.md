@@ -187,6 +187,38 @@ np.testing.assert_allclose(base_point, [0.5, 1, 0.2], atol=1e-9)
 
 再把四元数改成 `[s, 0, 0, s]`，模拟把 `w` 放在首位却仍按默认顺序读取的情况。此时得到 `(1.5, 0, 0.2)`，往返断言仍通过，因为同一个错误变换和它的逆会相互抵消。最后一项已知点断言会失败。若输入确实是 `w, x, y, z`，使用 `Rotation.from_quat([s, 0, 0, s], scalar_first=True)` 再试。
 
+<a id="gnss-axis-order"></a>
+
+## 小车向东行驶，为什么卫星定位轨迹却指向北方？
+
+假设小车的两次卫星定位都在北纬 32°，经度从东经 33° 增加到 33.0001°。用这段已知向东的短轨迹检查坐标转换。示例使用合成数据，无需 ROS 或接收机。
+
+[ROS 2 Jazzy 的 NavSatFix 消息](https://github.com/ros2/common_interfaces/blob/jazzy/sensor_msgs/msg/NavSatFix.msg)用 `latitude` 和 `longitude` 分别记录纬度和经度，单位是度。以 WGS 84（EPSG:4326）为输入时，[pyproj 默认先读纬度](https://pyproj4.github.io/pyproj/stable/examples.html#transformations-from-crs-to-crs)。如果开启 `always_xy=True`，就要先传经度。
+
+在 Python 3.12 或 3.14 虚拟环境中运行 `python -m pip install pyproj==3.7.2`（[安装包](https://pypi.org/project/pyproj/3.7.2/)）。将两点投影到 UTM 36N（EPSG:32636），再用终点坐标减去起点坐标。输出的两个数分别是沿投影网格向东和向北的位移，单位是米。
+
+```python
+from pyproj import Transformer
+
+lat, lon = 32.0, 33.0
+end_lon = lon + 0.0001
+native = Transformer.from_crs(4326, 32636)
+xy = Transformer.from_crs(4326, 32636, always_xy=True)
+
+def delta(project, start, end):
+    e0, n0 = project.transform(*start, errcheck=True)
+    e1, n1 = project.transform(*end, errcheck=True)
+    return round(e1 - e0, 2), round(n1 - n0, 2)
+
+print("default", delta(native, (lat, lon), (lat, end_lon)))
+print("xy", delta(xy, (lon, lat), (end_lon, lat)))
+print("swapped", delta(xy, (lat, lon), (lat, end_lon)))
+```
+
+`default` 和 `xy` 都得到 `(9.45, 0.0)`。`swapped` 开启了 `always_xy` 却仍把纬度放在前面，程序把变化的经度当成了纬度。结果变成 `(0.11, 11.09)`，看起来小车几乎一直向北走。本例中经纬度填反后，两点仍落在 UTM 36N 范围内，即使[开启错误检查](https://pyproj4.github.io/pyproj/stable/api/transformer.html#pyproj.transformer.Transformer.transform)也不会报错。
+
+换成自己的录包时，先按[采集地点选择 UTM 分区](https://pyproj4.github.io/pyproj/stable/examples.html#find-utm-crs-by-latitude-and-longitude)，在同一个投影坐标系中比较两点。示例里三次计算的距离都在十米左右，单看距离很容易漏掉问题。可以选一段方向已知的路，检查变化最大的是哪个坐标分量，以及它的正负号是否符合预期。
+
 <a id="aruco-marker-scale"></a>
 
 ## ArUco 标记的角点都对上了，测距为什么还会偏？

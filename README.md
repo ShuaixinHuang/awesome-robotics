@@ -12,7 +12,7 @@
 
 连接代码、硬件、模型与学习资料。
 
-**240 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
+**241 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
 
 [🚀 快速开始](#quick-start) · [🧭 资源导航](#navigation) · [🆕 本期精选](#weekly) · [参与贡献](CONTRIBUTING.md) · [English quick guide](docs/start-here-en.md)
 
@@ -34,7 +34,7 @@
 
 | 方向 | 内容概览 | 条目数 |
 | :--- | :--- | ---: |
-| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 181 |
+| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 182 |
 | [🔌 嵌入式系统](#embedded) | 开发板、固件开发、CAN 报文解码、边缘视觉、智能硬件与 DIY 电子项目 | 16 |
 | [⚙️ 架构与操作系统](#arch-os) | RISC-V、实时操作系统与机器人运行时 | 5 |
 | [🧠 机器学习](#ml) | 视觉语言模型、推理引擎、视觉与语音工具 | 38 |
@@ -49,6 +49,7 @@
 | --- | --- | --- |
 | 学习机器人感知与定位 | [SLAM、感知与状态估计](#slam) · [按录包话题选 VINS 配置](docs/learning-paths.md#vins-euroc-inputs) · [用 evo 评估轨迹](docs/learning-paths.md#evo-trajectory) | 教材代码、视觉惯性定位、激光建图、轨迹误差 |
 | 核对传感器坐标变换 | [用 SciPy 检查已知点](docs/learning-paths.md#sensor-transform) | 四元数顺序、旋转与平移、逆变换 |
+| 排查卫星定位轨迹方向错误 | [用 pyproj 比较两种经纬度顺序](docs/learning-paths.md#gnss-axis-order) | GNSS、ROS 2 NavSatFix、UTM 投影 |
 | 排查相机测距偏差 | [用 OpenCV 比较两种 ArUco 边长设定](docs/learning-paths.md#aruco-marker-scale) | 角点检测、深度估计、重投影误差 |
 | 排查相机画面中整体偏移的检测框 | [用 YOLOX 示例还原原图坐标](docs/learning-paths.md#yolox-box-coordinates) | 等比缩放、图像填充、检测框坐标 |
 | 排查双目相机缺少右图 | [核对小觅相机型号和图像流模式](docs/learning-paths.md#mynt-eye-stereo) | ROS 1 驱动包、D 系列左右图与深度 |
@@ -325,6 +326,7 @@ ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执�
 | **Kalibr** | ETH Zürich ASL | [GitHub](https://github.com/ethz-asl/kalibr) | 标定多相机系统的内外参，支持相机与 IMU 的空间和时间联合标定。 |
 | **OpenCV ArUco** | OpenCV 团队 | [标记检测教程](https://docs.opencv.org/4.13.0/d5/dae/tutorial_aruco_detection.html) · [位姿估计](https://docs.opencv.org/4.13.0/d5/d1f/calib3d_solvePnP.html) | 检测方形标记的编号和四个角点，结合相机内参与标记边长估计它在相机坐标系中的位姿。用[合成图像练习](docs/learning-paths.md#aruco-marker-scale)检查边长填错会怎样影响测距。 |
 | **SciPy RigidTransform** | SciPy Developers | [官方文档](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.transform.RigidTransform.html) | 用旋转和平移将传感器测得的点换算到机器人基座坐标系。可用[已知点练习](docs/learning-paths.md#sensor-transform)排查四元数分量顺序错误。 |
+| **pyproj** | pyproj Contributors | [GitHub](https://github.com/pyproj4/pyproj) · [坐标转换示例](https://pyproj4.github.io/pyproj/stable/examples.html#transformations-from-crs-to-crs) | 将卫星定位的经纬度投影到以米为单位的平面坐标系。用[两次定位记录](docs/learning-paths.md#gnss-axis-order)检查小车向东行驶时，轨迹为什么指向北方。 |
 | **KISS-ICP** | PRBonn | [GitHub](https://github.com/PRBonn/kiss-icp) | 基于迭代最近点（ICP）算法，从激光雷达点云序列估计运动轨迹。 |
 | **evo** | Michael Grupp | [GitHub](https://github.com/MichaelGrupp/evo) | 绘制里程计和 SLAM 轨迹，对照参考轨迹计算绝对与相对位姿误差。 |
 | **VINS-Mono** | 香港科技大学 | [GitHub](https://github.com/HKUST-Aerial-Robotics/VINS-Mono) | 用单目图像和 IMU 数据估计位姿。可从 [EuRoC 启动文件](https://github.com/HKUST-Aerial-Robotics/VINS-Mono/blob/90dabb5ec79946ae42fd2e1e91d4e69aabe1e25d/vins_estimator/launch/euroc.launch)找到对应的[相机和 IMU 配置](https://github.com/HKUST-Aerial-Robotics/VINS-Mono/blob/90dabb5ec79946ae42fd2e1e91d4e69aabe1e25d/config/euroc/euroc_config.yaml)。 |
