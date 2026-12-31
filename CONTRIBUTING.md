@@ -20,6 +20,8 @@ python scripts/check_catalog.py
 
 跨文档链接可以使用[相对 Markdown 路径](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#relative-links)。例如，文档目录中的页面可用 `../README.md` 或从仓库根目录起算的 `/README.md` 返回首页。目录名和文件名的大小写要与仓库一致。即使在 Windows 上能打开 `../readme.md`，检查脚本也会指出大小写差异，并在能唯一匹配时显示仓库路径。
 
+请把[行内链接](https://github.github.com/gfm/#links)写在同一行。路径含空格时可用尖括号包住地址，例如 `[指南](<docs/Quick Start.md#intro> "入门")`。检查脚本会核对文件与锚点，忽略可选的链接标题。普通地址支持最多三层配对圆括号。括号不配对时可用反斜杠转义，或将地址放在尖括号内。
+
 链接到具体段落时，请在目标标题前沿用项目的显式锚点写法，例如 `<a id="nav-guide"></a>`，再链接到该锚点。检查失败时会显示来源文件和行号。
 
 同一份文档中的每个锚点 ID 只能定义一次，多个链接可以指向它。复制练习时，请为新标题选一个新 ID，并更新对应入口。检查脚本会同时指出重复定义和首次定义的行号。不同文档可以使用相同的 ID。
