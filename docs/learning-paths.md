@@ -390,6 +390,39 @@ for height in (720, 1280):
 
 再看高度为 1280 的正方形对照图。保持箱子的像素坐标不变，两种算法都得到正确结果，因为这次无需填充。排查自己的推理程序时，用一张与相机宽高比一致的图，记录缩放比例以及左侧和上方实际填充的像素数。其他预处理程序可能采用居中填充。
 
+<a id="pi-red-marker"></a>
+
+## 在红色标记上点了两次，为什么程序开始追踪绿色物体？
+
+`rpi-object-detection` 的[颜色追踪示例](https://github.com/automaticdai/rpi-object-detection/blob/c76eef7be0c97ee404ceff73c8ec8d9b9bd97d5a/src/object-tracking-color/cv_object_tracking_color.py#L158-L205)用点击样本各通道的最小值和最大值筛选像素，再计算最大轮廓的中心。[OpenCV 的 8 位 HSV 色相](https://docs.opencv.org/4.13.0/df/d9d/tutorial_py_colorspaces.html)从 0 到 179。红色恰好跨过色环的首尾，两个色相接近的红色样本就可能让筛选范围覆盖整个色环。
+
+在 Python 3.14 虚拟环境中运行 `python -m pip install opencv-python==4.13.0.92 numpy==2.3.5`。下面用两种红色拼成左侧标记，右侧放一块更大的绿色干扰物。练习直接从 HSV 图像取样，模拟在标记左右两半各点一次。上游的[鼠标回调](https://github.com/automaticdai/rpi-object-detection/blob/c76eef7be0c97ee404ceff73c8ec8d9b9bd97d5a/src/object-tracking-color/cv_object_tracking_color.py#L52-L65)用自己的 `rgb2hsv` 换算点击位置的颜色，其他颜色的取整结果可能略有差别。
+
+```python
+import cv2
+import numpy as np
+
+frame = np.zeros((48, 128, 3), np.uint8)
+frame[12:33, 10:20] = (40, 40, 200)  # BGR
+frame[12:33, 20:31] = (8, 0, 255)
+frame[5:40, 70:111] = (0, 255, 0)
+hsv = cv2.cvtColor(cv2.blur(frame, (3, 3)), cv2.COLOR_BGR2HSV)
+samples = hsv[22, [15, 25]]
+print(samples.tolist(), hsv[22, 90].tolist())
+
+single = cv2.inRange(hsv, samples.min(axis=0), samples.max(axis=0))
+low = cv2.inRange(hsv, (0, 204, 200), (5, 255, 255))
+high = cv2.inRange(hsv, (175, 204, 200), (179, 255, 255))
+for mask in (single, cv2.bitwise_or(low, high)):
+    contours, _ = cv2.findContours(mask, cv2.RETR_LIST, cv2.CHAIN_APPROX_SIMPLE)
+    m = cv2.moments(max(contours, key=cv2.contourArea))
+    print(m["m10"] / m["m00"], m["m01"] / m["m00"])
+```
+
+两个红色样本是 `[0, 204, 200]` 和 `[179, 255, 255]`。绿色的 `[60, 255, 255]` 也落在这两组数划出的范围内，单区间得到绿色物体的中心 `(90, 22)`。保持饱和度和亮度范围不变，只合并色相 0–5 和 175–179 的两张掩膜，中心就回到了红色标记的 `(20, 22)`。
+
+在上游示例中固定追踪红色时，用上面的 `low`、`high` 和 `thresh = cv2.bitwise_or(low, high)` 替换 `thresh = cv2.inRange(hsv, hsv_min, hsv_max)`。只取消前面 `RED tag` 下方那行的注释，得到的掩膜仍会被后一次赋值覆盖。请按现场光照调整这两段范围及饱和度、亮度下限。若没有轮廓或最大轮廓面积为零，跳过这一帧的中心计算。
+
 <a id="mynt-eye-stereo"></a>
 
 ## 小觅相机有深度图，为什么收不到右图？
