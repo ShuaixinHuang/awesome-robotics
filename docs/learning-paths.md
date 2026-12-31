@@ -234,6 +234,40 @@ np.testing.assert_allclose(base_point, [0.5, 1, 0.2], atol=1e-9)
 
 再把四元数改成 `[s, 0, 0, s]`，模拟把 `w` 放在首位却仍按默认顺序读取的情况。此时得到 `(1.5, 0, 0.2)`，往返断言仍通过，因为同一个错误变换和它的逆会相互抵消。最后一项已知点断言会失败。若输入确实是 `w, x, y, z`，使用 `Rotation.from_quat([s, 0, 0, s], scalar_first=True)` 再试。
 
+<a id="yaw-interpolation"></a>
+
+## 小车只转了 2°，为什么激光测距点跳到了另一侧？
+
+小车在地图原点绕 z 轴匀速转动，车头朝地图 x 轴正向时偏航角为 0°。在 0 秒和 0.2 秒各记录一次姿态。正好在 0.1 秒，装在旋转中心的激光雷达测到正前方 2 米处有障碍物，即车体坐标系中的点 (2, 0, 0)。怎样把这个点标在地图上？
+
+在 Python 3.14 虚拟环境中运行 `python -m pip install scipy==1.17.0`（[安装包](https://pypi.org/project/scipy/1.17.0/)）。先对两次偏航角读数取平均，再用 [Slerp](https://docs.scipy.org/doc/scipy-1.17.0/reference/generated/scipy.spatial.transform.Slerp.html) 沿最短旋转路径插值，比较两种方法算出的坐标。
+
+传给 [from_euler](https://docs.scipy.org/doc/scipy-1.17.0/reference/generated/scipy.spatial.transform.Rotation.from_euler.html) 的两次读数排成两行一列，每行只有一个绕 z 轴的角度。用 [apply](https://docs.scipy.org/doc/scipy-1.17.0/reference/generated/scipy.spatial.transform.Rotation.apply.html) 将车体坐标系中的向量旋转到地图坐标系。
+
+```python
+import numpy as np
+from scipy.spatial.transform import Rotation, Slerp
+
+point = [2, 0, 0]
+for yaw in ([-1, 1], [179, -179]):
+    mean = Rotation.from_euler("z", np.mean(yaw), degrees=True)
+    rotations = Rotation.from_euler("z", np.reshape(yaw, (2, 1)), degrees=True)
+    at_scan = Slerp([0, 0.2], rotations)(0.1)
+    by_mean = mean.apply(point)
+    by_slerp = at_scan.apply(point)
+    gap = np.linalg.norm(by_mean - by_slerp)
+    print(yaw, by_mean.round(3), by_slerp.round(3), round(gap, 3))
+```
+
+| 两次偏航角读数 | 直接平均得到的点（米） | Slerp 得到的点（米） | 两点距离 |
+| --- | --- | --- | --- |
+| −1° → 1° | (2, 0, 0) | (2, 0, 0) | 0 米 |
+| 179° → −179° | (2, 0, 0) | (−2, 0, 0) | 4 米 |
+
+第二组中，−179° 与 181° 表示同一朝向。小车转到一半时应朝向 180°，直接平均读数却得到 0°。把 `-179` 改成 `181` 再运行，两种方法就都得到 (−2, 0, 0)。
+
+排查真实日志时，先确认测距和姿态使用同一时钟，再检查跳点前后是否跨过 ±180°。如果相邻记录之间可能转过半圈或更多，仅靠两个朝向无法确定实际转向，需要更密的采样或角速度记录。
+
 <a id="gnss-axis-order"></a>
 
 ## 小车向东行驶，为什么卫星定位轨迹却指向北方？

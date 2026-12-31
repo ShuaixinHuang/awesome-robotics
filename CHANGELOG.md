@@ -10,6 +10,8 @@
 
 - 修复 Windows 下跨文档链接大小写错误仍能通过检查的问题。以 `/` 开头的仓库内 Markdown 链接也会检查目标文件和锚点。本次未增删资源。
 
+- 在 SciPy 条目中补充 [Slerp](https://docs.scipy.org/doc/scipy-1.17.0/reference/generated/scipy.spatial.transform.Slerp.html) 和[偏航角插值练习](docs/learning-paths.md#yaw-interpolation)。在 Windows 上用 Python 3.14 和 [SciPy 1.17.0](https://pypi.org/project/scipy/1.17.0/) 验证跨越 ±180° 时直接平均读数会将测距点放到相反方向。仅使用合成数据，未连接雷达或实车。总数仍为 243，机器人方向 182 项。
+
 ## 2026-12-30
 
 - 修复“项目地址”留空时，介绍中的文章链接仍能让目录检查通过的问题。检查会指出缺少入口的行和列，仓库查重也会忽略行内代码示例。仍为 8 个机器人专题、240 项资源。
