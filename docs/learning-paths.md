@@ -207,6 +207,35 @@ for camera in ("mid_camera_link", "fl_camera_link", "fr_camera_link"):
 
 例如，仅改变左臂的 `fl_joint2` 时，只有 `fl_camera_link` 相对机身的位姿会变化。夹爪开合关节不在这三条路径上。实际处理图像时，还需结合拍摄时的[关节状态与坐标变换](https://github.com/ros/robot_state_publisher)以及相机标定结果。
 
+<a id="tello-state-bytes"></a>
+
+## 为什么 Tello 状态示例在 Python 3 中会报类型错误？
+
+在 [Ryze 下载页](https://www.ryzerobotics.com/tello/downloads)选择 **Tello SDK** 查协议。[Tello-Python](https://github.com/dji-sdk/Tello-Python/blob/693776d65b691525773adf4f320f034946fb15b2/README.md#L5-L29) 提供的是 Python 2.7 示例。[状态脚本](https://github.com/dji-sdk/Tello-Python/blob/693776d65b691525773adf4f320f034946fb15b2/tello_state.py#L33-L37)拿到数据后先与字符串 `'ok'` 比较，再替换分号。
+
+Python 3 的 [recvfrom](https://docs.python.org/3/library/socket.html#socket.socket.recvfrom) 返回一对值，第一项是字节串，第二项是发送方地址。此时 `b'ok' == 'ok'` 为假，给字节串的 `replace` 传入字符串还会触发 `TypeError`。
+
+用 Python 3 运行下面的例子，先解码再按字段名读取。[SDK 文档第 7–8 页](https://terra-1-g.djicdn.com/2d4dce68897a46b19fc717f3576b7c6a/Tello%20%E7%BC%96%E7%A8%8B%E7%9B%B8%E5%85%B3/For%20Tello/Tello%20SDK%20Documentation%20EN_1.3_1122.pdf#page=7)将 `bat` 定义为电量百分比，`h` 为高度，`tof` 为飞行时间传感器的测距值，后两者的单位均为厘米。
+
+```python
+def read_state(packet):
+    text = packet.decode("utf-8").strip()
+    if text == "ok":
+        return None
+    fields = dict(item.strip().split(":", 1) for item in text.split(";") if item.strip())
+    return {key: int(fields[key]) for key in ("bat", "h", "tof") if key in fields}
+
+assert read_state(b"ok\r\n") is None
+first = read_state(b"tof:85;h:120;bat:73;\r\n")
+second = read_state(b"bat:73;tof:85;h:120;\r\n")
+assert first == second
+print(first)
+print(read_state(b"bat:73;h:0;").get("h"))
+print(read_state(b"bat:73;").get("h"))
+```
+
+第一行输出 `{'bat': 73, 'h': 120, 'tof': 85}`。调换字段顺序后结果相同。后两行分别输出 `0` 和 `None`，可区分高度读数为零和报文缺少高度字段。这里仅处理合成的状态片段，不连接无人机，也不验证传感器读数。
+
 <a id="sensor-transform"></a>
 
 ## 用已知点检查传感器到基座的坐标变换
