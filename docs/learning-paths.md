@@ -380,6 +380,46 @@ D SDK 的 [C++ `OpenParams` 构造函数](https://github.com/slightech/MYNT-EYE-
 
 ROS 1 驱动会[注册右图话题](https://github.com/slightech/MYNT-EYE-D-SDK/blob/0d7bcc63ddf51f37aee40b39873fab3e5e34d5fd/wrappers/ros/src/mynteye_wrapper_d/src/mynteye_wrapper_nodelet.cc#L331-L358)，即使右图流未启用。订阅 [`right_color_topic`](https://github.com/slightech/MYNT-EYE-D-SDK/blob/0d7bcc63ddf51f37aee40b39873fab3e5e34d5fd/wrappers/ros/src/mynteye_wrapper_d/launch/mynteye.launch#L88-L93) 指定的话题，检查是否实际收到图像消息。使用 C++ 时，参照[双目示例](https://github.com/slightech/MYNT-EYE-D-SDK/blob/0d7bcc63ddf51f37aee40b39873fab3e5e34d5fd/samples/src/get_stereo_image.cc#L88-L102)，成功打开相机后用 `cam.IsStreamDataEnabled(ImageType::IMAGE_RIGHT_COLOR)` 检查右图是否启用。
 
+<a id="lio-sam-fields"></a>
+
+## 点云明明有时间戳，为什么 LIO-SAM 还提示缺少时间？
+
+一帧点云中的各个点在不同时刻采集。即使 [PointCloud2](https://github.com/ros2/common_interfaces/blob/jazzy/sensor_msgs/msg/PointCloud2.msg) 的 `header.stamp` 有值，LIO-SAM 仍需要知道每个点相对扫描起点的时间，才能利用 IMU 数据校正扫描期间的运动畸变。
+
+先按 ROS 版本选择分支，再把录包中的话题与实际雷达型号对照下面的 `config/params.yaml` 示例。更换雷达时要同时核对 `sensor`、线数和点云格式。
+
+| 分支与示例配置 | `pointCloudTopic` | `imuTopic` | `sensor` | `N_SCAN` |
+| --- | --- | --- | --- | ---: |
+| [ROS 1 · master](https://github.com/TixiaoShan/LIO-SAM/blob/0be1fbe6275fb8366d5b800af4fc8c76a885c869/config/params.yaml#L1-L28) | `points_raw` | `imu_raw` | `velodyne` | 16 |
+| [ROS 2 · ros2](https://github.com/TixiaoShan/LIO-SAM/blob/237878d58de0e371b95cbcf2944d095a7bd1c70c/config/params.yaml#L1-L29) | `/points` | `/imu/data` | `ouster` | 64 |
+
+在 Python 3.14 虚拟环境中运行 `python -m pip install rosbags==0.11.11`（[安装包](https://pypi.org/project/rosbags/0.11.11/)）。将代码保存为 `cloud_fields.py`，用 `python cloud_fields.py drive.bag` 读取 ROS 1 文件，或用 `python cloud_fields.py drive` 读取带消息定义的 ROS 2 录包目录。[AnyReader](https://ternaris.gitlab.io/rosbags/topics/highlevel.html) 无需启动 ROS 就能列出 IMU 话题，并查看每路点云首条消息的字段名和类型编号。
+
+```python
+import sys
+from pathlib import Path
+from rosbags.highlevel import AnyReader
+
+with AnyReader([Path(sys.argv[1])]) as reader:
+    print("IMU", [c.topic for c in reader.connections if c.msgtype == "sensor_msgs/msg/Imu"])
+    clouds = [c for c in reader.connections if c.msgtype == "sensor_msgs/msg/PointCloud2"]
+    if not clouds:
+        raise SystemExit("No PointCloud2 topic")
+    for c in clouds:
+        for _, _, raw in reader.messages(connections=[c]):
+            cloud = reader.deserialize(raw, c.msgtype)
+            print(c.topic, [(f.name, f.datatype) for f in cloud.fields])
+            break
+        else:
+            print(c.topic, "No messages")
+```
+
+- 如果只看到 `x`、`y`、`z`、`intensity` 和 `ring`，两个分支都找不到逐点时间，会警告并停用运动畸变校正。检查驱动或点云转换步骤是否保留了原始字段。
+- 对照[点类型定义](https://github.com/TixiaoShan/LIO-SAM/blob/237878d58de0e371b95cbcf2944d095a7bd1c70c/src/imageProjection.cpp#L5-L32)和 [PointField 编号](https://github.com/ros2/common_interfaces/blob/jazzy/sensor_msgs/msg/PointField.msg)，Velodyne 路径期望 `('time', 7)`，即浮点秒。Ouster 路径会将 `('t', 6)` 中的无符号整数纳秒[换算为秒](https://github.com/TixiaoShan/LIO-SAM/blob/237878d58de0e371b95cbcf2944d095a7bd1c70c/src/imageProjection.cpp#L241-L261)。例如，5000 万纳秒对应 0.05 秒。只改字段名无法完成单位换算。
+- 缺少线号 `ring` 时，[ROS 1 分支](https://github.com/TixiaoShan/LIO-SAM/blob/0be1fbe6275fb8366d5b800af4fc8c76a885c869/src/imageProjection.cpp#L247-L281)会报错并请求关闭节点。[ROS 2 分支](https://github.com/TixiaoShan/LIO-SAM/blob/237878d58de0e371b95cbcf2944d095a7bd1c70c/src/imageProjection.cpp#L285-L323)仅在 `sensor: velodyne` 时尝试[按垂直角估算线号](https://github.com/TixiaoShan/LIO-SAM/blob/237878d58de0e371b95cbcf2944d095a7bd1c70c/src/imageProjection.cpp#L580-L591)。
+
+首条消息只能说明当时的字段布局。还需核实逐点时间的实际数值、雷达与 IMU 的时钟同步及外参。
+
 <a id="vins-euroc-inputs"></a>
 
 ## 只有左右相机图像，VINS-Fusion 能跑哪种配置？
