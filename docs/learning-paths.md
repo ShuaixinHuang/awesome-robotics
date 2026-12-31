@@ -6,7 +6,7 @@
 | --- | --- | --- | --- |
 | 零硬件理解仿真 | [MuJoCo 入门](https://mujoco.readthedocs.io/en/stable/overview.html) · [单关节臂练习](#mujoco-site-positions) | 核对臂尖位置，再加载 [Menagerie 模型](https://github.com/google-deepmind/mujoco_menagerie)查看关节、执行器与传感器 | 改变关节角后能算出臂尖位置，并保留变化前的坐标 |
 | 机械臂采集与模仿学习 | [LeRobot 官方文档](https://huggingface.co/docs/lerobot)；图形操作可从 [LeLab](https://github.com/huggingface/leLab) 开始 | 选受支持硬件 → 校准 → 遥操作 → 记录 episode → 检查回放 → 训练策略 | 数据的动作、图像和时间轴对应正确，再开始训练 |
-| 已有数据研究 VLA | [OpenPI](https://github.com/Physical-Intelligence/openpi#readme) | 先运行官方推理示例，再检查数据格式、动作空间和模型配置，按官方示例微调 | 自有样本能通过数据转换与推理；评估与训练数据分离 |
+| 已有数据研究 VLA | [OpenPI](https://github.com/Physical-Intelligence/openpi#readme) | 运行官方推理示例，检查数据格式、动作空间和模型配置，微调前[按示范划分数据](#episode-split) | 自有样本能通过数据转换与推理，训练集和验证集没有共用的示范 |
 | ROS 2 机械臂应用 | [MoveIt 2 教程](https://moveit.picknik.ai/main/index.html) | 先在示例机器人中规划，再接入自己的 URDF、关节限制和控制器 | 仿真中完成碰撞检查、规划与执行 |
 
 <a id="mujoco-site-positions"></a>
@@ -47,6 +47,53 @@ print("saved", start.round(3), "time", data.time)
 `before` 仍为 `(0.4, 0, 0)`。写入 `qpos` 只改变了关节角，需要重新计算臂尖的世界坐标。调用 [`mj_forward`](https://github.com/google-deepmind/mujoco/blob/4.2.0/include/mujoco/mujoco.h#L202-L212) 后，`after` 变为 `(0, 0.4, 0)`，仿真时间仍是 0 秒。如果要推进一个仿真步，可以使用 `mj_step`。
 
 再把 `start = tip.copy()` 换成 `start = tip`。此时 `saved` 也会输出终点坐标，因为 [Python 绑定直接访问仿真数据的内存](https://mujoco.readthedocs.io/en/4.2.0/python.html#structs)，两个变量指向同一个数组。记录轨迹时，可以先建一个空列表 `positions = []`，每次更新后用 `positions.append(tip.copy())` 保存一份快照。
+
+<a id="episode-split"></a>
+
+## 训练集和验证集没有重复帧，为什么还会用到同一段示范？
+
+一次完整的机器人操作记录称为一个 episode。假如想评估策略在新示范上的表现，把同一次操作的相邻帧分别放入训练集和验证集，就可能让模型在验证时遇到训练中看过的近似画面。
+
+从 [LeRobot 的 PushT 元数据](https://huggingface.co/datasets/lerobot/pusht/blob/6e1d9c95aaf8abb19342e723935b6af7c54b5903/meta/episodes.jsonl)取前四段的 `length`，分别为 161、118、141、159 帧。下面按顺序给每帧标上所属的 `episode_index`，只用编号就能比较两种划分，无需下载视频或训练模型。
+
+在 Python 3.12 或 3.14 虚拟环境中安装 [scikit-learn 1.8.0](https://pypi.org/project/scikit-learn/1.8.0/)，运行 `python -m pip install scikit-learn==1.8.0`。把两次划分留出的部分都用作验证集。
+
+```python
+from sklearn.model_selection import GroupShuffleSplit, train_test_split
+
+lengths = [161, 118, 141, 159]
+episode = [i for i, length in enumerate(lengths) for _ in range(length)]
+frames = list(range(len(episode)))
+
+
+def check(train, valid):
+    assert set(train).isdisjoint(valid)
+    train_ids = {episode[i] for i in train}
+    valid_ids = {episode[i] for i in valid}
+    shared = train_ids & valid_ids
+    print(len(valid), sorted(valid_ids), sorted(shared))
+    return shared
+
+
+check(*train_test_split(frames, test_size=0.25, random_state=42))
+splitter = GroupShuffleSplit(n_splits=1, test_size=0.25, random_state=42)
+train, valid = next(splitter.split(frames, groups=episode))
+overlap = check(train, valid)
+assert not overlap
+```
+
+输出依次是验证帧数、验证集中的示范编号、训练和验证两边共有的示范编号。
+
+| 划分方式 | 验证帧数 | 验证集中的示范 | 两边共有的示范 |
+| --- | ---: | --- | --- |
+| [逐帧随机划分](https://scikit-learn.org/1.8/modules/generated/sklearn.model_selection.train_test_split.html) | 145 | 0、1、2、3 | 0、1、2、3 |
+| [按示范分组划分](https://scikit-learn.org/1.8/modules/generated/sklearn.model_selection.GroupShuffleSplit.html) | 118 | 1 | 无 |
+
+两次都通过了帧编号互不重复的断言。逐帧抽样时，验证集中的四段示范都出现在训练集中。按示范分组时，`test_size=0.25` 表示从四段中留出一整段。这次选中编号 1 的示范，占总帧数约 20.4%。
+
+想检查完整数据集，可以下载同一版的 [episodes.jsonl](https://huggingface.co/datasets/lerobot/pusht/raw/6e1d9c95aaf8abb19342e723935b6af7c54b5903/meta/episodes.jsonl)，按 `episode_index` 排序，用所有行的 `length` 替换示例中的四个数。保持随机种子不变，逐帧划分时 206 段示范全部出现在两边，分组划分后交集为空。
+
+换成自己的数据时，用每帧的实际示范编号作为 `groups`。如果目标是测试换场景后的表现，同一场景中的多段示范仍可能分散在两边，此时可以改用场景编号分组。
 
 <a id="arm-tip-singularity"></a>
 
