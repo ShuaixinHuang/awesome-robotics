@@ -19,6 +19,68 @@ class CatalogTests(unittest.TestCase):
         _, errors = check_catalog(self.text.replace('<a id="vla"></a>', ""))
         self.assertTrue(any("#vla" in error for error in errors))
 
+    def test_section_count_in_hidden_fourth_column_does_not_pass(self):
+        lines = self.text.splitlines()
+        row = next(i for i, line in enumerate(lines) if "](#robots)" in line)
+        expected, _ = check_catalog(self.text)
+        count = expected["robots"]
+        lines[row] = f"| [Robots](#robots) | Overview | 0 | {count} |"
+        counts, errors = check_catalog("\n".join(lines))
+        self.assertEqual(counts, expected)
+        self.assertIn(f"Line {row + 1}: expected three section navigation columns", errors)
+        self.assertIn(f"Line {row + 1}: Navigation count for #robots must be {count}", errors)
+
+    def test_section_links_must_be_unique_and_in_the_navigation_table(self):
+        lines = self.text.splitlines()
+        row = next(i for i, line in enumerate(lines) if "](#robots)" in line)
+        sample = lines.copy()
+        sample.insert(row, lines[row])
+        _, errors = check_catalog("\n".join(sample))
+        self.assertEqual(errors, [
+            f"Line {row + 2}: duplicate section link #robots (first on line {row + 1})"
+        ])
+        # A row outside the table must not satisfy a missing section.
+        sample = lines.copy()
+        sample.insert(row + 1, "")
+        _, errors = check_catalog("\n".join(sample))
+        self.assertIn("Missing section link #embedded", errors)
+        self.assertNotIn("Missing section link #robots", errors)
+
+    def test_section_navigation_checks_header_width_and_delimiter(self):
+        lines = self.text.splitlines()
+        header = lines.index("| 方向 | 内容概览 | 条目数 |")
+        for offset, replacement in ((0, "| A | B |"), (1, "| --- | --- |"), (1, "")):
+            with self.subTest(offset=offset, replacement=replacement):
+                sample = lines.copy()
+                sample[header + offset] = replacement
+                _, errors = check_catalog("\n".join(sample))
+                self.assertIn(
+                    f"Line {header + 1}: expected a three-column section header and delimiter",
+                    errors,
+                )
+
+    def test_section_navigation_ignores_examples_and_accepts_compact_rows(self):
+        lines = self.text.splitlines()
+        row = next(i for i, line in enumerate(lines) if "](#robots)" in line)
+        count = check_catalog(self.text)[0]["robots"]
+        lines[row] = rf"[Robots](#robots)|A \| B|{count}"
+        text = "`**9 大方向**`\n" + "\n".join(lines)
+        self.assertEqual(check_catalog(text)[1], [])
+        _, errors = check_catalog(text.replace("**4 大方向**", "**5 大方向**"))
+        self.assertEqual(errors, ["Section total must be 4"])
+
+    def test_section_link_cannot_be_replaced_by_a_sample_or_topic(self):
+        lines = self.text.splitlines()
+        row = next(i for i, line in enumerate(lines) if "](#robots)" in line)
+        for cell in ("[SLAM](#slam)", "![Robots](#robots)", "`[Robots](#robots)`"):
+            with self.subTest(cell=cell):
+                sample = lines.copy()
+                sample[row] = f"| {cell} | Overview | 0 |"
+                # A correctly formatted row before #navigation is unrelated.
+                _, errors = check_catalog("\n".join([lines[row]] + sample))
+                self.assertIn("Missing section link #robots", errors)
+                self.assertIn(f"Line {row + 2}: expected a section link in column 1", errors)
+
     def test_duplicate_readme_anchor_preserves_source_line_numbers(self):
         anchor = '<a id="sample"></a>'
         text = f"{anchor}\n~~~html\n{anchor}\n~~~\n{anchor}\n" + self.text

@@ -134,6 +134,68 @@ def table_cells(line):
     return cells
 
 
+def has_delimiter(lines, header, width):
+    """Check the line immediately after a one-based header line number."""
+    cells = table_cells(lines[header]) if header < len(lines) else []
+    return len(cells) == width and all(re.fullmatch(r":?-+:?", cell) for cell in cells)
+
+
+def check_section_navigation(navigation, source_lines, counts):
+    """Only the main navigation table supplies the published section counts."""
+    errors = []
+    summary = re.search(r"\*\*(\d+) 大方向\*\*", navigation)
+    if summary is None or int(summary[1]) != len(counts):
+        errors.append(f"Section total must be {len(counts)}")
+
+    in_navigation = False
+    header = None
+    links = {}
+    for number, line in enumerate(navigation.splitlines(), 1):
+        if not in_navigation:
+            in_navigation = line == '<a id="navigation"></a>'
+            continue
+        if line.startswith('<a id="'):
+            break
+        if header is None:
+            if "|" not in line:
+                continue
+            header = number
+            if len(table_cells(source_lines[number - 1])) != 3 or not has_delimiter(
+                source_lines, number, 3
+            ):
+                errors.append(
+                    f"Line {number}: expected a three-column section header and delimiter"
+                )
+            continue
+        if number == header + 1:
+            continue
+        if not line.strip():
+            break
+        # GFM ignores excess cells. A correct count hidden in column four
+        # must never override the number readers see in column three.
+        cells = table_cells(source_lines[number - 1])
+        if len(cells) != 3:
+            errors.append(f"Line {number}: expected three section navigation columns")
+        link = re.fullmatch(r"\[[^\]]+\]\(#([^)]+)\)", cells[0]) if cells else None
+        if not link or link[1] not in counts:
+            errors.append(f"Line {number}: expected a section link in column 1")
+            continue
+        section = link[1]
+        first = links.setdefault(section, number)
+        if first != number:
+            errors.append(
+                f"Line {number}: duplicate section link #{section} (first on line {first})"
+            )
+        if len(cells) < 3 or cells[2] != str(counts[section]):
+            errors.append(
+                f"Line {number}: Navigation count for #{section} must be {counts[section]}"
+            )
+    for section in counts:
+        if section not in links:
+            errors.append(f"Missing section link #{section}")
+    return errors
+
+
 def project_targets(cell):
     """Read inline HTTP(S) links, excluding code, images and escaped brackets."""
     # One nested bracket pair allows a badge to be the label of a real link.
@@ -180,10 +242,7 @@ def check_catalog(text):
                 errors.append(f"Line {number}: expected four resource header columns")
             # GFM needs a matching delimiter row directly below the header.
             # Look ahead without consuming the first resource if it is missing.
-            delimiter = table_cells(lines[number]) if number < len(lines) else []
-            if len(delimiter) != 4 or not all(
-                re.fullmatch(r":?-+:?", cell) for cell in delimiter
-            ):
+            if not has_delimiter(lines, number, 4):
                 errors.append(
                     f"Line {number}: expected a four-column delimiter below the header"
                 )
@@ -234,14 +293,7 @@ def check_catalog(text):
     summary = re.search(r"\*\*(\d+) 个资源条目\*\*", text)
     if summary is None or int(summary[1]) != sum(counts.values()):
         errors.append(f"Resource total must be {sum(counts.values())}")
-    for section, total in counts.items():
-        row = re.search(
-            r"^\| \[.*?\]\(#" + re.escape(section) + r"\)\s*\|[^\n]*\|\s*(\d+)\s*\|$",
-            text,
-            re.M,
-        )
-        if row is None or int(row[1]) != total:
-            errors.append(f"Navigation count for #{section} must be {total}")
+    errors.extend(check_section_navigation(navigation, lines, counts))
     return counts, errors
 
 

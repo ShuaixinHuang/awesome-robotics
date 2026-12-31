@@ -14,6 +14,8 @@
 
 - 补充 [LIO-SAM 的 ROS 2 分支](https://github.com/TixiaoShan/LIO-SAM/tree/ros2)和[点云字段核查方法](docs/learning-paths.md#lio-sam-fields)。对照两个分支的配置与源码，在 Windows 上用 Python 3.14 和 [Rosbags 0.11.11](https://pypi.org/project/rosbags/0.11.11/) 读取合成的 ROS 1 和 ROS 2 录包，检查逐点时间、线号和空话题。未运行 LIO-SAM 或连接雷达。仍为 243 项资源，其中机器人方向 182 项。
 
+- 修复首页[资源导航](README.md#navigation)中隐藏的第四列能让错误计数通过检查的问题。现在按第三列核对资源数，并检查方向总数、重复或缺失的方向入口和表格中断。仍为 4 大方向、243 项资源。
+
 ## 2026-12-30
 
 - 修复“项目地址”留空时，介绍中的文章链接仍能让目录检查通过的问题。检查会指出缺少入口的行和列，仓库查重也会忽略行内代码示例。仍为 8 个机器人专题、240 项资源。
