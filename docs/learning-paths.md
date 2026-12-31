@@ -442,6 +442,46 @@ D SDK 的 [C++ `OpenParams` 构造函数](https://github.com/slightech/MYNT-EYE-
 
 ROS 1 驱动会[注册右图话题](https://github.com/slightech/MYNT-EYE-D-SDK/blob/0d7bcc63ddf51f37aee40b39873fab3e5e34d5fd/wrappers/ros/src/mynteye_wrapper_d/src/mynteye_wrapper_nodelet.cc#L331-L358)，即使右图流未启用。订阅 [`right_color_topic`](https://github.com/slightech/MYNT-EYE-D-SDK/blob/0d7bcc63ddf51f37aee40b39873fab3e5e34d5fd/wrappers/ros/src/mynteye_wrapper_d/launch/mynteye.launch#L88-L93) 指定的话题，检查是否实际收到图像消息。使用 C++ 时，参照[双目示例](https://github.com/slightech/MYNT-EYE-D-SDK/blob/0d7bcc63ddf51f37aee40b39873fab3e5e34d5fd/samples/src/get_stereo_image.cc#L88-L102)，成功打开相机后用 `cam.IsStreamDataEnabled(ImageType::IMAGE_RIGHT_COLOR)` 检查右图是否启用。
 
+<a id="ros-image-step"></a>
+
+## 离线读取 ROS 2 深度图时，为什么从第二行开始错位？
+
+[ROS 2 Jazzy 的 Image 消息](https://github.com/ros2/common_interfaces/blob/jazzy/sensor_msgs/msg/Image.msg)用 `width` 表示每行像素数，`step` 表示整行字节数。下面这帧 `16UC1` 图像每行有 3 个像素，占 6 字节，行尾再补 2 字节。第二行从偏移 8 开始。若直接取前 6 个像素再重排，就会把填充读成第二行的第一个像素。
+
+在 Python 3.14 虚拟环境运行 `python -m pip install rosbags==0.11.11 numpy==2.6.0`。用 [Rosbags 的 Jazzy 消息定义](https://ternaris.gitlab.io/rosbags/topics/typesys.html)在内存中构造一帧，序列化成 ROS 2 的 CDR 数据后再解码。无需相机、录包或 ROS 环境。
+
+```python
+import numpy as np
+from rosbags.typesys import Stores, get_typestore
+
+def image16(msg):
+    h, w, step = msg.height, msg.width, msg.step
+    if msg.encoding != "16UC1" or msg.is_bigendian not in (0, 1):
+        raise ValueError("Expected 16UC1 with a known byte order")
+    if step < w * 2 or len(msg.data) != h * step:
+        raise ValueError("Inconsistent row size or data length")
+    dtype = ">u2" if msg.is_bigendian else "<u2"
+    return np.ndarray((h, w), dtype=dtype, buffer=msg.data, strides=(step, 2))
+
+store = get_typestore(Stores.ROS2_JAZZY)
+Time = store.types["builtin_interfaces/msg/Time"]
+Header = store.types["std_msgs/msg/Header"]
+Image = store.types["sensor_msgs/msg/Image"]
+rows = np.array([[1000, 0, 1200, 0], [1300, 1400, 1500, 0]], dtype=">u2")
+frame = Image(Header(Time(0, 0), "camera"), height=2, width=3, encoding="16UC1",
+              is_bigendian=1, step=8, data=rows.view(np.uint8).ravel())
+raw = store.serialize_cdr(frame, frame.__msgtype__, little_endian=True)
+msg = store.deserialize_cdr(raw, frame.__msgtype__)
+
+tight = np.frombuffer(msg.data, dtype=">u2", count=6).reshape(2, 3)
+print(tight[1].tolist(), image16(msg)[1].tolist())
+print(int(np.frombuffer(msg.data, dtype="<u2")[0]), int(image16(msg)[0, 0]))
+```
+
+第一行输出 `[0, 1300, 1400] [1300, 1400, 1500]`。NumPy 的 [`strides`](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.strides.html) 指定向下一行跨 8 字节、向右一列跨 2 字节，恰好跳过行尾填充。第二行输出 `59395 1000`。这里 CDR 使用小端，像素使用大端。要根据 `is_bigendian` 选择像素的[字节序](https://numpy.org/doc/stable/reference/generated/numpy.dtype.byteorder.html)。
+
+检查自己的[录包](#rosbags-offline)时，选取 `sensor_msgs/msg/Image` 话题，将 `reader.deserialize` 返回的消息传给 `image16`。先确认驱动采用 [REP 118 的 16 位原始深度约定](https://github.com/ros-infrastructure/rep/blob/master/rep-0118.rst)，此时 1000 表示 1 米，0 表示深度无效。仅凭 `16UC1` 不能确定单位。压缩图像和浮点深度图需要另外解码。
+
 <a id="lio-sam-fields"></a>
 
 ## 点云明明有时间戳，为什么 LIO-SAM 还提示缺少时间？
