@@ -12,7 +12,7 @@
 
 连接代码、硬件、模型与学习资料。
 
-**242 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
+**243 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
 
 [🚀 快速开始](#quick-start) · [🧭 资源导航](#navigation) · [🆕 本期精选](#weekly) · [参与贡献](CONTRIBUTING.md) · [English quick guide](docs/start-here-en.md)
 
@@ -37,7 +37,7 @@
 | [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 182 |
 | [🔌 嵌入式系统](#embedded) | 开发板、固件开发、串口调试、CAN 报文解码、边缘视觉、智能硬件与 DIY 电子项目 | 17 |
 | [⚙️ 架构与操作系统](#arch-os) | RISC-V、实时操作系统与机器人运行时 | 5 |
-| [🧠 机器学习](#ml) | 视觉语言模型、推理引擎、视觉与语音工具 | 38 |
+| [🧠 机器学习](#ml) | 数据集划分、视觉语言模型、推理引擎、视觉与语音工具 | 39 |
 
 <a id="quick-start"></a>
 
@@ -56,6 +56,7 @@
 | 生成参数化机器人模型 | [用 Xacro 调整双相机支架间距](docs/learning-paths.md#xacro-mounts) | URDF、固定关节、左右对称布局 |
 | 判断相机是否跟随机械臂运动 | [从 Cobot Magic 的 URDF 查相机安装位置](docs/learning-paths.md#cobot-camera-links) | URDF、相机支架、关节状态 |
 | 训练机器人操作策略 | [具身智能与 VLA](#vla) | 模型、训练与推理入口 |
+| 检查训练集和验证集是否共用同一段示范 | [用 PushT 帧数比较两种划分方式](docs/learning-paths.md#episode-split) | 模仿学习、episode、数据泄漏 |
 | 开发机械臂应用 | [机械臂、抓取与操作](#manipulation) | 驱动、运动规划、抓取与操作基准 |
 | 理解机械臂伸直时的运动限制 | [用 Modern Robotics 比较三种肘角](docs/learning-paths.md#arm-tip-singularity) | 末端速度、雅可比矩阵、奇异位形 |
 | 研究运动控制 | [人形与足式机器人](#legged) | 强化学习、全身控制和硬件资料 |
@@ -505,6 +506,7 @@ ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执�
 | **UnifoLM世界模型** | 宇树科技 (Unitree) | [GitHub](https://github.com/unitreerobotics/unifolm-world-model-action) | 宇树科技开源的世界模型-动作架构(UnifoLM-WMA)，支持跨多种机器人形态的通用学习。 |
 | **UnifoLM VLA** | 宇树科技 (Unitree) | [GitHub](https://github.com/unitreerobotics/unifolm-vla) | 面向通用人形机器人操作的视觉-语言-动作大模型(UnifoLM-VLA)。 |
 | **unitree_IL_lerobot** | 宇树科技 (Unitree) | [GitHub](https://github.com/unitreerobotics/unitree_IL_lerobot) | 基于LeRobot框架的模仿学习工具，用于G1双臂灵巧手数据的训练与测试。 |
+| **scikit-learn** | scikit-learn developers | [GitHub](https://github.com/scikit-learn/scikit-learn) · [分组划分](https://scikit-learn.org/1.8/modules/generated/sklearn.model_selection.GroupShuffleSplit.html) | 用 Python 划分数据、训练模型和评估结果。通过[示范轨迹练习](docs/learning-paths.md#episode-split)检查同一次操作的不同帧是否同时进入训练集和验证集。 |
 | **DeepSeek** | DeepSeek-AI | [DeepSeek-V3](https://github.com/deepseek-ai/DeepSeek-V3) \| [DeepSeek-R1](https://github.com/deepseek-ai/DeepSeek-R1) | DeepSeek 模型是近年来在自然语言处理（NLP）领域备受瞩目的开源大规模语言模型系列。其最新版本 DeepSeek-V3 采用了混合专家（Mixture-of-Experts，MoE）架构，拥有 6710 亿个参数，每个词元（token）激活 370 亿个参数。该模型在多项基准测试中表现出色，性能媲美 GPT-4 和 Claude 等领先的闭源模型。 |
 | **PaddleOCR** | 百度 | [GitHub](https://github.com/PaddlePaddle/PaddleOCR) | 支持100+语言的OCR工具包，提供文字检测、识别、版面分析等全流程能力，是GitHub上最受欢迎的中国AI项目之一。 |
 | **ncnn** | 腾讯 | [GitHub](https://github.com/Tencent/ncnn) | 高性能神经网络推理框架，针对移动端和嵌入式设备优化，广泛应用于机器人端侧AI推理。 |
