@@ -3,6 +3,7 @@
 import json
 import posixpath
 import re
+import string
 import sys
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -38,6 +39,41 @@ def without_code_spans(text):
         lambda match: " " if match[1] else match[0],
         text,
     )
+
+
+def inline_link_pattern():
+    """Single-line inline links used in this catalog (GFM §6.6)."""
+    # A label can contain brackets or a linked badge. With ordinary links
+    # inside links, the inner link wins, so leave it for the next match.
+    char = r"(?:\\.|[^\[\]\\\n])"
+    brackets = rf"\[{char}*\](?!\()"
+    badge = rf"(?<=!)\[{char}*\](?=\()"
+    label = rf"(?<![!\\])\[(?P<label>(?:{char}|{brackets}|{badge})*)\]"
+    # GFM allows bounded nesting in bare destinations. Support three levels
+    # of balanced parentheses, with escaped parentheses treated as literals.
+    atom = r"(?:\\\S|[^\s()\\])"
+    part = atom
+    for _ in range(3):
+        part = rf"(?:{atom}|\({part}*\))"
+    destination = rf"(?:<(?P<angle>(?:\\.|[^\\<>\n])+)>|(?P<bare>(?!<){part}+))"
+    title = r"""(?:"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|\((?:\\.|[^()\\\n])*\))"""
+    return re.compile(label + rf"\([ \t]*{destination}(?:[ \t]+{title})?[ \t]*\)")
+
+
+INLINE_LINK = inline_link_pattern()
+ESCAPED_PUNCTUATION = re.compile(r"\\([" + re.escape(string.punctuation) + "])")
+
+
+def link_target(match):
+    # Only ASCII punctuation can be backslash-escaped in Markdown.
+    return ESCAPED_PUNCTUATION.sub(r"\1", match["angle"] or match["bare"])
+
+
+def local_fragments(text):
+    for match in INLINE_LINK.finditer(text):
+        target = link_target(match)
+        if target.startswith("#"):
+            yield unquote(target[1:])
 
 
 def index_anchors(text, document):
@@ -107,7 +143,7 @@ def check_robot_topics(navigation, source_lines):
                     f"Line {number}: robot topic table hides cells after column {table_width}"
                 )
             visible = " ".join(without_code_spans(cell) for cell in cells[:table_width])
-            for target in re.findall(r"\]\(#([^)]+)\)", visible):
+            for target in local_fragments(visible):
                 if target in links:
                     errors.append(f"Line {number}: duplicate robot topic link #{target}")
                 links[target] = number
@@ -176,11 +212,12 @@ def check_section_navigation(navigation, source_lines, counts):
         cells = table_cells(source_lines[number - 1])
         if len(cells) != 3:
             errors.append(f"Line {number}: expected three section navigation columns")
-        link = re.fullmatch(r"\[[^\]]+\]\(#([^)]+)\)", cells[0]) if cells else None
-        if not link or link[1] not in counts:
+        link = INLINE_LINK.fullmatch(cells[0]) if cells else None
+        target = link_target(link) if link and link["label"] else ""
+        section = unquote(target[1:]) if target.startswith("#") else None
+        if section not in counts:
             errors.append(f"Line {number}: expected a section link in column 1")
             continue
-        section = link[1]
         first = links.setdefault(section, number)
         if first != number:
             errors.append(
@@ -198,15 +235,17 @@ def check_section_navigation(navigation, source_lines, counts):
 
 def project_targets(cell):
     """Read inline HTTP(S) links, excluding code, images and escaped brackets."""
-    # One nested bracket pair allows a badge to be the label of a real link.
-    label = r"(?<![!\\])\[(?:[^\[\]]|\[[^\[\]]*\])+\]"
-    pattern = label + r"\((https?://[^\s)]+)\)"
-    for link in re.findall(pattern, without_code_spans(cell), re.I):
+    for match in INLINE_LINK.finditer(without_code_spans(cell)):
+        if not match["label"]:
+            continue
+        link = link_target(match)
         try:
             target = urlsplit(link)
         except ValueError:
             continue
-        if target.hostname:
+        if target.scheme not in ("http", "https"):
+            continue
+        if target.hostname and not re.search(r"\s", target.hostname):
             yield target
 
 
@@ -221,7 +260,7 @@ def check_catalog(text):
     errors.extend(check_robot_topics(navigation, lines))
     anchors, duplicates = index_anchors(navigation, "README.md")
     errors.extend(duplicates)
-    for target in re.findall(r"\]\(#([^)]+)\)", navigation):
+    for target in local_fragments(navigation):
         if target not in anchors:
             errors.append(f"Missing explicit navigation anchor: #{target}")
     section = None
@@ -318,7 +357,8 @@ def check_documentation_links(root):
         errors.extend(duplicates)
     for source, text in documents.items():
         for number, line in enumerate(text.splitlines(), 1):
-            for link in re.findall(r"\]\(([^\s)]+)\)", line):
+            for match in INLINE_LINK.finditer(line):
+                link = link_target(match)
                 location = f"{source}:{number}"
                 if link.startswith("//"):
                     continue

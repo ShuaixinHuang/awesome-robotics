@@ -154,6 +154,14 @@ class CatalogTests(unittest.TestCase):
         _, errors = check_catalog("\n".join(lines))
         self.assertEqual(errors, [])
 
+    def test_navigation_uses_the_destination_without_the_link_title(self):
+        text = self.text.replace("](#robots)", ']( <#robots> "Robot projects" )', 1)
+        text = text.replace("](#driving)", "](#driving (Cars))", 1)
+        self.assertEqual(check_catalog(text)[1], [])
+        _, errors = check_catalog(text.replace("#driving (Cars)", "#lost (Cars)"))
+        self.assertIn("Missing explicit navigation anchor: #lost", errors)
+        self.assertTrue(any("missing robot topic link #driving" in e for e in errors))
+
     def test_robot_topic_summary_tracks_headings_and_ignores_code_samples(self):
         text = re.sub(r"\d+ 个机器人专题", "0 个机器人专题", self.text, count=1)
         _, errors = check_catalog(text)
@@ -283,6 +291,8 @@ class CatalogTests(unittest.TestCase):
             "",
             "`[Source](https://example.com)`",
             "![Logo](https://example.com/icon.png)",
+            "[](https://example.com)",
+            "[[Guide](guide.md)](https://example.com)",
             r"\[Sample](https://example.com)",
             "[Broken](https:///project)",
             "[Broken](https://[invalid)",
@@ -305,6 +315,34 @@ class CatalogTests(unittest.TestCase):
         )
         _, errors = check_catalog("\n".join(lines))
         self.assertEqual(errors, [])
+
+    def test_titled_project_links_are_checked_for_duplicates(self):
+        lines = self.text.splitlines()
+        row = next(i for i, line in enumerate(lines) if line.startswith("| **LeLab**"))
+        lines[row] = '| A | Team | [Code](<https://github.com/Team/Bot> "Repo") | Demo |'
+        lines[row + 1] = "| B | Team | [Code]( https://github.com/team/bot.git 'Repo' ) | Demo |"
+        lines[row + 2] = "| C | Team | 见说明 | [Manual](https://example.org/Guide(v2) (PDF)) |"
+        _, errors = check_catalog("\n".join(lines))
+        self.assertEqual(errors, [
+            f"Line {row + 2}: duplicate GitHub repository team/bot (first on line {row + 1})"
+        ])
+
+    def test_malformed_titles_and_unbalanced_addresses_are_not_project_links(self):
+        lines = self.text.splitlines()
+        row = next(i for i, line in enumerate(lines) if line.startswith("| **LeLab**"))
+        for link in (
+            '[Code](https://example.org "unfinished)',
+            "[Code](<https://example.org)",
+            "[Code](<https://example .org>)",
+            "[Code](https://example.org/Guide(v2)",
+            '[Code](https://example.org "first" "second")',
+        ):
+            with self.subTest(link=link):
+                lines[row] = f"| A | Team | {link} | Demo |"
+                _, errors = check_catalog("\n".join(lines))
+                self.assertEqual(errors, [
+                    f"Line {row + 1}: expected a project or source link in column 3"
+                ])
 
     def test_duplicate_names_and_bad_columns_are_reported(self):
         row = next(
@@ -339,6 +377,33 @@ class CatalogTests(unittest.TestCase):
 
     def test_real_documentation_links_pass(self):
         self.assertEqual(check_documentation_links(ROOT), [])
+
+    def test_guide_links_with_titles_spaces_and_parentheses(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "README.md").write_text(
+                '[Good](<Quick Start.md#intro> "Read (here)")\n'
+                '[Good]( Guide(v2).md?plain=1#intro )\n'
+                r'[Good](Guide\(v2\).md "Say \"hi\"")' "\n"
+                '[Broken](<Quick Start.md#lost>) [Also broken](absent.md "Read me")\n'
+                "[Missing](Guide(v3).md 'Read me')\n"
+                "[Bad anchor](Guide(v2).md#lost (Read me))\n"
+                '[External](https://example.org/a.md "See [example](unused.md)")\n'
+                r"[A \] B](Guide(v2(a(b))).md)" "\n"
+                "[[Guide](inner.md)](outer.md) [](empty-label.md)\n",
+                encoding="utf-8",
+            )
+            for name in ("Quick Start.md", "Guide(v2).md"):
+                (root / name).write_text('<a id="intro"></a>', encoding="utf-8")
+            self.assertEqual(check_documentation_links(root), [
+                "README.md:4: missing explicit anchor in Quick Start.md#lost",
+                "README.md:4: missing Markdown target absent.md",
+                "README.md:5: missing Markdown target Guide(v3).md",
+                "README.md:6: missing explicit anchor in Guide(v2).md#lost",
+                "README.md:8: missing Markdown target Guide(v2(a(b))).md",
+                "README.md:9: missing Markdown target inner.md",
+                "README.md:9: missing Markdown target empty-label.md",
+            ])
 
     def test_markdown_paths_must_match_the_repository_case(self):
         with TemporaryDirectory() as directory:
