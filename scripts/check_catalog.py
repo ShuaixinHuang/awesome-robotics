@@ -12,16 +12,21 @@ ROOT = Path(__file__).resolve().parents[1]
 SECTIONS = ("robots", "embedded", "arch-os", "ml")
 
 
-def without_fenced_code(text):
-    """Ignore fenced blocks without shifting line numbers in diagnostics."""
+def without_hidden_blocks(text):
+    """Ignore fenced examples and HTML comment blocks, preserving line numbers."""
     lines = []
     fence = None
+    in_comment = False
     for line in text.splitlines():
         marker = re.match(r" {0,3}(`{3,}|~{3,})(.*)", line)
         if fence:
             # A closer uses the same character and must be at least as long.
             if marker and marker[1].startswith(fence) and not marker[2].strip():
                 fence = None
+            lines.append("")
+        elif in_comment or re.match(r" {0,3}<!--", line):
+            # GFM §4.6 type 2. Fences inside the comment have no effect.
+            in_comment = "-->" not in line
             lines.append("")
         elif marker and (marker[1].startswith("~") or "`" not in marker[2]):
             fence = marker[1]
@@ -31,12 +36,19 @@ def without_fenced_code(text):
     return "\n".join(lines)
 
 
-def without_code_spans(text):
-    # Keep escaped backslashes and backticks literal. Only equally long runs
-    # of backticks delimit a single-line code span.
+def visible_inline(text, *, keep_code=False):
+    # Match escapes, code spans and single-line comments in source order.
+    # A literal comment opener in code must not hide the next real link.
+    comment = r"<!--(?!-?>)(?:[^-\n]|-(?!-))*-->"
+
+    def replace(match):
+        if match[0].startswith("\\") or (keep_code and match[1]):
+            return match[0]
+        return " "
+
     return re.sub(
-        r"\\[\\`]|(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)",
-        lambda match: " " if match[1] else match[0],
+        rf"\\[\\`<]|{comment}|(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)",
+        replace,
         text,
     )
 
@@ -142,7 +154,7 @@ def check_robot_topics(navigation, source_lines):
                 errors.append(
                     f"Line {number}: robot topic table hides cells after column {table_width}"
                 )
-            visible = " ".join(without_code_spans(cell) for cell in cells[:table_width])
+            visible = " ".join(visible_inline(cell) for cell in cells[:table_width])
             for target in local_fragments(visible):
                 if target in links:
                     errors.append(f"Line {number}: duplicate robot topic link #{target}")
@@ -209,7 +221,11 @@ def check_section_navigation(navigation, source_lines, counts):
             break
         # GFM ignores excess cells. A correct count hidden in column four
         # must never override the number readers see in column three.
-        cells = table_cells(source_lines[number - 1])
+        # Code next to the number remains visible and must not be stripped.
+        cells = [
+            visible_inline(cell, keep_code=True).strip()
+            for cell in table_cells(source_lines[number - 1])
+        ]
         if len(cells) != 3:
             errors.append(f"Line {number}: expected three section navigation columns")
         link = INLINE_LINK.fullmatch(cells[0]) if cells else None
@@ -235,7 +251,7 @@ def check_section_navigation(navigation, source_lines, counts):
 
 def project_targets(cell):
     """Read inline HTTP(S) links, excluding code, images and escaped brackets."""
-    for match in INLINE_LINK.finditer(without_code_spans(cell)):
+    for match in INLINE_LINK.finditer(visible_inline(cell)):
         if not match["label"]:
             continue
         link = link_target(match)
@@ -254,9 +270,9 @@ def check_catalog(text):
     counts = dict.fromkeys(SECTIONS, 0)
     names = set()
     repositories = {}
-    text = without_fenced_code(text)
+    text = without_hidden_blocks(text)
     lines = text.splitlines()
-    navigation = without_code_spans(text)
+    navigation = visible_inline(text)
     errors.extend(check_robot_topics(navigation, lines))
     anchors, duplicates = index_anchors(navigation, "README.md")
     errors.extend(duplicates)
@@ -303,12 +319,12 @@ def check_catalog(text):
         if len(cells) != 4:
             errors.append(f"Line {number}: expected four resource columns")
             continue
-        name = cells[0].strip("*").casefold()
+        name = visible_inline(cells[0], keep_code=True).strip().strip("*").casefold()
         if name in names:
             errors.append(f"Line {number}: duplicate resource name {cells[0]}")
         names.add(name)
         # The catalog also accepts an explicit pointer to a source in the description.
-        if cells[2] == "见说明":
+        if visible_inline(cells[2], keep_code=True).strip() == "见说明":
             if not any(project_targets(cells[3])):
                 errors.append(f"Line {number}: expected a project or source link in column 4")
             continue
@@ -329,7 +345,7 @@ def check_catalog(text):
                 errors.append(
                     f"Line {number}: duplicate GitHub repository {key} (first on line {first})"
                 )
-    summary = re.search(r"\*\*(\d+) 个资源条目\*\*", text)
+    summary = re.search(r"\*\*(\d+) 个资源条目\*\*", navigation)
     if summary is None or int(summary[1]) != sum(counts.values()):
         errors.append(f"Resource total must be {sum(counts.values())}")
     errors.extend(check_section_navigation(navigation, lines, counts))
@@ -342,8 +358,8 @@ def check_documentation_links(root):
     # Use repository paths as strings. Windows Path equality ignores case,
     # and resolve() can silently correct the spelling of an existing file.
     documents = {
-        path.relative_to(root).as_posix(): without_code_spans(
-            without_fenced_code(path.read_text(encoding="utf-8"))
+        path.relative_to(root).as_posix(): visible_inline(
+            without_hidden_blocks(path.read_text(encoding="utf-8"))
         )
         for path in [*root.glob("*.[mM][dD]"), *(root / "docs").rglob("*.[mM][dD]")]
         if path.is_file()

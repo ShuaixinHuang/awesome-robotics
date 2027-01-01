@@ -81,6 +81,20 @@ class CatalogTests(unittest.TestCase):
                 self.assertIn("Missing section link #robots", errors)
                 self.assertIn(f"Line {row + 2}: expected a section link in column 1", errors)
 
+    def test_section_navigation_keeps_visible_link_and_count_next_to_comments(self):
+        lines = self.text.splitlines()
+        row = next(i for i, line in enumerate(lines) if "](#robots)" in line)
+        count = check_catalog(self.text)[0]["robots"]
+        lines[row] = f"| [Robots](#robots) <!-- old --> | Overview | {count} <!-- 0 --> |"
+        self.assertEqual(check_catalog("\n".join(lines))[1], [])
+        for number in (f"0 <!-- {count} -->", f"{count} `5`"):
+            with self.subTest(number=number):
+                lines[row] = f"| [Robots](#robots) | Overview | {number} |"
+                _, errors = check_catalog("\n".join(lines))
+                self.assertEqual(errors, [
+                    f"Line {row + 1}: Navigation count for #robots must be {count}"
+                ])
+
     def test_duplicate_readme_anchor_preserves_source_line_numbers(self):
         anchor = '<a id="sample"></a>'
         text = f"{anchor}\n~~~html\n{anchor}\n~~~\n{anchor}\n" + self.text
@@ -198,6 +212,27 @@ class CatalogTests(unittest.TestCase):
         )
         self.assertTrue(any("detached" in error for error in errors))
 
+    def test_commented_drafts_do_not_change_counts_or_supply_the_summary(self):
+        draft = (
+            "   <!--\n"
+            "**0 个资源条目**\n"
+            "| **LeLab** | Team | [Code](https://example.com) | Draft |\n"
+            "```markdown\n"
+            "-->\n"
+        )
+        self.assertEqual(check_catalog(draft + self.text), check_catalog(self.text))
+        summary = re.search(r"\*\*\d+ 个资源条目\*\*", self.text)[0]
+        hidden = self.text.replace(summary, f"Draft <!-- {summary} -->", 1)
+        self.assertTrue(any("Resource total" in e for e in check_catalog(hidden)[1]))
+
+    def test_topic_link_inside_an_inline_comment_is_missing(self):
+        lines = self.text.splitlines()
+        row = next(i for i, line in enumerate(lines) if "](#driving)" in line)
+        lines[row] = "| [VLA](#vla) | <!-- [Driving](#driving) --> |"
+        _, errors = check_catalog("\n".join(lines))
+        self.assertEqual(len(errors), 1)
+        self.assertIn("missing robot topic link #driving", errors[0])
+
     def test_added_resource_requires_total_and_navigation_updates(self):
         row = "| **Checker fixture** | Example | [Source](https://example.com) | Test only |\n"
         text = self.text.replace("| **LeLab**", row + "| **LeLab**", 1)
@@ -296,6 +331,7 @@ class CatalogTests(unittest.TestCase):
             r"\[Sample](https://example.com)",
             "[Broken](https:///project)",
             "[Broken](https://[invalid)",
+            "<!-- [Source](https://example.com) -->",
         ):
             with self.subTest(address=address):
                 lines[row] = f"| Demo | Team | {address} | [Article](https://example.com) |"
@@ -304,6 +340,18 @@ class CatalogTests(unittest.TestCase):
                 self.assertEqual(errors, [
                     f"Line {row + 1}: expected a project or source link in column 3"
                 ])
+
+    def test_comments_beside_names_and_description_pointers(self):
+        lines = self.text.splitlines()
+        row = next(i for i, line in enumerate(lines) if line.startswith("| **LeLab**"))
+        lines[row] = "| Demo | Team | 见说明 <!-- old --> | [Guide](https://example.com) |"
+        self.assertEqual(check_catalog("\n".join(lines))[1], [])
+        lines[row] = "| Demo | Team | 见说明 | <!-- [Guide](https://example.com) --> |"
+        lines[row + 1] = "| **Demo** <!-- v2 --> | Team | [Code](https://example.org) | More |"
+        _, errors = check_catalog("\n".join(lines))
+        self.assertEqual(len(errors), 2)
+        self.assertIn(f"Line {row + 1}: expected a project or source link in column 4", errors)
+        self.assertTrue(any(f"Line {row + 2}: duplicate resource name" in e for e in errors))
 
     def test_inline_code_does_not_register_a_duplicate_repository(self):
         lines = self.text.splitlines()
@@ -377,6 +425,28 @@ class CatalogTests(unittest.TestCase):
 
     def test_real_documentation_links_pass(self):
         self.assertEqual(check_documentation_links(ROOT), [])
+
+    def test_comments_neither_define_anchors_nor_create_guide_links(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "README.md").write_text(
+                "[Guide](guide.md#draft) [Public](guide.md#public)\n", encoding="utf-8"
+            )
+            (root / "guide.md").write_text(
+                '<!--\n<a id="draft"></a>\n[Sample](absent.md)\n-->\n'
+                '~~~html\n<!--\n~~~\n<a id="public"></a>\n'
+                "See <!-- [Draft](old.md) --> [Public](missing.md)\n"
+                "`<!--` [Visible](visible.md) `-->`\n"
+                r"\<!-- [Escaped](escaped.md) -->" "\n"
+                "<!-- unfinished draft\n[Sample](unpublished.md)\n",
+                encoding="utf-8",
+            )
+            self.assertCountEqual(check_documentation_links(root), [
+                "README.md:1: missing explicit anchor in guide.md#draft",
+                "guide.md:9: missing Markdown target missing.md",
+                "guide.md:10: missing Markdown target visible.md",
+                "guide.md:11: missing Markdown target escaped.md",
+            ])
 
     def test_guide_links_with_titles_spaces_and_parentheses(self):
         with TemporaryDirectory() as directory:

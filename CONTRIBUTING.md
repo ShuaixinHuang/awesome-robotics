@@ -26,6 +26,8 @@ python scripts/check_catalog.py
 
 同一份文档中的每个锚点 ID 只能定义一次，多个链接可以指向它。复制练习时，请为新标题选一个新 ID，并更新对应入口。检查脚本会同时指出重复定义和首次定义的行号。不同文档可以使用相同的 ID。
 
+[HTML 注释](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#hiding-content-with-comments)里的链接和锚点对读者不可见。例如，第三列只有 `<!-- [官网](https://example.com) -->` 时，检查会提示缺少项目入口。表格内请把注释写在同一行。多行草稿请放在表格外的[独立注释块](https://github.github.com/gfm/#html-blocks)里，以 `<!--` 开头，以 `-->` 结束。
+
 请在第三列“项目地址”填写官方入口，沿用 `[官网](https://example.com)` 这样的 HTTP 或 HTTPS 链接。如果入口需要结合介绍阅读，请在第三列写 `见说明`，并把链接放在第四列。图片和[行内代码](https://github.github.com/gfm/#code-spans)示例不能代替项目入口。
 
 检查脚本会比较“项目地址”中的 GitHub 仓库根地址，忽略大小写、`.git` 后缀、查询参数和锚点。若两个名称指向同一仓库，请合并条目。单仓库中的独立子项目可以直接链接到各自的子目录。
