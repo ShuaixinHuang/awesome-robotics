@@ -2,6 +2,8 @@
 
 ## 2027-01-01
 
+- 修复 HTML 注释中的链接和锚点也能通过目录检查的问题。检查脚本会指出被注释掉的项目入口和专题链接，忽略独立注释块里的草稿，保留原文行号。资源总数仍为 243。
+
 - 为 [ACT](https://github.com/tonyzhaozh/act) 补充[夹爪指令写入与回读练习](docs/learning-paths.md#act-gripper-write)。在 Windows 上用 Python 3.12 搭配 [h5py 3.12.1](https://pypi.org/project/h5py/3.12.1/)、Python 3.14 搭配 [h5py 3.15.1](https://pypi.org/project/h5py/3.15.1/) 比较两种索引赋值的结果。只读写合成动作，未运行 ACT 仿真或训练。总数仍为 243，机器人方向 182 项。
 
 - 为 [GroundingDINO](https://github.com/IDEA-Research/GroundingDINO) 增加[检测框与空标签练习](docs/learning-paths.md#groundingdino-thresholds)。在 Windows 上用 Python 3.12 和 3.14 验证三组阈值，演示单独删掉空标签会让剩余短语与检测框错配。仅使用合成分数，未加载模型权重或运行相机推理。总数仍为 243，机器学习 39 项。
