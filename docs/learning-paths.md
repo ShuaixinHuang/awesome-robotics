@@ -873,6 +873,52 @@ show("scaled", wheels)
 
 把 `limit` 改为 `0.5` 再运行。逐轮截断会让两轮同速，小车改为直行（`straight`），按比例缩放仍保留原来的转弯半径。练习只计算理想运动学，未考虑打滑或电机加速过程。
 
+<a id="py-trees-selector"></a>
+
+## 拍照的优先级更高，为什么机器人还在巡逻？
+
+假设机器人在巡逻时收到拍照请求。把拍照放在行为树选择器（`Selector`）的第一个分支，巡逻放在第二个分支。每调用一次 `tick_once()` 就让树做一次决策。第一轮没有请求，第二轮把请求设为真，观察选择器有没有再次检查拍照分支。
+
+在 Python 3.12 或 3.14 虚拟环境中运行 `python -m pip install py_trees==2.6.1`（[安装包](https://pypi.org/project/py-trees/2.6.1/)）。示例只模拟任务状态，无需 ROS 或相机。
+
+```python
+import py_trees as pt
+from py_trees.common import Status
+
+
+class Photo(pt.behaviour.Behaviour):
+    def __init__(self):
+        super().__init__("photo")
+        self.requested = False
+        self.checks = 0
+
+    def update(self):
+        self.checks += 1
+        return Status.RUNNING if self.requested else Status.FAILURE
+
+
+for memory in (True, False):
+    photo = Photo()
+    patrol = pt.behaviours.Running("patrol")
+    root = pt.composites.Selector("task", memory=memory, children=[photo, patrol])
+    for requested in (False, True):
+        photo.requested = requested
+        root.tick_once()
+        print(memory, requested, root.status.name, root.current_child.name,
+              photo.checks, patrol.status.name)
+```
+
+两棵树第一轮都选中 `patrol`，拍照检查次数为 1。第二轮根节点仍然都显示 `RUNNING`，要看后面三列才能区分发生了什么。
+
+| 选择器设置 | 当前分支 | 累计拍照检查次数 | 巡逻状态 |
+| --- | --- | ---: | --- |
+| `memory=True` | `patrol` | 1 | `RUNNING` |
+| `memory=False` | `photo` | 2 | `INVALID` |
+
+如果需要每轮检查拍照请求，使用 `memory=False`，选择器会从第一个分支重新检查。使用 `memory=True` 时，选择器从上一轮仍在运行的分支继续，跳过排在它前面的分支。参见[选择器实现](https://github.com/splintered-reality/py_trees/blob/acf3c2458b70977697ae4f66d94b35b9208af80d/py_trees/composites.py#L404-L430)。
+
+把请求序列改成 `(False, True, False)` 再试，观察关闭记忆后第三轮如何切回巡逻。表中巡逻分支从 `RUNNING` 变为 `INVALID` 表示它被中断。接入异步任务时，还要在 [`terminate()`](https://github.com/splintered-reality/py_trees/blob/acf3c2458b70977697ae4f66d94b35b9208af80d/py_trees/behaviour.py#L162-L192) 中处理取消和清理。
+
 <a id="ros2-navigation"></a>
 
 ## 无硬件练习 ROS 2 移动导航

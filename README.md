@@ -12,7 +12,7 @@
 
 连接代码、硬件、模型与学习资料。
 
-**244 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
+**245 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
 
 [🚀 快速开始](#quick-start) · [🧭 资源导航](#navigation) · [🆕 本期精选](#weekly) · [参与贡献](CONTRIBUTING.md) · [English quick guide](docs/start-here-en.md)
 
@@ -34,7 +34,7 @@
 
 | 方向 | 内容概览 | 条目数 |
 | :--- | :--- | ---: |
-| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 183 |
+| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 184 |
 | [🔌 嵌入式系统](#embedded) | 开发板、固件开发、串口调试、CAN 报文解码、边缘视觉、智能硬件与 DIY 电子项目 | 17 |
 | [⚙️ 架构与操作系统](#arch-os) | RISC-V、实时操作系统与机器人运行时 | 5 |
 | [🧠 机器学习](#ml) | 数据集划分、视觉语言模型、推理引擎、视觉与语音工具 | 39 |
@@ -73,6 +73,7 @@
 | 理解移动机器人为什么绕路 | [用 NetworkX 比较两条路线](docs/learning-paths.md#grid-path-cost) | 栅格地图、A* 搜索、通行时间 |
 | 检查小车原地转向时是否碰墙 | [用 Shapely 比较四个朝向](docs/learning-paths.md#turning-footprint) | 车身轮廓、通道宽度、角度采样 |
 | 排查差速小车限速后转弯半径增大的原因 | [用 RobotPy 比较两种限速方法](docs/learning-paths.md#differential-wheel-limits) | 左右轮速、底盘角速度、转弯半径 |
+| 排查巡逻中没有响应的拍照请求 | [用 py_trees 比较选择器的两种记忆设置](docs/learning-paths.md#py-trees-selector) | 行为树、任务优先级、分支切换 |
 | 无硬件学习 ROS 2 移动导航 | [Gazebo、Nav2 实践路线](docs/learning-paths.md#ros2-navigation) | 仿真、定位、路径规划和目标点导航 |
 | 无硬件练习 ROS 2 录包与回放 | [录制与回放](docs/learning-paths.md#ros2-record-replay) · [用 Python 离线读取](docs/learning-paths.md#rosbags-offline) | 话题录制、消息内容检查和回放 |
 | 排查 ROS 2 回调时序 | [Jazzy 运行事件跟踪](docs/learning-paths.md#ros2-callback-tracing) | 采集运行事件并检查订阅回调耗时 |
@@ -461,6 +462,7 @@ ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执�
 | **ROS F.A.I.R.y** | mlisi1 | [GitHub](https://github.com/mlisi1/ros_fairy) | ROS 2 Jazzy 外场任务记录工具，将 rosbag2 录制文件、环境元数据及录制质量报告归档为带校验和的 RO-Crate。Apache-2.0。 |
 | **SensorScope** | Vishal Gaud | [GitHub](https://github.com/ilovevampire/sensorscope) | ROS 2 Jazzy 传感器可视化与分析工具，可实时查看 IMU、激光雷达、GPS 和里程计数据，并离线分析录制的 ROS bag。Apache-2.0。 |
 | **Rovant** | Octaboom AI | [GitHub](https://github.com/octaboomai/Rovant) | ROS 2 Humble 桌面 IDE，整合代码编辑、colcon 构建、URDF/Xacro 预览与 rosbridge 遥测。[v0.2.5](https://github.com/octaboomai/Rovant/releases/tag/v0.2.5) 提供 Ubuntu 和 Windows 安装包，Windows 上的 ROS 2 依赖 WSL 2。Apache-2.0。 |
+| **py_trees** | Daniel Stonier、Naveed Usmani、Michal Staniaszek | [GitHub](https://github.com/splintered-reality/py_trees) · [官方文档](https://py-trees.readthedocs.io/en/devel/) | 用 Python 编写和测试机器人的任务决策逻辑。通过[巡逻与拍照练习](docs/learning-paths.md#py-trees-selector)，检查行为树是否重新评估高优先级的请求。 |
 | **BTick** | Sherif Fathey | [应用](https://github.com/SherifFathey/btick_app) \| [ROS 2 集成](https://github.com/SherifFathey/btick) | ROS 2 行为树调试工具，可查看树及子树的运行状态，并可视化编辑 BehaviorTree.CPP v4 XML。[文档](https://sheriffathey.github.io/btick_docs/)；Apache-2.0。 |
 | **Awesome Embodied AI** | fendouai / BotsTest | [GitHub](https://github.com/fendouai/awesome-embodied-ai) | 英中双语机器人与具身智能资源清单，按硬件、软件、模型、数据集和评测等方向分类，并公开收录与排序规则；资源清单不代表所列项目均开源或已完成复现。 |
 
