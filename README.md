@@ -12,7 +12,7 @@
 
 连接代码、硬件、模型与学习资料。
 
-**243 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
+**244 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
 
 [🚀 快速开始](#quick-start) · [🧭 资源导航](#navigation) · [🆕 本期精选](#weekly) · [参与贡献](CONTRIBUTING.md) · [English quick guide](docs/start-here-en.md)
 
@@ -34,7 +34,7 @@
 
 | 方向 | 内容概览 | 条目数 |
 | :--- | :--- | ---: |
-| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 182 |
+| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 183 |
 | [🔌 嵌入式系统](#embedded) | 开发板、固件开发、串口调试、CAN 报文解码、边缘视觉、智能硬件与 DIY 电子项目 | 17 |
 | [⚙️ 架构与操作系统](#arch-os) | RISC-V、实时操作系统与机器人运行时 | 5 |
 | [🧠 机器学习](#ml) | 数据集划分、视觉语言模型、推理引擎、视觉与语音工具 | 39 |
@@ -254,6 +254,7 @@ ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执�
 | 项目名称 | 发起人/作者 | 项目地址 | 项目介绍 |
 | :--- | :--- | :---: | :--- |
 | **具身中国（EmbodiedCN）** | 具身中国 | [中文](https://embodiedcn.com/) · [法语](https://entropyrobot.com/) · [西语](https://lookforbot.com/) | 人形机器人型号目录，支持按形态、用途和供应状态筛选并比较规格。型号页提供来源链接，供读者回查厂商资料。 |
+| **GRI robot-models** | Global Robot Index | [中文模型库](https://globalrobotindex.com/zh/3d-models?utm_source=github&utm_medium=referral&utm_campaign=robot_tools&utm_content=awesome_robotics) · [GitHub](https://github.com/global-robot-index/robot-models) | 在浏览器中查看人形与四足机器人的零部件，按清单核对宇树 G1 等机型的不同版本和上游来源。GLB 用于展示，仿真请使用原始描述文件。 |
 | **Cubic Doggo CD-14A Googboi** | SphericalCowww | [GitHub](https://github.com/SphericalCowww/CubicDoggo_14A) | 搭载 SO-101 机械臂的四足机器人，使用 ROS 2 Jazzy 控制腿部和机械臂。作者提供搭建说明，并演示了步行、转向和抓取。仓库采用 MIT 许可证。 |
 | **AgiBot X1开源人形机器人** | 智元机器人 (AgibotTech) | [推理](https://github.com/AgibotTech/agibot_x1_infer) \| [训练](https://github.com/AgibotTech/agibot_x1_train) \| [硬件](https://github.com/AgibotTech/agibot_x1_hardware) | 智元机器人X1完整开源人形机器人项目，包含推理模块、强化学习训练代码和全套硬件设计资料。 |
 | **OpenLoong 青龙全身控制** | loongOpen | [GitHub](https://github.com/loongOpen/OpenLoong-Dyn-Control) | 人形机器人全身动力学控制软件，包含 MPC、WBC 与 MuJoCo 仿真示例。 |
