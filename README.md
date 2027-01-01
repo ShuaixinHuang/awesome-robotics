@@ -58,6 +58,7 @@
 | 排查更换视觉模型后相机图像尺寸不匹配 | [对照 Qwen2-VL 和 Qwen3-VL 的预处理配置](docs/learning-paths.md#qwen-vl-camera-grid) | 图像分块、宽高对齐、模型版本 |
 | 排查有检测框却没有标签的画面 | [比较 GroundingDINO 的两个阈值](docs/learning-paths.md#groundingdino-thresholds) | 开放集检测、空标签、框与短语配对 |
 | 排查旧视觉模型的 `.pb` 文件只有一百多字节 | [核对 SqueezeNet 的两个模型文件](docs/learning-paths.md#caffe2-lfs) | Caffe2、源码 ZIP、Git LFS 指针 |
+| 排查离线部署时缺失的模型权重 | [核对 DeepSeek-V3 第 160 个分片](docs/learning-paths.md#deepseek-v3-shards) | 权重索引、输出层、多词元预测 |
 | 排查追踪红色标记时误选绿色物体的问题 | [用 OpenCV 比较两种取色方法](docs/learning-paths.md#pi-red-marker) | 树莓派、HSV 色相、最大轮廓 |
 | 排查双目相机缺少右图 | [核对小觅相机型号和图像流模式](docs/learning-paths.md#mynt-eye-stereo) | ROS 1 驱动包、D 系列左右图与深度 |
 | 排查离线读取深度图时第二行开始错位 | [用 Rosbags 和 NumPy 对照解码同一帧](docs/learning-paths.md#ros-image-step) | ROS 2 Image、行尾填充、像素字节序 |
@@ -527,7 +528,7 @@ ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执�
 | **UnifoLM VLA** | 宇树科技 (Unitree) | [GitHub](https://github.com/unitreerobotics/unifolm-vla) | 面向通用人形机器人操作的视觉-语言-动作大模型(UnifoLM-VLA)。 |
 | **unitree_IL_lerobot** | 宇树科技 (Unitree) | [GitHub](https://github.com/unitreerobotics/unitree_IL_lerobot) | 基于LeRobot框架的模仿学习工具，用于G1双臂灵巧手数据的训练与测试。 |
 | **scikit-learn** | scikit-learn developers | [GitHub](https://github.com/scikit-learn/scikit-learn) · [分组划分](https://scikit-learn.org/1.8/modules/generated/sklearn.model_selection.GroupShuffleSplit.html) | 用 Python 划分数据、训练模型和评估结果。通过[示范轨迹练习](docs/learning-paths.md#episode-split)检查同一次操作的不同帧是否同时进入训练集和验证集。 |
-| **DeepSeek** | DeepSeek-AI | [DeepSeek-V3](https://github.com/deepseek-ai/DeepSeek-V3) \| [DeepSeek-R1](https://github.com/deepseek-ai/DeepSeek-R1) | DeepSeek 模型是近年来在自然语言处理（NLP）领域备受瞩目的开源大规模语言模型系列。其最新版本 DeepSeek-V3 采用了混合专家（Mixture-of-Experts，MoE）架构，拥有 6710 亿个参数，每个词元（token）激活 370 亿个参数。该模型在多项基准测试中表现出色，性能媲美 GPT-4 和 Claude 等领先的闭源模型。 |
+| **DeepSeek** | DeepSeek-AI | [DeepSeek-V3](https://github.com/deepseek-ai/DeepSeek-V3) · [DeepSeek-R1](https://github.com/deepseek-ai/DeepSeek-R1) | 查阅 V3 和 R1 各自的模型与部署说明。向离线推理服务器复制 V3 权重前，可用[分片索引练习](docs/learning-paths.md#deepseek-v3-shards)找出同时包含主模型和多词元预测模块权重的文件。 |
 | **PaddleOCR** | 百度 | [GitHub](https://github.com/PaddlePaddle/PaddleOCR) | 支持100+语言的OCR工具包，提供文字检测、识别、版面分析等全流程能力，是GitHub上最受欢迎的中国AI项目之一。 |
 | **ncnn** | 腾讯 | [GitHub](https://github.com/Tencent/ncnn) | 高性能神经网络推理框架，针对移动端和嵌入式设备优化，广泛应用于机器人端侧AI推理。 |
 | **MNN** | 阿里巴巴 | [GitHub](https://github.com/alibaba/MNN) | 轻量级深度学习推理引擎，支持多种硬件后端，适用于移动端和边缘设备部署。 |
