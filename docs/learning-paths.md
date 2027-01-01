@@ -494,6 +494,32 @@ for height in (720, 1280):
 
 再看高度为 1280 的正方形对照图。保持箱子的像素坐标不变，两种算法都得到正确结果，因为这次无需填充。排查自己的推理程序时，用一张与相机宽高比一致的图，记录缩放比例以及左侧和上方实际填充的像素数。其他预处理程序可能采用居中填充。
 
+<a id="qwen-vl-camera-grid"></a>
+
+## 同一帧相机画面，换成 Qwen3-VL 后还要按 28 像素对齐吗？
+
+[Qwen2-VL 的旧 GitHub 地址](https://github.com/QwenLM/Qwen2-VL)现在指向 Qwen3-VL。复现旧项目时，先核对实际加载的模型，再看它的 `preprocessor_config.json`。下面两份配置的 `merge_size` 都是 2，但 `patch_size` 不同。
+
+| 模型与配置 | `patch_size` | 宽和高各自对齐到 |
+| --- | ---: | ---: |
+| [Qwen2-VL-2B-Instruct](https://huggingface.co/Qwen/Qwen2-VL-2B-Instruct/blob/1860c46f12b7449d0f5b426a7474ab715342bc65/preprocessor_config.json) | 14 | 28 的倍数 |
+| [Qwen3-VL-2B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct/blob/89644892e4d85e24eaac8bacfd4f463576704203/preprocessor_config.json) | 16 | 32 的倍数 |
+
+上游的 [`fetch_image`](https://github.com/QwenLM/Qwen3-VL/blob/96588727e44c78b25ba03ea03b8e12f7e64fd0da/qwen-vl-utils/src/qwen_vl_utils/vision_process.py#L93-L140) 用分块边长乘以空间合并倍数，得到宽高的对齐单位。用 Python 3 复现 [`smart_resize`](https://github.com/QwenLM/Qwen3-VL/blob/96588727e44c78b25ba03ea03b8e12f7e64fd0da/qwen-vl-utils/src/qwen_vl_utils/vision_process.py#L41-L81) 的取整步骤。两帧都在默认像素数限制内，无需下载模型。
+
+```python
+for width, height in [(672, 448), (640, 480)]:
+    for patch_size in (14, 16):
+        factor = patch_size * 2
+        w = round(width / factor) * factor
+        h = round(height / factor) * factor
+        print((width, height), factor, (w, h))
+```
+
+第一帧的宽高同时是 28 和 32 的倍数，两次都得到 672 × 448，容易掩盖配置错误。换成 640 × 480 后，按 28 对齐得到 644 × 476，按 32 对齐则保留 640 × 480。
+
+如果换成 Qwen3-VL 后仍得到 644 × 476，请检查图像处理代码里是否沿用了默认的 `image_patch_size=14`。可以像[官方示例](https://github.com/QwenLM/Qwen3-VL/blob/96588727e44c78b25ba03ea03b8e12f7e64fd0da/README.md#L997-L1005)一样，从当前的 `processor.image_processor.patch_size` 读取它。若另设了像素数上限，还要检查是否触发了额外缩放。
+
 <a id="groundingdino-thresholds"></a>
 
 ## 用 GroundingDINO 找红杯子，为什么有框却没有标签？

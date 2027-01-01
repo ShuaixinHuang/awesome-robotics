@@ -2,6 +2,8 @@
 
 ## 2027-01-01
 
+- 将已跳转到 Qwen3-VL 的旧入口换为 [Qwen2-VL 官方模型卡](https://huggingface.co/Qwen/Qwen2-VL-2B-Instruct)，补充[相机图像尺寸对照练习](docs/learning-paths.md#qwen-vl-camera-grid)。在 Windows 上用 Python 3.12、3.14 运行练习及上游图像缩放函数，核对两组尺寸的合成图像。未加载模型或连接相机。总数仍为 245，机器学习方向 39 项。
+
 - 收录 [py_trees](https://github.com/splintered-reality/py_trees)，增加[巡逻与拍照的行为树练习](docs/learning-paths.md#py-trees-selector)。在 Windows 上用 Python 3.12、3.14 和 [py_trees 2.6.1](https://pypi.org/project/py-trees/2.6.1/) 核对选择器的分支切换和检查次数。未运行 ROS 或连接机器人。共 245 项资源，机器人方向 184 项。
 
 - 修复方向和专题导航表中链接文字为空白或仅含注释时仍能通过检查的问题。机器人专题检查也会逐格识别链接，避免将分处两格的文字误认成一个入口。资源总数仍为 244。
