@@ -1024,6 +1024,16 @@ for points in [(0, 7), (1,)]:
 
 同时点亮两端，两种写法都得到 `10000001`。只点亮 `z = 1` 时，作者的位序得到 `01000000`，从低位开始则得到 `00000010`，按作者的位序解读会亮在 `z = 6`。如果缓冲区与预期一致，实物仍有偏差，再核对[示例选用的扫描模式](https://github.com/aguegu/dot-matrix/blob/6b1836b2da8a002de15324eee0dfa5259486e113/drvdm_3d8/examples/AnimationBasic/AnimationBasic.ino#L40-L55)和接线。本例只检查内存中的图案，无需接入控制板。
 
+<a id="gameduino-jpeg"></a>
+
+## Gameduino 2/3 能显示文字，为什么 JPEG 示例没有图片？
+
+从 [Excamera 安装页](https://excamera.com/sphinx/gameduino2/code.html)下载 Arduino 库，在下载目录用 Python 3 运行 `python -m zipfile -l Gameduino2-v1.3.4.zip`。清单里有 `Gameduino2/1.Basics/jpeg/jpeg.ino`，却没有它要读的 `healsky3.jpg`。2027-01-01 核查时，安装页另外提供的素材包 `Gameduino2sd.zip` 返回 HTTP 404。可以直接从作者仓库取得这张图。
+
+1. 在 [Arduino IDE](https://support.arduino.cc/hc/en-us/articles/5145457742236-Install-libraries-in-the-Arduino-IDE) 中选择 `Sketch → Include Library → Add .ZIP Library`，导入下载的库。按[官方 FAQ](https://excamera.com/sphinx/gameduino2/faq.html)，无需插卡就能用 `1.Basics/helloworld` 检查文字显示，用 `3.Peripherals/sketch` 测试触摸绘图。
+2. 打开作者仓库里的 [healsky3.jpg](https://github.com/jamesbowman/gd2-lib/blob/90c2e99728a6eea197f4ea14ff70765694ca5245/sdcard/healsky3.jpg)，下载原始文件（128 × 128 像素）。保留文件名，直接放在 microSD 卡根目录。仓库中的 `sdcard` 是素材目录，[读卡代码](https://github.com/jamesbowman/gd2-lib/blob/90c2e99728a6eea197f4ea14ff70765694ca5245/GD2.h#L761-L776)仅在卡的根目录查找文件。
+3. 插卡后再试 [`1.Basics/jpeg`](https://github.com/jamesbowman/gd2-lib/blob/90c2e99728a6eea197f4ea14ff70765694ca5245/examples/jpeg.ino#L5-L11)。如果原图能显示，换自己的图片后失败，按[作者说明](https://github.com/jamesbowman/gd2-lib/blob/90c2e99728a6eea197f4ea14ff70765694ca5245/README.md#L88-L96)检查文件名是否符合 8.3 格式（主文件名最多 8 个字符，扩展名最多 3 个字符）、图片是否保存为基线式 JPEG。换了文件名也要同步修改 `GD.load()` 的参数。
+
 <a id="robopeak-pixel-shift"></a>
 
 ## 光斑中心偏一个像素，测距结果会变多少？
