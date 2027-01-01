@@ -86,11 +86,22 @@ def link_target(match):
     return ESCAPED_PUNCTUATION.sub(r"\1", match["angle"] or match["bare"])
 
 
-def local_fragments(text):
-    for match in INLINE_LINK.finditer(text):
-        target = link_target(match)
-        if target.startswith("#"):
-            yield unquote(target[1:])
+def local_fragment(match, *, require_label=False):
+    if not match or (require_label and not has_inline_text(match["label"])):
+        return None
+    target = link_target(match)
+    return unquote(target[1:]) if target.startswith("#") else None
+
+
+def topic_targets(cells):
+    # GFM parses links inside each cell. Joining cells can turn
+    # "[Self | Driving](#driving)" into a link readers never see.
+    for cell in cells:
+        visible = visible_inline(cell, mark_code=True)
+        for match in INLINE_LINK.finditer(visible):
+            target = local_fragment(match, require_label=True)
+            if target is not None:
+                yield target
 
 
 def index_anchors(text, document):
@@ -159,8 +170,7 @@ def check_robot_topics(navigation, source_lines):
                 errors.append(
                     f"Line {number}: robot topic table hides cells after column {table_width}"
                 )
-            visible = " ".join(visible_inline(cell) for cell in cells[:table_width])
-            for target in local_fragments(visible):
+            for target in topic_targets(cells[:table_width]):
                 if target in links:
                     errors.append(f"Line {number}: duplicate robot topic link #{target}")
                 links[target] = number
@@ -227,15 +237,11 @@ def check_section_navigation(navigation, source_lines, counts):
         # GFM ignores excess cells. A correct count hidden in column four
         # must never override the number readers see in column three.
         # Code next to the number remains visible and must not be stripped.
-        cells = [
-            visible_inline(cell, keep_code=True).strip()
-            for cell in table_cells(source_lines[number - 1])
-        ]
+        cells = table_cells(source_lines[number - 1])
         if len(cells) != 3:
             errors.append(f"Line {number}: expected three section navigation columns")
-        link = INLINE_LINK.fullmatch(cells[0]) if cells else None
-        target = link_target(link) if link and link["label"] else ""
-        section = unquote(target[1:]) if target.startswith("#") else None
+        entry = visible_inline(cells[0], mark_code=True).strip() if cells else ""
+        section = local_fragment(INLINE_LINK.fullmatch(entry), require_label=True)
         if section not in counts:
             errors.append(f"Line {number}: expected a section link in column 1")
             continue
@@ -244,7 +250,8 @@ def check_section_navigation(navigation, source_lines, counts):
             errors.append(
                 f"Line {number}: duplicate section link #{section} (first on line {first})"
             )
-        if len(cells) < 3 or cells[2] != str(counts[section]):
+        count = visible_inline(cells[2], keep_code=True).strip() if len(cells) >= 3 else ""
+        if count != str(counts[section]):
             errors.append(
                 f"Line {number}: Navigation count for #{section} must be {counts[section]}"
             )
@@ -299,8 +306,9 @@ def check_catalog(text):
     errors.extend(check_robot_topics(navigation, lines))
     anchors, duplicates = index_anchors(navigation, "README.md")
     errors.extend(duplicates)
-    for target in local_fragments(navigation):
-        if target not in anchors:
+    for match in INLINE_LINK.finditer(navigation):
+        target = local_fragment(match)
+        if target is not None and target not in anchors:
             errors.append(f"Missing explicit navigation anchor: #{target}")
     section = None
     table_header = None
