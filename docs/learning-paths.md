@@ -333,6 +333,42 @@ for yaw in ([-1, 1], [179, -179]):
 
 排查真实日志时，先确认测距和姿态使用同一时钟，再检查跳点前后是否跨过 ±180°。如果相邻记录之间可能转过半圈或更多，仅靠两个朝向无法确定实际转向，需要更密的采样或角速度记录。
 
+<a id="apollo-heading"></a>
+
+## 为什么 Apollo 里的车头朝北，地图上的箭头却朝东？
+
+假设车停在水平路面上，定位消息中的四元数表示零旋转。按 Apollo 的 [Pose 定义](https://github.com/ApolloAuto/apollo/blob/706a47a971c1a8d6f671fe86c0bb58c4a35d014e/modules/common_msgs/localization_msgs/pose.proto#L28-L31)，`orientation` 将惯性测量单元（IMU）坐标系中的向量旋转到地图坐标系。IMU 的三个轴依次指向右、前、上，地图的三个轴依次指向东、北、上。零旋转时，车头（+Y）朝北，车身右侧（+X）朝东。
+
+[QuaternionToHeading](https://github.com/ApolloAuto/apollo/blob/706a47a971c1a8d6f671fe86c0bb58c4a35d014e/modules/common/math/quaternion.h#L45-L62) 以正东为 0，向北转为正，返回弧度值，范围为 [−π, π)。用 Apollo [单元测试中的四组姿态](https://github.com/ApolloAuto/apollo/blob/706a47a971c1a8d6f671fe86c0bb58c4a35d014e/modules/common/math/quaternion_test.cc#L27-L36)分别旋转两根轴，再用 `atan2(北向分量, 东向分量)` 求出它们在地图上的方向角。
+
+在 Python 3.14 虚拟环境中运行 `python -m pip install scipy==1.17.0`（[安装包](https://pypi.org/project/scipy/1.17.0/)）。示例沿用 C++ 测试的参数顺序 `qw, qx, qy, qz`，因此给 [from_quat](https://docs.scipy.org/doc/scipy-1.17.0/reference/generated/scipy.spatial.transform.Rotation.from_quat.html) 传入 `scalar_first=True`。安装后可离线运行。
+
+```python
+from math import atan2, degrees, isclose, sqrt
+from scipy.spatial.transform import Rotation
+
+def angle(rotation, axis):
+    east, north, _ = rotation.apply(axis)
+    return (degrees(atan2(north, east)) + 180) % 360 - 180
+
+s = sqrt(0.5)
+for quat, expected in [
+    ((s, 0, 0, -s), 0),
+    ((1, 0, 0, 0), 90),
+    ((0, 0, 0, 1), -90),
+    ((s, 0, 0, s), -180),
+]:
+    rotation = Rotation.from_quat(quat, scalar_first=True)
+    forward = angle(rotation, [0, 1, 0])
+    right = angle(rotation, [1, 0, 0])
+    print(expected, forward, right)
+    assert isclose(forward, expected, abs_tol=1e-9)
+```
+
+三列依次为预期航向、+Y 方向角、+X 方向角，单位都是度。车头朝东、北、南、西时，前两列都依次得到 0、90、−90、−180，第三列依次得到 −90、0、−180、90。若把 +X 当成车头，这四组箭头都会向右偏 90°。
+
+排查自己的日志时，选取同一帧的 `orientation` 和 `heading`。按 `qw, qx, qy, qz` 取出四个分量算出 `forward`，再用 `(forward - degrees(heading) + 180) % 360 - 180` 计算角差，避免在正西附近把 179° 和 −179° 的差算成 358°。
+
 <a id="gnss-axis-order"></a>
 
 ## 小车向东行驶，为什么卫星定位轨迹却指向北方？

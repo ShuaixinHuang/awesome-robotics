@@ -51,6 +51,7 @@
 | 排查 LIO-SAM 提示点云缺少时间戳 | [选 ROS 分支并离线查看点云字段](docs/learning-paths.md#lio-sam-fields) | 雷达与 IMU 话题、逐点时间、激光线号 |
 | 核对传感器坐标变换 | [用 SciPy 检查已知点](docs/learning-paths.md#sensor-transform) | 四元数顺序、旋转与平移、逆变换 |
 | 排查转弯时激光测距点跳到地图另一侧 | [用 SciPy 对比偏航角平均值与旋转插值](docs/learning-paths.md#yaw-interpolation) | 时间戳、跨越 ±180°、Slerp |
+| 排查 Apollo 地图上的车头偏转 90° | [用四组姿态核对车头方向](docs/learning-paths.md#apollo-heading) | 四元数、车体前向轴、航向角 |
 | 排查卫星定位轨迹方向错误 | [用 pyproj 比较两种经纬度顺序](docs/learning-paths.md#gnss-axis-order) | GNSS、ROS 2 NavSatFix、UTM 投影 |
 | 排查相机测距偏差 | [用 OpenCV 比较两种 ArUco 边长设定](docs/learning-paths.md#aruco-marker-scale) | 角点检测、深度估计、重投影误差 |
 | 排查相机画面中整体偏移的检测框 | [用 YOLOX 示例还原原图坐标](docs/learning-paths.md#yolox-box-coordinates) | 等比缩放、图像填充、检测框坐标 |
@@ -322,7 +323,7 @@ ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执�
 
 | 项目名称 | 发起人/作者 | 项目地址 | 项目介绍 |
 | :--- | :--- | :---: | :--- |
-| **Apollo自动驾驶平台** | 百度 | [GitHub](https://github.com/ApolloAuto/apollo) | 百度Apollo开源自动驾驶平台，国内最大的自动驾驶开源生态系统。 |
+| **Apollo 自动驾驶平台** | 百度 | [GitHub](https://github.com/ApolloAuto/apollo) · [定位消息](https://github.com/ApolloAuto/apollo/blob/706a47a971c1a8d6f671fe86c0bb58c4a35d014e/modules/common_msgs/localization_msgs/pose.proto#L23-L48) | 在地图上绘制车辆位置和朝向。用 [SciPy 核对车头方向](docs/learning-paths.md#apollo-heading)，检查从 `Pose.orientation` 算出的航向角与 `Pose.heading` 是否一致。 |
 | **UniAD** | OpenDriveLab (上海AI实验室) | [GitHub](https://github.com/OpenDriveLab/UniAD) | CVPR 2023最佳论文，面向规划的统一自动驾驶框架，整合感知、预测和规划。 |
 | **BEVFormer** | 上海AI实验室/南京大学 | [GitHub](https://github.com/fundamentalvision/BEVFormer) | ECCV 2022，基于纯相机的BEV感知框架，用于3D目标检测和语义地图分割。 |
 | **DiffusionDrive端到端自动驾驶** | 华中科技大学 & 地平线 (hustvl) | [GitHub](https://github.com/hustvl/DiffusionDrive) | 面向实时端到端自动驾驶的截断扩散策略模型，NAVSIM基准达88.1 PDMS且以45 FPS实时运行，CVPR 2025 Highlight。 |
