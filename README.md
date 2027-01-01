@@ -77,6 +77,7 @@
 | 排查 ROS 2 回调时序 | [Jazzy 运行事件跟踪](docs/learning-paths.md#ros2-callback-tracing) | 采集运行事件并检查订阅回调耗时 |
 | 构建仿真与采集流程 | [用 MuJoCo 核对臂尖位置](docs/learning-paths.md#mujoco-site-positions) · [仿真、数据集与遥操作](#simulation) | 关节状态、仿真轨迹、数据采集与遥操作 |
 | 给 ESP32 传感器节点预留配置空间 | [离线检查分区表](docs/learning-paths.md#esp32-partitions) | NVS 容量、应用分区对齐、地址重叠 |
+| 给 Bittle 或 Nybble 选择 OpenCat 固件 | [按主板找到 Arduino 工程](docs/learning-paths.md#opencat-board) | NyBoard、BiBoard、缺少 `src/OpenCat.h` |
 | 排查轮子正转时编码器计数突然变小 | [用 pySerial 回环测试两种读法](docs/learning-paths.md#serial-encoder-lines) | 串口、换行符、分段接收 |
 | 核对树莓派记录的 PM2.5 与仪表盘读数 | [从一帧 PMS7003 数据读出两组浓度](docs/learning-paths.md#pms7003-fields) | 串口帧、标准颗粒物、大气环境、MQTT |
 | 排查关节电流读数异常 | [用 cantools 离线解码 CAN 报文](docs/learning-paths.md#can-signed-current) | DBC 信号定义、有符号整数、电流换算 |
@@ -263,7 +264,7 @@ ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执�
 | **Booster Gym** | 加速进化（Booster Robotics） | [GitHub](https://github.com/BoosterRobotics/booster_gym) | 面向人形机器人运动控制的强化学习训练框架，提供训练和部署说明。 |
 | **Unitree Qmini开源双足机器人** | 宇树科技 (Unitree) | [GitHub](https://github.com/unitreerobotics/Qmini) | 开源双足平台，提供全套BOM/装配指南、RoboTamer4Qmini控制框架与URDF模型。 |
 | **萝博头 Roboto Origin** | 萝卜派对 (RoboParty) | [GitHub](https://github.com/Roboparty/roboto_origin) | 全栈开源的双足人形机器人，开放全部结构图纸、电子、训练与ROS2部署代码，零件可全部通过淘宝采购复刻。 |
-| **OpenCat** | Petoi | [GitHub](https://github.com/PetoiCamp/OpenCat-Quadruped-Robot) | 开源四足机器人平台 |
+| **OpenCat** | Petoi | [NyBoard](https://github.com/PetoiCamp/OpenCat-Quadruped-Robot) · [BiBoard](https://github.com/PetoiCamp/OpenCatEsp32-Quadruped-Robot) | 编写 Bittle 机器狗和 Nybble 机器猫的动作程序。Bittle X 和 Nybble Q 使用 BiBoard，下载源码后可[核对主板型号和工程目录](docs/learning-paths.md#opencat-board)。 |
 | **小米CyberDog开源四足机器人** | 小米科技 | [GitHub](https://github.com/MiRoboticsLab/cyberdog_ros2) | 小米CyberDog四足机器人的开源软件和硬件资料。 |
 | **Mini Pupper v4 RL** | MangDang | [GitHub](https://github.com/mangdangroboticsclub/mini_pupper_4_rl) | 小型四足机器人的步态强化学习训练代码与策略，配有[仿真模型](https://github.com/mangdangroboticsclub/mini_pupper_4_sim)和[训练教程](https://mini-pupper-rl-tutorial.readthedocs.io/)。训练与仿真仓库采用 Apache-2.0，作者演示使用的 ROS 2 导航集成尚待公开。 |
 | **unitree_rl_gym** | 宇树科技 (Unitree) | [GitHub](https://github.com/unitreerobotics/unitree_rl_gym) | 宇树科技四足/人形机器人强化学习训练框架，基于Isaac Gym。 |

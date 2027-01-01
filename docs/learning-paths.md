@@ -929,6 +929,23 @@ python gen_esp32part.py layout.bin
 
 保留 `32K`，把最后一行改成 `factory, app, factory, 0x10000, 1M`，只运行第一条命令。工具应报告 `Partitions overlap`，因为固定的应用起点落在扩容后的 NVS 内。该示例只检查分区布局，未验证固件大小或设备启动。
 
+<a id="opencat-board"></a>
+
+## OpenCat 解压后，Arduino 为什么找不到 `src/OpenCat.h`？
+
+原版 Bittle 使用 NyBoard，Bittle X 使用 BiBoard。如果换过主板，按实际安装的主板选择仓库，下载完整源码。
+
+| 主板和芯片 | 下载源码 | 目录改名后的主文件路径 | Petoi 配置指南 |
+| --- | --- | --- | --- |
+| NyBoard（ATmega328P） | [OpenCat](https://github.com/PetoiCamp/OpenCat-Quadruped-Robot) | [`OpenCat/OpenCat.ino`](https://github.com/PetoiCamp/OpenCat-Quadruped-Robot/blob/f4283c6bf7f8d2c0d8b50e1c434a334904f8db94/OpenCat.ino#L46-L84) | [NyBoard](https://guide.petoi.com/arduino-ide/upload-sketch-for-nyboard) |
+| BiBoard（ESP32） | [OpenCatEsp32](https://github.com/PetoiCamp/OpenCatEsp32-Quadruped-Robot) | [`OpenCatEsp32/OpenCatEsp32.ino`](https://github.com/PetoiCamp/OpenCatEsp32-Quadruped-Robot/blob/6f7c22678fc3d5493ebe11e853538b75c84e38ce/OpenCatEsp32.ino#L1-L30) | [BiBoard](https://guide.petoi.com/arduino-ide/upload-sketch-for-biboard) |
+
+[Arduino 要求](https://docs.arduino.cc/arduino-cli/sketch-specification/)工程目录与主文件去掉 `.ino` 后的名字一致。例如，解压后若看到 `OpenCatEsp32-Quadruped-Robot-main`，只删掉 `-main` 还会多出 `-Quadruped-Robot`。打开 IDE 前，将含有 `OpenCatEsp32.ino` 和 `src` 的整个目录改名为 `OpenCatEsp32`。
+
+两个主文件都用 `#include "src/OpenCat.h"`。如果 IDE 已经把 `.ino` 单独移入新目录，先重新解压并按上表改名。打开主文件前，确认同级有 `src` 文件夹，里面有 `OpenCat.h`。
+
+选好主板后还要核对机型。上表链接的两份主文件都默认启用 `BITTLE`，而 `NYBBLE` 被注释掉了。以 Nybble Q 为例，选用 BiBoard 工程后，按指南确认启用的是 `NYBBLE`，再核对主板版本。
+
 <a id="serial-encoder-lines"></a>
 
 ## 轮子一直正转，为什么串口读到的累计计数突然变小？
