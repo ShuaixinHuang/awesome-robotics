@@ -56,6 +56,7 @@
 | 排查相机测距偏差 | [用 OpenCV 比较两种 ArUco 边长设定](docs/learning-paths.md#aruco-marker-scale) | 角点检测、深度估计、重投影误差 |
 | 排查相机画面中整体偏移的检测框 | [用 YOLOX 示例还原原图坐标](docs/learning-paths.md#yolox-box-coordinates) | 等比缩放、图像填充、检测框坐标 |
 | 排查有检测框却没有标签的画面 | [比较 GroundingDINO 的两个阈值](docs/learning-paths.md#groundingdino-thresholds) | 开放集检测、空标签、框与短语配对 |
+| 排查旧视觉模型的 `.pb` 文件只有一百多字节 | [核对 SqueezeNet 的两个模型文件](docs/learning-paths.md#caffe2-lfs) | Caffe2、源码 ZIP、Git LFS 指针 |
 | 排查追踪红色标记时误选绿色物体的问题 | [用 OpenCV 比较两种取色方法](docs/learning-paths.md#pi-red-marker) | 树莓派、HSV 色相、最大轮廓 |
 | 排查双目相机缺少右图 | [核对小觅相机型号和图像流模式](docs/learning-paths.md#mynt-eye-stereo) | ROS 1 驱动包、D 系列左右图与深度 |
 | 排查离线读取深度图时第二行开始错位 | [用 Rosbags 和 NumPy 对照解码同一帧](docs/learning-paths.md#ros-image-step) | ROS 2 Image、行尾填充、像素字节序 |
@@ -533,7 +534,7 @@ ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执�
 | **Step1X-Edit** | 阶跃星辰 (StepFun) | [GitHub](https://github.com/stepfun-ai/Step1X-Edit) | SOTA开源图像编辑模型，性能对标GPT-4o和Gemini 2 Flash。 |
 | **TVM** | 陈天奇 | [GitHub](https://github.com/apache/tvm) | *Apache TVM* 是一个用于CPU、GPU 和机器学习加速器的开源机器学习编译器框架，旨在让机器学习工程师能够在任何硬件后端上高效地优化和运行计算。 |
 | **MXNet（已归档）** | Apache MXNet 社区 | [GitHub](https://github.com/apache/mxnet) | 历史深度学习框架；官方仓库于 2023-11-17 归档，保留供旧项目维护与学习参考。 |
-| **Caffe2** | 贾扬清 (Yangqing Jia) | [GitHub](https://github.com/facebookarchive/caffe2) | 深度学习编程框架，支持C++/Python/Matlab。现已与Pytorch合并。 |
+| **Caffe2（已归档）** | 贾扬清、Caffe2 团队 | [项目归档](https://github.com/facebookarchive/caffe2) · [预训练模型库](https://github.com/facebookarchive/models) | 维护旧版视觉推理程序时，可用 [SqueezeNet 示例](docs/learning-paths.md#caffe2-lfs)检查下载的初始化网络与预测网络是否仍是 Git LFS 指针。 |
 | **PaddlePaddle** | 百度 | [GitHub](https://github.com/PaddlePaddle/Paddle) | 飞桨（PaddlePaddle）以百度多年的深度学习技术研究和业务应用为基础，集深度学习核心训练和推理框架、基础模型库、端到端开发套件、丰富的工具组件于一体，是中国首个自主研发、功能丰富、开源开放的产业级深度学习平台。 |
 | **DeepVision** | 稚晖君 (peng-zhihui) | [GitHub](https://github.com/peng-zhihui/DeepVision) | 本项目实现了移动端CV算法快速验证框架，旨在提供一套通用的CV算法验证框架。框架经过本人一年多的开发和维护，目前已经完成绝大部分API的开发，实现包括实时视频流模块、单帧图像处理模块、3D场景模块、云端推理模块等众多功能。 |
 | **MMDetection** | 商汤科技 | [GitHub](https://github.com/open-mmlab/mmdetection) | 商汤的目标检测工具箱及基准测试 |
