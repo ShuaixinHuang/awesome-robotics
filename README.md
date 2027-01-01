@@ -80,6 +80,7 @@
 | 核对树莓派记录的 PM2.5 与仪表盘读数 | [从一帧 PMS7003 数据读出两组浓度](docs/learning-paths.md#pms7003-fields) | 串口帧、标准颗粒物、大气环境、MQTT |
 | 排查关节电流读数异常 | [用 cantools 离线解码 CAN 报文](docs/learning-paths.md#can-signed-current) | DBC 信号定义、有符号整数、电流换算 |
 | 排查 3D8 光立方沿 z 轴镜像显示 | [用一个亮点核对帧缓冲区位序](docs/learning-paths.md#cube-3d8-bit-order) | Arduino、LED 点阵、字节与位掩码 |
+| 排查 Gameduino 能显示文字却加载不了图片 | [找到示例图片并核对存放位置](docs/learning-paths.md#gameduino-jpeg) | Arduino、microSD 根目录、JPEG |
 | 比较激光光斑偏移一个像素的影响 | [读 RoboPeak 扫描仪的测距公式](docs/learning-paths.md#robopeak-pixel-shift) | 光斑中心、三角测距、相对变化 |
 
 [↑ 返回顶部](#top)
@@ -476,7 +477,7 @@ ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执�
 | **自制低成本3D激光扫描测距仪** | 陈世凯 (CSK) / RoboPeak | [GitHub](https://github.com/robopeak/rp-3d-scanner) · [Google Code 归档](https://code.google.com/archive/p/rp-3d-scanner/) | 从相机图像提取光斑中心，用三角测距生成点云。可先做[单像素偏移练习](docs/learning-paths.md#robopeak-pixel-shift)，再读作者的[原理分析](https://www.csksoft.net/blog/post/lowcost_3d_laser_ranger_1.html)和[实现与标定](https://www.csksoft.net/blog/post/lowcost_3d_laser_ranger_2.html)。 |
 | **NixieClock辉光管时钟** | Blanboom | [GitHub](https://github.com/blanboom/NixieClock) | 支持蓝牙 4.0 的辉光管时钟。 |
 | **3D8 光立方** | Weihong Guan（aGuegu） | [作者源码](https://github.com/aguegu/dot-matrix) · [Arduino 示例](https://github.com/aguegu/dot-matrix/blob/6b1836b2da8a002de15324eee0dfa5259486e113/drvdm_3d8/examples/AnimationBasic/AnimationBasic.ino) | 8 × 8 × 8 LED 光立方。用 `setDot` 设置单个亮点，调用 `display` 刷新显示。可先在电脑上[核对帧缓冲区位序](docs/learning-paths.md#cube-3d8-bit-order)，排查 z 轴镜像。 |
-| **Gameduino 2/3** | ExCamera / 云飞机器人实验室 | [Gameduino 2 (KS)](https://www.kickstarter.com/projects/2084212109/gameduino-2-this-time-its-personal?ref=discovery&term=Gameduino) \| [Gameduino 3 (KS)](https://www.kickstarter.com/projects/2084212109/gameduino-3?ref=discovery&term=Gameduino) | Gameduino是基于Arduino的图形交互和游戏扩展版。它是目前Arduino平台上性能最好的图形协处理器。它由ExCamera在Kickstarter上成功众筹。云飞实验室参与了工具链开发、中文手册 [(点击这里下载)](http://excamera.com/files/gd2book_cn.pdf) 以及中文推广。 |
+| **Gameduino 2/3** | James Bowman（Excamera） | [Arduino 库安装指南](https://excamera.com/sphinx/gameduino2/code.html) · [源码](https://github.com/jamesbowman/gd2-lib) | 用 Arduino 扩展板显示文字和图片、读取触摸输入。先用[无需存储卡的示例](https://excamera.com/sphinx/gameduino2/faq.html)测试显示和触摸，再[从 microSD 加载示例图片](docs/learning-paths.md#gameduino-jpeg)。另有云飞机器人实验室参与翻译的 [Gameduino 2 中文手册（PDF）](https://excamera.com/files/gd2book_cn.pdf)。 |
 | **妖姬 – 增强现实电子植物** | 云飞机器人实验室 | [GitHub](https://github.com/automaticdai/arduino-yaoji) | 妖姬是云飞实验室在极客大赛中的48小时极限创作作品。妖姬是一款概念式的互动电子植物，采用了Arduino + Android的方案，融合了信息与物理的概念式作品。 |
 | **YF Smart Home** | 云飞机器人实验室 | [GitHub](https://github.com/yfrobotics/yf-home-iot) | 云飞智能家居项目旨在探索新的智能家居系统解决方案。 |
 | **树莓派环境监测站** | 云飞机器人实验室（automaticdai） | [GitHub](https://github.com/automaticdai/rpi-environmental-sensing) | 用树莓派 Zero W 采集室内外温湿度与颗粒物浓度。对照 [PMS7003 解码练习](docs/learning-paths.md#pms7003-fields)，核实 MQTT 话题发布的是哪一组 PM2.5 读数。 |

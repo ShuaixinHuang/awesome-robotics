@@ -36,6 +36,7 @@ Explore a Chinese-language catalog of robotics and embodied AI resources, with l
 | Compare PM2.5 readings from a Raspberry Pi and a dashboard | [Decode both PM2.5 fields in one PMS7003 frame (Chinese)](learning-paths.md#pms7003-fields) and identify which value the station publishes over MQTT. The example uses only the Python standard library. |
 | Diagnose an implausible joint current in CAN logs | [Decode two samples with cantools (Chinese)](learning-paths.md#can-signed-current) to see why checking only positive readings can hide a signedness error in the DBC file. No CAN adapter is needed. |
 | Diagnose a mirrored pattern on a 3D8 LED cube | [Map one LED to a byte and bit in Python (Chinese)](learning-paths.md#cube-3d8-bit-order) to see why lighting both ends of a column can hide a reversed bit order. |
+| Troubleshoot a blank Gameduino JPEG demo | [Find the missing sample image (Chinese)](learning-paths.md#gameduino-jpeg) and check where the Arduino library looks for it on the microSD card. |
 | Explore laser triangulation | [Try the RoboPeak scanner calculation in Python (Chinese)](learning-paths.md#robopeak-pixel-shift) to see how the effect of a one-pixel shift depends on the spot's starting position. |
 | Find the open-source RTOS from older TencentOS Tiny tutorials | The project [moved to AtomGit as TobudOS](https://github.com/OpenAtomFoundation/TobudOS). Start with the [kernel](https://atomgit.com/tobudos/kernel) or check [hardware support](https://atomgit.com/tobudos/ChipAdaptation) for your board. |
 
