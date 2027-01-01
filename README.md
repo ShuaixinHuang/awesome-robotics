@@ -62,6 +62,7 @@
 | 生成参数化机器人模型 | [用 Xacro 调整双相机支架间距](docs/learning-paths.md#xacro-mounts) | URDF、固定关节、左右对称布局 |
 | 判断相机是否跟随机械臂运动 | [从 Cobot Magic 的 URDF 查相机安装位置](docs/learning-paths.md#cobot-camera-links) | URDF、相机支架、关节状态 |
 | 训练机器人操作策略 | [具身智能与 VLA](#vla) | 模型、训练与推理入口 |
+| 排查转换示范数据后夹爪指令没有更新 | [用 h5py 写入并读回 ACT 的动作数据](docs/learning-paths.md#act-gripper-write) | HDF5、双臂仿真、索引赋值 |
 | 检查训练集和验证集是否共用同一段示范 | [用 PushT 帧数比较两种划分方式](docs/learning-paths.md#episode-split) | 模仿学习、episode、数据泄漏 |
 | 开发机械臂应用 | [机械臂、抓取与操作](#manipulation) | 驱动、运动规划、抓取与操作基准 |
 | 理解机械臂伸直时的运动限制 | [用 Modern Robotics 比较三种肘角](docs/learning-paths.md#arm-tip-singularity) | 末端速度、雅可比矩阵、奇异位形 |
@@ -284,7 +285,7 @@ ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执�
 | **PiPER ROS** | 松灵机器人（AgileX Robotics） | [GitHub](https://github.com/agilexrobotics/piper_ros) | PiPER 机械臂 ROS 工作空间，提供机械臂控制、模型与相关示例。 |
 | **SO-ARM100 / SO-ARM101** | The Robot Studio | [GitHub](https://github.com/TheRobotStudio/SO-ARM100) | 开源机械臂硬件项目，提供结构文件、物料清单和装配资料，可配合 LeRobot 进行遥操作、数据采集与模仿学习。 |
 | **SO-ARM 102** | Robonine | [GitHub](https://github.com/roboninecom/SO-ARM-102) | 可 3D 打印的主从机械臂，具有五个机械臂自由度和一个独立平行夹爪控制坐标；公开 STEP、STL/3MF、物料清单、装配说明和 URDF/Xacro，采用 LeRobot SO-101 工作流程。[硬件预览视频](https://github.com/roboninecom/SO-ARM-102/blob/a62866a6d65efa4be7fd421e318ce8e649ac806a/assets/video/so-arm-102-preview.mp4)。 |
-| **ACT** | Tony Z. Zhao 等 | [GitHub](https://github.com/tonyzhaozh/act) | Action Chunking with Transformers 的官方实现，包含双臂操作仿真任务、训练与评估代码；真机使用需配合 ALOHA。 |
+| **ACT** | Tony Z. Zhao 等 | [GitHub](https://github.com/tonyzhaozh/act) · [仿真示范录制脚本](https://github.com/tonyzhaozh/act/blob/742c753c0d4a5d87076c8f69e5628c79a8cc5488/record_sim_episodes.py#L161-L175) | Action Chunking with Transformers 的官方实现，包含双臂操作仿真任务、训练与评估代码。可用 [h5py](https://docs.h5py.org/en/stable/) [核对夹爪指令是否写入 HDF5](docs/learning-paths.md#act-gripper-write)。真机示例使用 ALOHA。 |
 | **Diffusion Policy** | Cheng Chi 等 / Stanford REAL | [GitHub](https://github.com/real-stanford/diffusion_policy) | 通过动作扩散学习视觉运动策略的官方实现，提供机器人操作策略训练与评估代码，适合作为模仿学习研究基线。 |
 | **ManyForge** | Marco Pastorio | [GitHub](https://github.com/pastoriomarco/manyforge) | 机械臂可视化编程框架，核心组件无需 ROS，可通过 ROS 2 集成，将同一程序用于仿真和真机。[v0.4.2](https://github.com/pastoriomarco/manyforge/releases/tag/v0.4.2) 提供 amd64 与 arm64 容器镜像。Apache-2.0。 |
 | **SO101-hybrid-manipulation** | enesbirlik | [GitHub](https://github.com/enesbirlik/so101-hybrid-manipulation) | SO-101 机械臂的开源开发记录，包含 ROS 2 Jazzy、C++ ros2_control 接口、MoveIt 2 和基于 ArUco 的方块抓取与堆叠示例。Apache-2.0。 |
