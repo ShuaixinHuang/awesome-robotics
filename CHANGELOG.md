@@ -1,5 +1,9 @@
 # awesome-robotics 更新记录
 
+## 2027-01-01
+
+- 为 [GroundingDINO](https://github.com/IDEA-Research/GroundingDINO) 增加[检测框与空标签练习](docs/learning-paths.md#groundingdino-thresholds)。在 Windows 上用 Python 3.12 和 3.14 验证三组阈值，演示单独删掉空标签会让剩余短语与检测框错配。仅使用合成分数，未加载模型权重或运行相机推理。总数仍为 243，机器学习 39 项。
+
 ## 2026-12-31
 
 - 收录 [scikit-learn](https://github.com/scikit-learn/scikit-learn)，新增[示范轨迹划分练习](docs/learning-paths.md#episode-split)。在 Windows 上用 Python 3.12、3.14 和 [scikit-learn 1.8.0](https://pypi.org/project/scikit-learn/1.8.0/) 对比 PushT 的逐帧和分组划分。仅使用示范编号和帧数，未下载视频或训练策略。总数 243，机器学习 39 项。
