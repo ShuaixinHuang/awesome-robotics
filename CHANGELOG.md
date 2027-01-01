@@ -2,6 +2,8 @@
 
 ## 2027-01-01
 
+- 收录 [simple-pid](https://github.com/m-lundberg/simple-pid)，补充[目标轮速归零后驱动指令仍保持最大值的排查练习](docs/learning-paths.md#pid-wheel-speed-limits)。在 Windows 上用 Python 3.12、3.14 和 [simple-pid 2.0.1](https://pypi.org/project/simple-pid/2.0.1/) 回放合成轮速读数，核对比例项、积分项和限幅后的指令。未连接电机。共 246 项资源，机器人方向 185 项。
+
 - 将已跳转到 Qwen3-VL 的旧入口换为 [Qwen2-VL 官方模型卡](https://huggingface.co/Qwen/Qwen2-VL-2B-Instruct)，补充[相机图像尺寸对照练习](docs/learning-paths.md#qwen-vl-camera-grid)。在 Windows 上用 Python 3.12、3.14 运行练习及上游图像缩放函数，核对两组尺寸的合成图像。未加载模型或连接相机。总数仍为 245，机器学习方向 39 项。
 
 - 收录 [py_trees](https://github.com/splintered-reality/py_trees)，增加[巡逻与拍照的行为树练习](docs/learning-paths.md#py-trees-selector)。在 Windows 上用 Python 3.12、3.14 和 [py_trees 2.6.1](https://pypi.org/project/py-trees/2.6.1/) 核对选择器的分支切换和检查次数。未运行 ROS 或连接机器人。共 245 项资源，机器人方向 184 项。

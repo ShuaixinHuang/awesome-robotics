@@ -899,6 +899,32 @@ show("scaled", wheels)
 
 把 `limit` 改为 `0.5` 再运行。逐轮截断会让两轮同速，小车改为直行（`straight`），按比例缩放仍保留原来的转弯半径。练习只计算理想运动学，未考虑打滑或电机加速过程。
 
+<a id="pid-wheel-speed-limits"></a>
+
+## 目标轮速已经归零，为什么驱动指令还保持在最大值？
+
+假设驱动器只接受 0 到 1 的正向指令。每隔 0.25 秒读一次轮速，连续 10 次都读到 1 转/秒。前 8 次目标为 2 转/秒，后 2 次降为 0。两组试验都在驱动端限制指令，第二组还给控制器设置相同的 `output_limits`。
+
+在 Python 3.12 或 3.14 虚拟环境中运行 `python -m pip install simple-pid==2.0.1`（[安装包](https://pypi.org/project/simple-pid/2.0.1/)）。用固定的 `dt` 离线回放这组读数，关闭微分项，只观察比例项 P、积分项 I 和驱动指令。
+
+```python
+from simple_pid import PID
+
+for limits in ((None, None), (0, 1)):
+    pid = PID(Kp=0.5, Ki=1, Kd=0, sample_time=None, output_limits=limits)
+    for step, target in enumerate([2.0] * 8 + [0.0] * 2, start=1):
+        pid.setpoint = target
+        command = pid(1.0, dt=0.25)
+        drive = min(1.0, max(0.0, command))
+        if step >= 8:
+            p, i, _ = pid.components
+            print(limits, step, f"P={p:.2f} I={i:.2f} drive={drive:.2f}")
+```
+
+第 8 次，两组的 `drive` 都是 1，但第一组的积分项已累积到 2。目标归零后，比例项变成 −0.5，积分项每次减少 0.25。第一组的积分项仍有 1.75 和 1.50，所以连续两次输出最大指令。第二组的积分项从 1 开始回落，驱动指令依次降到 0.25 和 0。
+
+查看 [simple-pid 的计算过程](https://github.com/m-lundberg/simple-pid/blob/v2.0.1/simple_pid/pid.py#L125-L153)，`output_limits` 同时限制积分项和最终输出。排查积分饱和时，可把 [`pid.components`](https://github.com/m-lundberg/simple-pid/blob/v2.0.1/simple_pid/pid.py#L175-L181) 和驱动端的指令一起记入日志。练习只比较控制器输出，没有模拟电机响应，无法据此推算停车时间。
+
 <a id="py-trees-selector"></a>
 
 ## 拍照的优先级更高，为什么机器人还在巡逻？
