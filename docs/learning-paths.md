@@ -48,6 +48,42 @@ print("saved", start.round(3), "time", data.time)
 
 再把 `start = tip.copy()` 换成 `start = tip`。此时 `saved` 也会输出终点坐标，因为 [Python 绑定直接访问仿真数据的内存](https://mujoco.readthedocs.io/en/4.2.0/python.html#structs)，两个变量指向同一个数组。记录轨迹时，可以先建一个空列表 `positions = []`，每次更新后用 `positions.append(tip.copy())` 保存一份快照。
 
+<a id="act-gripper-write"></a>
+
+## 用 h5py 改了左夹爪指令，为什么重开文件还是原值？
+
+假设要给一段双臂仿真示范做数据转换，只改第 2 帧的左夹爪指令。[ACT 的仿真录制脚本](https://github.com/tonyzhaozh/act/blob/742c753c0d4a5d87076c8f69e5628c79a8cc5488/record_sim_episodes.py#L161-L175)把每帧的 14 个动作分量写到 HDF5 的 `/action`。按[该仿真环境的动作顺序](https://github.com/tonyzhaozh/act/blob/742c753c0d4a5d87076c8f69e5628c79a8cc5488/sim_env.py#L58-L65)，从 0 开始计数，左、右夹爪指令的列索引分别是 6 和 13。
+
+在 Python 3.12 或 3.14 虚拟环境中运行 `python -m pip install h5py`。下面只在临时文件里创建三帧合成动作，每帧的左右夹爪指令分别是 0.25 和 0.75。用两种写法把第 2 帧的左夹爪指令改为 0.5，每次都关闭文件再读回。
+
+```python
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+import h5py
+
+left, right = 6, 13
+with TemporaryDirectory() as folder:
+    path = Path(folder) / "episode_0.hdf5"
+    with h5py.File(path, "x") as f:
+        action = f.create_dataset("action", (3, 14), dtype="f4")
+        action[:, left] = 0.25
+        action[:, right] = 0.75
+        action[1][left] = 0.5
+
+    with h5py.File(path, "r+") as f:
+        action = f["/action"]
+        print(action[1, [left, right]].tolist())
+        action[1, left] = 0.5
+
+    with h5py.File(path, "r") as f:
+        print(f["/action"][:, [left, right]].tolist())
+```
+
+第一次读回第 2 帧得到 `[0.25, 0.75]`。`action[1]` 已经[把一行读成了内存中的 NumPy 数组](https://docs.h5py.org/en/stable/high/dataset.html#multiple-indexing)，后面的 `[left] = 0.5` 只改了这个数组。把两个索引放进同一对方括号后，第二次读回三帧得到 `[[0.25, 0.75], [0.5, 0.75], [0.25, 0.75]]`。目标帧的左夹爪指令已更新，右夹爪和相邻帧都保持原值。
+
+核对自己的转换结果时，先确认动作列顺序，再用只读模式打开输出文件。[ACT 训练时](https://github.com/tonyzhaozh/act/blob/742c753c0d4a5d87076c8f69e5628c79a8cc5488/utils.py#L27-L45)分别从 `/observations/qpos` 读取观测到的关节位置，从 `/action` 读取动作序列。检查指令是否写入时应查看后者。练习文件只含动作，缺少训练所需的观测数据。
+
 <a id="episode-split"></a>
 
 ## 训练集和验证集没有重复帧，为什么还会用到同一段示范？
