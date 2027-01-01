@@ -318,6 +318,57 @@ class CatalogTests(unittest.TestCase):
         self.assertTrue(any("expected a project or source link" in e for e in errors))
         self.assertTrue(any("expected four resource columns" in e for e in errors))
 
+    def test_empty_resource_fields_preserve_counts_and_report_each_line(self):
+        lines = self.text.splitlines()
+        row = next(i for i, line in enumerate(lines) if line.startswith("| **LeLab**"))
+        lines[row] = "|  | <!-- team --> | [Code](https://example.org) |   |"
+        lines[row + 1] = (
+            "| **<!-- pending -->** | [ ](https://example.org) | "
+            "[Site](https://example.org) | &nbsp; |"
+        )
+        counts, errors = check_catalog("\n".join(lines))
+        self.assertEqual(counts, check_catalog(self.text)[0])
+        self.assertCountEqual(errors, [
+            f"Line {line}: missing resource {field} in column {column}"
+            for line in (row + 1, row + 2)
+            for column, field in ((1, "name"), (2, "author"), (4, "description"))
+        ])
+
+    def test_project_links_need_visible_labels_in_both_address_forms(self):
+        lines = self.text.splitlines()
+        row = next(i for i, line in enumerate(lines) if line.startswith("| **LeLab**"))
+        lines[row] = "| A | Team | [<!-- Code -->](https://example.org) | Demo |"
+        lines[row + 1] = "| B | Team | 见说明 | See [ ](https://example.org) |"
+        _, errors = check_catalog("\n".join(lines))
+        self.assertEqual(errors, [
+            f"Line {row + 1}: expected a project or source link in column 3",
+            f"Line {row + 2}: expected a project or source link in column 4",
+        ])
+
+    def test_only_complete_markdown_entities_can_hide_resource_text(self):
+        lines = self.text.splitlines()
+        row = next(i for i, line in enumerate(lines) if line.startswith("| **LeLab**"))
+        lines[row] = "| A | &#32; | [**<!-- hidden -->**](https://example.org) | &#x20; |"
+        lines[row + 1] = "| B | &nbsp | [`&nbsp;`](https://example.org) | &#32 |"
+        _, errors = check_catalog("\n".join(lines))
+        self.assertCountEqual(errors, [
+            f"Line {row + 1}: missing resource author in column 2",
+            f"Line {row + 1}: expected a project or source link in column 3",
+            f"Line {row + 1}: missing resource description in column 4",
+        ])
+
+    def test_resource_fields_accept_code_labels_and_adjacent_comments(self):
+        lines = self.text.splitlines()
+        row = next(i for i, line in enumerate(lines) if line.startswith("| **LeLab**"))
+        lines[row] = (
+            "| `Demo` | [Team](https://example.org) <!-- note --> | "
+            "[`API`](https://example.org) | `sensor.read()` |"
+        )
+        lines[row + 1] = (
+            "| Reader | A | 见说明 | [<!-- note --> Guide](https://example.org) |"
+        )
+        self.assertEqual(check_catalog("\n".join(lines))[1], [])
+
     def test_description_links_cannot_replace_the_project_link(self):
         lines = self.text.splitlines()
         row = next(i for i, line in enumerate(lines) if line.startswith("| **LeLab**"))
