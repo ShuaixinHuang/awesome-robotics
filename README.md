@@ -78,6 +78,7 @@
 | 排查轮子正转时编码器计数突然变小 | [用 pySerial 回环测试两种读法](docs/learning-paths.md#serial-encoder-lines) | 串口、换行符、分段接收 |
 | 核对树莓派记录的 PM2.5 与仪表盘读数 | [从一帧 PMS7003 数据读出两组浓度](docs/learning-paths.md#pms7003-fields) | 串口帧、标准颗粒物、大气环境、MQTT |
 | 排查关节电流读数异常 | [用 cantools 离线解码 CAN 报文](docs/learning-paths.md#can-signed-current) | DBC 信号定义、有符号整数、电流换算 |
+| 排查 3D8 光立方沿 z 轴镜像显示 | [用一个亮点核对帧缓冲区位序](docs/learning-paths.md#cube-3d8-bit-order) | Arduino、LED 点阵、字节与位掩码 |
 | 比较激光光斑偏移一个像素的影响 | [读 RoboPeak 扫描仪的测距公式](docs/learning-paths.md#robopeak-pixel-shift) | 光斑中心、三角测距、相对变化 |
 
 [↑ 返回顶部](#top)
@@ -473,7 +474,7 @@ ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执�
 | **低成本激光投射虚拟键盘的设计制作** | 陈世凯 (CSK) / RoboPeak | [GitHub](https://github.com/robopeak/laserkbd) · [坐标变换源码](https://github.com/robopeak/laserkbd/blob/9ffdbc26cda9eafb702c4f8a20b2c8e9b4c51998/laser_kbd_neo/src/cvpositionest.cpp#L24-L58) | 用标定点求单应矩阵，把图像中的指尖位置映射到键盘平面。参阅作者的[原理和硬件](https://www.csksoft.net/blog/post/lowcost.laserkbd_part1.html)与[算法实现](https://www.csksoft.net/blog/post/lowcost.laserkbd_part2.html)。 |
 | **自制低成本3D激光扫描测距仪** | 陈世凯 (CSK) / RoboPeak | [GitHub](https://github.com/robopeak/rp-3d-scanner) · [Google Code 归档](https://code.google.com/archive/p/rp-3d-scanner/) | 从相机图像提取光斑中心，用三角测距生成点云。可先做[单像素偏移练习](docs/learning-paths.md#robopeak-pixel-shift)，再读作者的[原理分析](https://www.csksoft.net/blog/post/lowcost_3d_laser_ranger_1.html)和[实现与标定](https://www.csksoft.net/blog/post/lowcost_3d_laser_ranger_2.html)。 |
 | **NixieClock辉光管时钟** | Blanboom | [GitHub](https://github.com/blanboom/NixieClock) | 支持蓝牙 4.0 的辉光管时钟。 |
-| **3D8光立方** | 官微宏 (aGuegu) | [项目主页](http://aguegu.net/?page_id=99) | 8 x 8 LED光立方。 |
+| **3D8 光立方** | Weihong Guan（aGuegu） | [作者源码](https://github.com/aguegu/dot-matrix) · [Arduino 示例](https://github.com/aguegu/dot-matrix/blob/6b1836b2da8a002de15324eee0dfa5259486e113/drvdm_3d8/examples/AnimationBasic/AnimationBasic.ino) | 8 × 8 × 8 LED 光立方。用 `setDot` 设置单个亮点，调用 `display` 刷新显示。可先在电脑上[核对帧缓冲区位序](docs/learning-paths.md#cube-3d8-bit-order)，排查 z 轴镜像。 |
 | **Gameduino 2/3** | ExCamera / 云飞机器人实验室 | [Gameduino 2 (KS)](https://www.kickstarter.com/projects/2084212109/gameduino-2-this-time-its-personal?ref=discovery&term=Gameduino) \| [Gameduino 3 (KS)](https://www.kickstarter.com/projects/2084212109/gameduino-3?ref=discovery&term=Gameduino) | Gameduino是基于Arduino的图形交互和游戏扩展版。它是目前Arduino平台上性能最好的图形协处理器。它由ExCamera在Kickstarter上成功众筹。云飞实验室参与了工具链开发、中文手册 [(点击这里下载)](http://excamera.com/files/gd2book_cn.pdf) 以及中文推广。 |
 | **妖姬 – 增强现实电子植物** | 云飞机器人实验室 | [GitHub](https://github.com/automaticdai/arduino-yaoji) | 妖姬是云飞实验室在极客大赛中的48小时极限创作作品。妖姬是一款概念式的互动电子植物，采用了Arduino + Android的方案，融合了信息与物理的概念式作品。 |
 | **YF Smart Home** | 云飞机器人实验室 | [GitHub](https://github.com/yfrobotics/yf-home-iot) | 云飞智能家居项目旨在探索新的智能家居系统解决方案。 |

@@ -961,6 +961,33 @@ BO_ 385 JointStatus: 2 Drive
 
 再把第二条数据换成 `FF FF`。使用 `@1-` 应得到 −0.01 A，使用 `@1+` 则得到 655.35 A。排查实际日志时，请先查设备协议，再用已知正负值各核对一次。本例只读取合成数据，不连接总线或发送报文。
 
+<a id="cube-3d8-bit-order"></a>
+
+## 3D8 光立方两端都能亮，为什么中间的图案沿 z 轴翻转了？
+
+给 [3D8 光立方](https://github.com/aguegu/dot-matrix/blob/6b1836b2da8a002de15324eee0dfa5259486e113/drvdm_3d8/drvdm_3d8.cpp#L1-L14)生成图案时，先用一个亮点检查位序。驱动把 8 × 8 × 8 个 LED 的开关状态存为 [8 行、每行 64 位](https://github.com/aguegu/dot-matrix/blob/6b1836b2da8a002de15324eee0dfa5259486e113/dotmatrix/dot-matrix-3d8.h#L66-L67)，共 64 字节。固定 `x` 和 `y` 后，沿 z 轴的 8 个点共用一个字节。三个坐标都从 0 数到 7。
+
+作者的 [`setDot`](https://github.com/aguegu/dot-matrix/blob/6b1836b2da8a002de15324eee0dfa5259486e113/dotmatrix/dot-matrix-3d8.cpp#L26-L38) 把三维坐标转换成第 `y` 行、第 `8 * x + z` 列。每行 8 字节，因此[字节下标](https://github.com/aguegu/dot-matrix/blob/6b1836b2da8a002de15324eee0dfa5259486e113/dotmatrix/dot-matrix.cpp#L139-L143)是 `8 * y + x`。写入时，[列号的低三位](https://github.com/aguegu/dot-matrix/blob/6b1836b2da8a002de15324eee0dfa5259486e113/dotmatrix/dot-matrix.cpp#L51-L56)决定从[最高位](https://github.com/aguegu/dot-matrix/blob/6b1836b2da8a002de15324eee0dfa5259486e113/common/bit_op.h#L16-L19)向右移动几位。
+
+用 Python 3 比较两种位序。下例固定 `x = 2`、`y = 3`，先同时点亮两端，再单独点亮 `z = 1`。
+
+```python
+def make_frame(x, y, points, *, high_first):
+    frame = bytearray(64)
+    for z in points:
+        mask = (0x80 >> z) if high_first else (1 << z)
+        frame[8 * y + x] |= mask
+    return frame
+
+
+for points in [(0, 7), (1,)]:
+    for high_first in (True, False):
+        frame = make_frame(2, 3, points, high_first=high_first)
+        print(points, high_first, f"{frame[26]:08b}")
+```
+
+同时点亮两端，两种写法都得到 `10000001`。只点亮 `z = 1` 时，作者的位序得到 `01000000`，从低位开始则得到 `00000010`，按作者的位序解读会亮在 `z = 6`。如果缓冲区与预期一致，实物仍有偏差，再核对[示例选用的扫描模式](https://github.com/aguegu/dot-matrix/blob/6b1836b2da8a002de15324eee0dfa5259486e113/drvdm_3d8/examples/AnimationBasic/AnimationBasic.ino#L40-L55)和接线。本例只检查内存中的图案，无需接入控制板。
+
 <a id="robopeak-pixel-shift"></a>
 
 ## 光斑中心偏一个像素，测距结果会变多少？
