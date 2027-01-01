@@ -2,6 +2,8 @@
 
 ## 2027-01-01
 
+- 更新 [Apollo](https://github.com/ApolloAuto/apollo) 的定位消息入口，补充[车头方向排查练习](docs/learning-paths.md#apollo-heading)。在 Windows 上用 Python 3.12 搭配 [SciPy 1.18.1](https://pypi.org/project/scipy/1.18.1/)、Python 3.14 搭配 [SciPy 1.17.0](https://pypi.org/project/scipy/1.17.0/) 核对上游测试中的四组姿态，复现选错前向轴导致的 90° 偏差。未运行 Apollo 或连接实车。总数仍为 243，机器人方向 182 项。
+
 - 将 3D8 光立方的入口改为[作者的 Arduino 源码](https://github.com/aguegu/dot-matrix)，更正尺寸为 8 × 8 × 8，补充[位序排查练习](docs/learning-paths.md#cube-3d8-bit-order)。在 Windows 上用 Python 3.12 和 3.14 核对 512 个坐标对应的字节与位，未烧录固件或连接光立方。总数仍为 243，嵌入式系统 17 项。
 
 - 修复 HTML 注释中的链接和锚点也能通过目录检查的问题。检查脚本会指出被注释掉的项目入口和专题链接，忽略独立注释块里的草稿，保留原文行号。资源总数仍为 243。
