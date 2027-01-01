@@ -55,6 +55,7 @@
 | 排查卫星定位轨迹方向错误 | [用 pyproj 比较两种经纬度顺序](docs/learning-paths.md#gnss-axis-order) | GNSS、ROS 2 NavSatFix、UTM 投影 |
 | 排查相机测距偏差 | [用 OpenCV 比较两种 ArUco 边长设定](docs/learning-paths.md#aruco-marker-scale) | 角点检测、深度估计、重投影误差 |
 | 排查相机画面中整体偏移的检测框 | [用 YOLOX 示例还原原图坐标](docs/learning-paths.md#yolox-box-coordinates) | 等比缩放、图像填充、检测框坐标 |
+| 排查更换视觉模型后相机图像尺寸不匹配 | [对照 Qwen2-VL 和 Qwen3-VL 的预处理配置](docs/learning-paths.md#qwen-vl-camera-grid) | 图像分块、宽高对齐、模型版本 |
 | 排查有检测框却没有标签的画面 | [比较 GroundingDINO 的两个阈值](docs/learning-paths.md#groundingdino-thresholds) | 开放集检测、空标签、框与短语配对 |
 | 排查旧视觉模型的 `.pb` 文件只有一百多字节 | [核对 SqueezeNet 的两个模型文件](docs/learning-paths.md#caffe2-lfs) | Caffe2、源码 ZIP、Git LFS 指针 |
 | 排查追踪红色标记时误选绿色物体的问题 | [用 OpenCV 比较两种取色方法](docs/learning-paths.md#pi-red-marker) | 树莓派、HSV 色相、最大轮廓 |
@@ -544,7 +545,7 @@ ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执�
 | **Qwen（初代）** | 阿里云 | [GitHub](https://github.com/QwenLM/Qwen) | 通义千问初代模型的历史入口。官方 README 标明该仓库已停止积极维护，并指向后续的 [Qwen2](https://github.com/QwenLM/Qwen2) 仓库。 |
 | **Baichuan** | 百川智能 | [GitHub](https://github.com/baichuan-inc/Baichuan2) | 百川智能开源大语言模型。 |
 | **InternLM** | 上海AI实验室 | [GitHub](https://github.com/InternLM/InternLM) | 上海AI实验室开源的大语言模型。 |
-| **Qwen2-VL** | 阿里云 | [GitHub](https://github.com/QwenLM/Qwen2-VL) | 阿里云通义千问多模态视觉-语言模型，广泛应用于VLA模型开发。 |
+| **Qwen2-VL** | 阿里云通义千问团队 | [Qwen2-VL-2B-Instruct 模型卡](https://huggingface.co/Qwen/Qwen2-VL-2B-Instruct) · [图像预处理配置](https://huggingface.co/Qwen/Qwen2-VL-2B-Instruct/blob/1860c46f12b7449d0f5b426a7474ab715342bc65/preprocessor_config.json) | 用视觉语言模型理解机器人相机画面。旧 GitHub 入口已跳转至 Qwen3-VL。复现旧项目时可先[核对两代模型的图像尺寸](docs/learning-paths.md#qwen-vl-camera-grid)。 |
 | **Wan2.1** | 阿里巴巴 | [GitHub](https://github.com/Wan-Video/Wan2.1) | 阿里巴巴开源的高质量视频生成大模型，支持文生视频，性能对标商业顶级模型。 |
 | **HunyuanVideo** | 腾讯 | [GitHub](https://github.com/Tencent-Hunyuan/HunyuanVideo) | 腾讯开源的高分辨率视频生成模型，支持文生视频和图生视频，视频质量业界领先。 |
 | **ControlNet** | 张吕敏 (Lvmin Zhang) | [GitHub](https://github.com/lllyasviel/ControlNet) | 为扩散模型添加条件控制的神经网络结构，支持姿态、深度、边缘等多种控制信号，极具影响力。 |
