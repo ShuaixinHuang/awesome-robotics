@@ -2,6 +2,8 @@
 
 ## 2027-01-01
 
+- 标明 [Caffe2 已归档](https://github.com/facebookarchive/caffe2)，补充[模型库](https://github.com/facebookarchive/models)和 [SqueezeNet 文件核对练习](docs/learning-paths.md#caffe2-lfs)。在 Windows 上用 Python 3.12 和 3.14 对照源码 ZIP 中的 Git LFS 指针，核对两份模型文件的字节数和 SHA-256 摘要。未安装 Caffe2 或执行推理。总数仍为 244，机器学习方向 39 项。
+
 - 为 OpenCat 补上 [BiBoard 固件入口](https://github.com/PetoiCamp/OpenCatEsp32-Quadruped-Robot)，增加[主板选型和工程目录对照表](docs/learning-paths.md#opencat-board)。在 Windows 上用 Python 3.12 核对 NyBoard、BiBoard 两份源码 ZIP，确认只去掉目录名末尾的 `-main` 仍不符合 Arduino 的命名要求。未编译或烧录固件。总数仍为 244，机器人方向 183 项。
 
 - 收录 [Trimesh](https://github.com/mikedh/trimesh)，新增 [URDF 网格缩放练习](docs/learning-paths.md#trimesh-urdf-scale)。在 Windows 上用 Python 3.12、3.14 和 [Trimesh 5.2.6](https://pypi.org/project/trimesh/5.2.6/) 读回合成 STL，核对补齐碰撞网格缩放前后的尺寸。未运行 ROS 或碰撞检测。共 244 项资源，机器人方向 183 项。

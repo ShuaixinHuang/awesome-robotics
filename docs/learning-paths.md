@@ -529,6 +529,43 @@ print([(box, score, label) for box, score, label in rows if label.strip()])
 
 排查临界值时查看未舍入的分数，日志显示 0.50 时实际值可能略高于 0.5。
 
+<a id="caffe2-lfs"></a>
+
+## 为什么 SqueezeNet 的两个 `.pb` 文件都只有一百多字节？
+
+维护旧版 Caffe2 视觉程序时，先核对[模型库列出的两个文件](https://github.com/facebookarchive/models/blob/12eea128cd5b982d5354f79c64eb01b67999205e/README.md#download)。下载[同一提交的源码 ZIP](https://github.com/facebookarchive/models/archive/12eea128cd5b982d5354f79c64eb01b67999205e.zip)，解压后进入 `squeezenet` 目录。这里的两个文件都是 [Git LFS 指针](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-git-large-file-storage)，其中 `size` 记录模型文件的字节数，`oid sha256:` 后面是它的摘要。
+
+| 模型文件（点击下载） | ZIP 解压后的字节数 | 模型文件字节数 |
+| --- | ---: | ---: |
+| [init_net.pb](https://media.githubusercontent.com/media/facebookarchive/models/12eea128cd5b982d5354f79c64eb01b67999205e/squeezenet/init_net.pb) | 132 | 6,181,001 |
+| [predict_net.pb](https://media.githubusercontent.com/media/facebookarchive/models/12eea128cd5b982d5354f79c64eb01b67999205e/squeezenet/predict_net.pb) | 129 | 6,175 |
+
+在解压出的 `squeezenet` 目录下新建 `downloaded` 子目录，把上表两份模型文件按原名保存到里面。保留外层目录的两个指针文件，在 `squeezenet` 目录运行以下 Python 3.11+ 代码。
+
+```python
+from hashlib import file_digest
+from pathlib import Path
+
+header = b"version https://git-lfs.github.com/spec/v1"
+for name in ("init_net.pb", "predict_net.pb"):
+    with Path(name).open("rb") as f:
+        if f.readline(64).rstrip() != header:
+            print(name, "expected a pointer from the ZIP")
+            continue
+        fields = dict(line.split() for line in f.read(256).decode("ascii").splitlines())
+
+    path = Path("downloaded") / name
+    with path.open("rb") as f:
+        if f.readline(64).rstrip() == header:
+            print(name, "still a Git LFS pointer")
+            continue
+        f.seek(0)
+        oid = "sha256:" + file_digest(f, "sha256").hexdigest()
+    print(name, "size", path.stat().st_size == int(fields["size"]), "sha256", oid == fields["oid"])
+```
+
+两个文件都应输出 `size True sha256 True`。若看到 `still a Git LFS pointer`，请检查是否把解压出的指针又复制进了 `downloaded`。预测网络本身只有 6,175 字节，单凭文件小无法判断下载是否完整。两项都匹配只能确认文件内容与这次归档一致，运行时兼容性还需另查。
+
 <a id="pi-red-marker"></a>
 
 ## 在红色标记上点了两次，为什么程序开始追踪绿色物体？
