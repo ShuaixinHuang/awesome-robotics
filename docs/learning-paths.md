@@ -390,6 +390,41 @@ for height in (720, 1280):
 
 再看高度为 1280 的正方形对照图。保持箱子的像素坐标不变，两种算法都得到正确结果，因为这次无需填充。排查自己的推理程序时，用一张与相机宽高比一致的图，记录缩放比例以及左侧和上方实际填充的像素数。其他预处理程序可能采用居中填充。
 
+<a id="groundingdino-thresholds"></a>
+
+## 用 GroundingDINO 找红杯子，为什么有框却没有标签？
+
+用 `red cup` 在桌面上找抓取目标时，调高 `text_threshold` 可能让标签消失，框却还在。上游的 [`predict`](https://github.com/IDEA-Research/GroundingDINO/blob/856dde20aee659246248e20734ef9ba5214f5e44/groundingdino/util/inference.py#L53-L97) 先保留最高分大于 `box_threshold` 的框，再用得分大于 `text_threshold` 的词元[解码短语](https://github.com/IDEA-Research/GroundingDINO/blob/856dde20aee659246248e20734ef9ba5214f5e44/groundingdino/util/utils.py#L599-L610)。两处都用严格大于。
+
+用 Python 3 模拟默认的 `remove_combined=False` 路径。每行是一个候选框，两个数依次是 `red` 和 `cup` 经过 sigmoid 后的合成分数。假设其他位置均低于阈值，省略实际分词和模型推理。
+
+```python
+def detect(box_threshold, text_threshold):
+    words = ("red", "cup")
+    for box, scores in [("A", (0.25, 0.5)), ("B", (0.5, 0.75))]:
+        if max(scores) > box_threshold:
+            phrase = " ".join(w for w, s in zip(words, scores) if s > text_threshold)
+            yield box, phrase
+
+
+print(list(detect(0.25, 0.25)))  # [('A', 'cup'), ('B', 'red cup')]
+print(list(detect(0.25, 0.50)))  # [('A', ''), ('B', 'cup')]
+print(list(detect(0.50, 0.25)))  # [('B', 'red cup')]
+```
+
+相对第一次，第二次只调高文本阈值。A 的最高分恰好是 0.5，没有词元入选。第三次只调高框阈值，A 才被过滤掉。
+
+如果在第二次的结果里单独删掉空标签，再按顺序配对，就会把 B 的 `cup` 错贴到 A 上。模拟 `predict` 返回的三组数据，先配对再筛选，就能保留正确的框和分数。
+
+```python
+boxes, scores, phrases = ["A", "B"], [0.5, 0.75], ["", "cup"]
+rows = zip(boxes, scores, phrases)
+print([(box, score, label) for box, score, label in rows if label.strip()])
+# [('B', 0.75, 'cup')]
+```
+
+排查临界值时查看未舍入的分数，日志显示 0.50 时实际值可能略高于 0.5。
+
 <a id="pi-red-marker"></a>
 
 ## 在红色标记上点了两次，为什么程序开始追踪绿色物体？

@@ -54,6 +54,7 @@
 | 排查卫星定位轨迹方向错误 | [用 pyproj 比较两种经纬度顺序](docs/learning-paths.md#gnss-axis-order) | GNSS、ROS 2 NavSatFix、UTM 投影 |
 | 排查相机测距偏差 | [用 OpenCV 比较两种 ArUco 边长设定](docs/learning-paths.md#aruco-marker-scale) | 角点检测、深度估计、重投影误差 |
 | 排查相机画面中整体偏移的检测框 | [用 YOLOX 示例还原原图坐标](docs/learning-paths.md#yolox-box-coordinates) | 等比缩放、图像填充、检测框坐标 |
+| 排查有检测框却没有标签的画面 | [比较 GroundingDINO 的两个阈值](docs/learning-paths.md#groundingdino-thresholds) | 开放集检测、空标签、框与短语配对 |
 | 排查追踪红色标记时误选绿色物体的问题 | [用 OpenCV 比较两种取色方法](docs/learning-paths.md#pi-red-marker) | 树莓派、HSV 色相、最大轮廓 |
 | 排查双目相机缺少右图 | [核对小觅相机型号和图像流模式](docs/learning-paths.md#mynt-eye-stereo) | ROS 1 驱动包、D 系列左右图与深度 |
 | 排查离线读取深度图时第二行开始错位 | [用 Rosbags 和 NumPy 对照解码同一帧](docs/learning-paths.md#ros-image-step) | ROS 2 Image、行尾填充、像素字节序 |
@@ -540,7 +541,7 @@ ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执�
 | **AnimateDiff** | 郭宇威等 | [GitHub](https://github.com/guoyww/AnimateDiff) | 即插即用的视频动画模块，无需额外训练即可将现有图像扩散模型转化为视频生成器。 |
 | **CogVideoX** | 智谱AI/清华大学 | [GitHub](https://github.com/THUDM/CogVideo) | 开源视频生成大模型，生成质量优秀，支持文生视频和图生视频。 |
 | **Janus** | DeepSeek | [GitHub](https://github.com/deepseek-ai/Janus) | 统一多模态理解与生成的框架，通过解耦视觉编码解决理解与生成任务之间的冲突。 |
-| **GroundingDINO** | IDEA Research | [GitHub](https://github.com/IDEA-Research/GroundingDINO) | 开放集目标检测框架，通过自然语言描述实现任意类别目标的定位，零样本检测能力强。 |
+| **GroundingDINO** | IDEA Research | [GitHub](https://github.com/IDEA-Research/GroundingDINO) · [推理函数](https://github.com/IDEA-Research/GroundingDINO/blob/856dde20aee659246248e20734ef9ba5214f5e44/groundingdino/util/inference.py#L53-L97) | 用文字描述定位相机画面中的目标。通过[阈值练习](docs/learning-paths.md#groundingdino-thresholds)排查空标签，避免给抓取候选框配错短语。 |
 | **FunASR** | 阿里达摩院 | [GitHub](https://github.com/modelscope/FunASR) | 工业级端到端语音识别工具链，支持语音识别、标点恢复、说话人分离等任务。 |
 | **ChatTTS** | 2noise | [GitHub](https://github.com/2noise/ChatTTS) | 专为对话设计的高质量中英文语音合成模型，支持细粒度韵律控制（停顿、笑声等）。 |
 | **Kimi K2** | 月之暗面（Moonshot AI） | [GitHub](https://github.com/MoonshotAI/Kimi-K2) | 面向推理、编码和工具调用的 MoE 语言模型，含 Base 与 Instruct 模型入口。 |
