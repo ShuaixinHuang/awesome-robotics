@@ -6,6 +6,7 @@ Explore a Chinese-language catalog of robotics and embodied AI resources, with l
 | --- | --- |
 | Explore simulation without robot hardware | [Rotate a single link in MuJoCo (Chinese)](learning-paths.md#mujoco-site-positions) to update the tip position and save a snapshot without a viewer. Then try a [Menagerie model](https://github.com/google-deepmind/mujoco_menagerie) or browse [simulation and datasets](../README.md#simulation). |
 | Generate a URDF from one parameter | Use [Xacro](https://github.com/ros/xacro/wiki) to [change the spacing between two camera mounts (Chinese)](learning-paths.md#xacro-mounts) and check both joint origins without ROS. |
+| Diagnose an oversized collision mesh | [Measure a camera mount with Trimesh (Chinese)](learning-paths.md#trimesh-urdf-scale) to see how one missing URDF scale factor turns 80 mm into 80 m while the visual model still looks right. |
 | Collect data for a robot arm | Follow the [LeRobot documentation](https://huggingface.co/docs/lerobot) and replay a recorded episode before training. |
 | Diagnose a gripper command that still has its old value | [Write and read back synthetic ACT actions with h5py (Chinese)](learning-paths.md#act-gripper-write) to see why two successive indexing operations can leave the HDF5 file unchanged. |
 | Check for shared demonstrations across splits | [Compare frame and episode splits on PushT metadata (Chinese)](learning-paths.md#episode-split) to see how one demonstration can appear in both sets even when the frame IDs are disjoint. |

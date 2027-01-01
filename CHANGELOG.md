@@ -2,6 +2,8 @@
 
 ## 2027-01-01
 
+- 收录 [Trimesh](https://github.com/mikedh/trimesh)，新增 [URDF 网格缩放练习](docs/learning-paths.md#trimesh-urdf-scale)。在 Windows 上用 Python 3.12、3.14 和 [Trimesh 5.2.6](https://pypi.org/project/trimesh/5.2.6/) 读回合成 STL，核对补齐碰撞网格缩放前后的尺寸。未运行 ROS 或碰撞检测。共 244 项资源，机器人方向 183 项。
+
 - 修复空白项目名、作者和介绍仍能通过目录检查的问题。检查脚本也会指出链接文字只有空白或注释的项目入口，保留原来的行号和计数。资源总数仍为 243。
 
 - 将 Gameduino 2/3 的众筹入口换成 [Arduino 库安装指南](https://excamera.com/sphinx/gameduino2/code.html)和[作者源码](https://github.com/jamesbowman/gd2-lib)，补充[示例图片下载及读卡排查方法](docs/learning-paths.md#gameduino-jpeg)。在 Windows 上用 Python 3.12 和 3.14 核对库文件清单并解码作者提供的 128 × 128 JPEG，未编译或烧录 Arduino 程序。总数仍为 243，嵌入式系统 17 项。
