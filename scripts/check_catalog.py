@@ -5,6 +5,7 @@ import posixpath
 import re
 import string
 import sys
+from html import unescape
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
@@ -36,7 +37,7 @@ def without_hidden_blocks(text):
     return "\n".join(lines)
 
 
-def visible_inline(text, *, keep_code=False):
+def visible_inline(text, *, keep_code=False, mark_code=False):
     # Match escapes, code spans and single-line comments in source order.
     # A literal comment opener in code must not hide the next real link.
     comment = r"<!--(?!-?>)(?:[^-\n]|-(?!-))*-->"
@@ -44,6 +45,10 @@ def visible_inline(text, *, keep_code=False):
     def replace(match):
         if match[0].startswith("\\") or (keep_code and match[1]):
             return match[0]
+        # A nonempty code span can be a visible label. Mask its contents
+        # so a link shown as an example inside the code stays inactive.
+        if mark_code and match[1] and match[0].strip("`").strip():
+            return " x "
         return " "
 
     return re.sub(
@@ -249,10 +254,28 @@ def check_section_navigation(navigation, source_lines, counts):
     return errors
 
 
+def has_inline_text(text):
+    # GFM §6.2 requires the semicolon. html.unescape alone would also
+    # turn literal text such as "&nbsp" into whitespace.
+    text = re.sub(
+        r"&(?:[A-Za-z][A-Za-z0-9]*|#[0-9]{1,7}|#[xX][0-9a-fA-F]{1,6});",
+        lambda match: unescape(match[0]),
+        text,
+    )
+    return bool(text.strip().strip("*").strip())
+
+
+def resource_has_text(cell):
+    # Keep link labels only, so a URL cannot fill an otherwise empty cell.
+    text = visible_inline(cell, mark_code=True)
+    labels = INLINE_LINK.sub(r"\g<label>", text)
+    return has_inline_text(labels)
+
+
 def project_targets(cell):
     """Read inline HTTP(S) links, excluding code, images and escaped brackets."""
-    for match in INLINE_LINK.finditer(visible_inline(cell)):
-        if not match["label"]:
+    for match in INLINE_LINK.finditer(visible_inline(cell, mark_code=True)):
+        if not has_inline_text(match["label"]):
             continue
         link = link_target(match)
         try:
@@ -319,15 +342,22 @@ def check_catalog(text):
         if len(cells) != 4:
             errors.append(f"Line {number}: expected four resource columns")
             continue
-        name = visible_inline(cells[0], keep_code=True).strip().strip("*").casefold()
-        if name in names:
-            errors.append(f"Line {number}: duplicate resource name {cells[0]}")
-        names.add(name)
+        if resource_has_text(cells[0]):
+            name = visible_inline(cells[0], keep_code=True).strip().strip("*").casefold()
+            if name in names:
+                errors.append(f"Line {number}: duplicate resource name {cells[0]}")
+            names.add(name)
+        else:
+            errors.append(f"Line {number}: missing resource name in column 1")
+        if not resource_has_text(cells[1]):
+            errors.append(f"Line {number}: missing resource author in column 2")
         # The catalog also accepts an explicit pointer to a source in the description.
         if visible_inline(cells[2], keep_code=True).strip() == "见说明":
             if not any(project_targets(cells[3])):
                 errors.append(f"Line {number}: expected a project or source link in column 4")
             continue
+        if not resource_has_text(cells[3]):
+            errors.append(f"Line {number}: missing resource description in column 4")
         targets = list(project_targets(cells[2]))
         if not targets:
             errors.append(f"Line {number}: expected a project or source link in column 3")

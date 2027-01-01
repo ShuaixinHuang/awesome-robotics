@@ -2,6 +2,8 @@
 
 ## 2027-01-01
 
+- 修复空白项目名、作者和介绍仍能通过目录检查的问题。检查脚本也会指出链接文字只有空白或注释的项目入口，保留原来的行号和计数。资源总数仍为 243。
+
 - 将 Gameduino 2/3 的众筹入口换成 [Arduino 库安装指南](https://excamera.com/sphinx/gameduino2/code.html)和[作者源码](https://github.com/jamesbowman/gd2-lib)，补充[示例图片下载及读卡排查方法](docs/learning-paths.md#gameduino-jpeg)。在 Windows 上用 Python 3.12 和 3.14 核对库文件清单并解码作者提供的 128 × 128 JPEG，未编译或烧录 Arduino 程序。总数仍为 243，嵌入式系统 17 项。
 
 - 更新 [Apollo](https://github.com/ApolloAuto/apollo) 的定位消息入口，补充[车头方向排查练习](docs/learning-paths.md#apollo-heading)。在 Windows 上用 Python 3.12 搭配 [SciPy 1.18.1](https://pypi.org/project/scipy/1.18.1/)、Python 3.14 搭配 [SciPy 1.17.0](https://pypi.org/project/scipy/1.17.0/) 核对上游测试中的四组姿态，复现选错前向轴导致的 90° 偏差。未运行 Apollo 或连接实车。总数仍为 243，机器人方向 182 项。
