@@ -95,6 +95,40 @@ class CatalogTests(unittest.TestCase):
                     f"Line {row + 1}: Navigation count for #robots must be {count}"
                 ])
 
+    def test_navigation_requires_visible_section_and_topic_labels(self):
+        lines = self.text.splitlines()
+        section = next(i for i, line in enumerate(lines) if "](#robots)" in line)
+        topic = next(i for i, line in enumerate(lines) if "](#driving)" in line)
+        expected = check_catalog(self.text)[0]
+        for label in ("", "  ", "<!-- draft -->", "&nbsp;", "&#x20;"):
+            with self.subTest(label=label):
+                lines[section] = f"| [{label}](#robots) | Demo | {expected['robots']} |"
+                lines[topic] = f"| [VLA](#vla) | [{label}](#driving) |"
+                counts, errors = check_catalog("\n".join(lines))
+                self.assertEqual(counts, expected)
+                self.assertIn(f"Line {section + 1}: expected a section link in column 1", errors)
+                self.assertIn("Missing section link #robots", errors)
+                self.assertTrue(any("missing robot topic link #driving" in e for e in errors))
+
+    def test_robot_topic_link_cannot_span_two_table_cells(self):
+        lines = self.text.splitlines()
+        row = next(i for i, line in enumerate(lines) if "](#driving)" in line)
+        lines[row] = "| [VLA](#vla) [Self | Driving](#driving) |"
+        _, errors = check_catalog("\n".join(lines))
+        self.assertEqual(len(errors), 1)
+        self.assertIn("missing robot topic link #driving", errors[0])
+        lines[row] = r"| [VLA](#vla) | [Self \| Driving](#driving) |"
+        self.assertEqual(check_catalog("\n".join(lines))[1], [])
+
+    def test_navigation_keeps_code_labels_but_ignores_code_samples(self):
+        lines = self.text.splitlines()
+        section = next(i for i, line in enumerate(lines) if "](#robots)" in line)
+        topic = next(i for i, line in enumerate(lines) if "](#driving)" in line)
+        count = check_catalog(self.text)[0]["robots"]
+        lines[section] = f"| [`&nbsp;`](#robots) | Demo | {count} |"
+        lines[topic] = "| [<!-- note --> VLA](#vla) | [`Cars`](#driving) `[ML](#ml)` |"
+        self.assertEqual(check_catalog("\n".join(lines))[1], [])
+
     def test_duplicate_readme_anchor_preserves_source_line_numbers(self):
         anchor = '<a id="sample"></a>'
         text = f"{anchor}\n~~~html\n{anchor}\n~~~\n{anchor}\n" + self.text
