@@ -210,6 +210,38 @@ xacro -o rig-30.urdf rig.urdf.xacro spacing:=0.30
 
 示例只定义连杆和关节的相对位置，未添加可视几何或碰撞模型。
 
+<a id="trimesh-urdf-scale"></a>
+
+## 相机支架外观正常，为什么碰撞模型长达 80 米？
+
+假设支架图纸标注 80 × 40 × 20 毫米，导出的 STL 也按毫米记录坐标。[ROS 的长度单位是米](https://github.com/ros-infrastructure/rep/blob/11ca24a41f31480dfb9562ba99f2a5b93d3ebda5/rep-0103.rst#L49-L58)。同一个零件在 URDF 中用 `visual` 表示外观，用 `collision` 表示碰撞几何。即使两处引用同一个网格，漏写 `scale` 的那一处仍按 [urdfdom 的默认值 `1 1 1`](https://github.com/ros/urdfdom/blob/5c261d6d9a66c55b696ab8fa5ed08fb7d2a1b251/urdf_parser/src/link.cpp#L225-L241) 处理。
+
+在 Python 3.12 虚拟环境中运行 `python -m pip install trimesh==5.2.6`（[安装包](https://pypi.org/project/trimesh/5.2.6/)）。下面的代码在内存中生成并读回一个长方体 STL，取[轴对齐包围盒的三边长度](https://trimesh.org/trimesh.html#trimesh.Trimesh.extents)，再分别乘以 URDF 片段中的缩放系数。无需安装 ROS 或准备模型文件。
+
+```python
+from io import BytesIO
+from xml.etree import ElementTree as ET
+import trimesh
+
+stl = trimesh.creation.box(extents=[80, 40, 20]).export(file_type="stl")
+mesh = trimesh.load_mesh(BytesIO(stl), file_type="stl")
+link = ET.fromstring("""
+<link name="mount">
+  <visual><geometry><mesh filename="mount.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+  <collision><geometry><mesh filename="mount.stl"/></geometry></collision>
+</link>
+""")
+
+for tag in ("visual", "collision"):
+    node = link.find(f"{tag}/geometry/mesh")
+    scale = [float(s) for s in node.get("scale", "1 1 1").split()]
+    print(tag, (mesh.extents * scale).tolist())
+```
+
+输出单位为米。`visual` 得到 `[0.08, 0.04, 0.02]`，`collision` 却得到 `[80.0, 40.0, 20.0]`。在第二个 `mesh` 上补上 `scale="0.001 0.001 0.001"` 后再运行，两组尺寸都符合图纸。
+
+检查自己的零件时，先用已知尺寸确认导出单位。若网格已经按米导出，再乘 0.001 就会把零件缩小千倍。碰撞模型也可能有意简化，本例只比较同一网格在局部坐标系中的尺寸。
+
 <a id="cobot-camera-links"></a>
 
 ## Cobot Magic 的三台相机分别跟着什么动？

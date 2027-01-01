@@ -12,7 +12,7 @@
 
 连接代码、硬件、模型与学习资料。
 
-**243 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
+**244 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
 
 [🚀 快速开始](#quick-start) · [🧭 资源导航](#navigation) · [🆕 本期精选](#weekly) · [参与贡献](CONTRIBUTING.md) · [English quick guide](docs/start-here-en.md)
 
@@ -34,7 +34,7 @@
 
 | 方向 | 内容概览 | 条目数 |
 | :--- | :--- | ---: |
-| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 182 |
+| [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 183 |
 | [🔌 嵌入式系统](#embedded) | 开发板、固件开发、串口调试、CAN 报文解码、边缘视觉、智能硬件与 DIY 电子项目 | 17 |
 | [⚙️ 架构与操作系统](#arch-os) | RISC-V、实时操作系统与机器人运行时 | 5 |
 | [🧠 机器学习](#ml) | 数据集划分、视觉语言模型、推理引擎、视觉与语音工具 | 39 |
@@ -61,6 +61,7 @@
 | 排查离线读取深度图时第二行开始错位 | [用 Rosbags 和 NumPy 对照解码同一帧](docs/learning-paths.md#ros-image-step) | ROS 2 Image、行尾填充、像素字节序 |
 | 排查 Tello 状态示例在 Python 3 中的类型错误 | [离线读取电量和高度](docs/learning-paths.md#tello-state-bytes) | 字节解码、字段顺序、缺失值 |
 | 生成参数化机器人模型 | [用 Xacro 调整双相机支架间距](docs/learning-paths.md#xacro-mounts) | URDF、固定关节、左右对称布局 |
+| 排查支架外观正常、碰撞模型却大了千倍 | [用 Trimesh 核对同一 STL 的两组缩放](docs/learning-paths.md#trimesh-urdf-scale) | URDF、碰撞几何、毫米与米 |
 | 判断相机是否跟随机械臂运动 | [从 Cobot Magic 的 URDF 查相机安装位置](docs/learning-paths.md#cobot-camera-links) | URDF、相机支架、关节状态 |
 | 训练机器人操作策略 | [具身智能与 VLA](#vla) | 模型、训练与推理入口 |
 | 排查转换示范数据后夹爪指令没有更新 | [用 h5py 写入并读回 ACT 的动作数据](docs/learning-paths.md#act-gripper-write) | HDF5、双臂仿真、索引赋值 |
@@ -434,6 +435,7 @@ ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执�
 | **rqt_execution_flow** | nivednivu1997 | [GitHub](https://github.com/nivednivu1997/rqt_execution_flow) | ROS 2 Jazzy 的 rqt 插件，以调用树查看动作目标与服务调用的状态，支持记录和回放。服务调用可视化需要启用 service introspection；Apache-2.0。 |
 | **RViz Scene Lighting** | Raptor-zip | [GitHub](https://github.com/Raptor-zip/rviz-scene-lighting) | RViz2 显示插件，为标记和模型提供固定在场景中的六向照明。上游已验证 ROS 2 Humble，Jazzy 运行验证待完成。MIT。 |
 | **Xacro** | Stuart Glaser、William Woodall、Robert Haschke | [GitHub](https://github.com/ros/xacro) · [官方文档](https://github.com/ros/xacro/wiki) | 用参数和宏生成 URDF 中重复出现的连杆与关节。参考[双相机支架练习](docs/learning-paths.md#xacro-mounts)，修改一个参数即可同步调整两侧位置。 |
+| **Trimesh** | Michael Dawson-Haggerty 等 | [GitHub](https://github.com/mikedh/trimesh) · [官方文档](https://trimesh.org/) | 用 Python 读取和测量三角网格。导入机器人零件时，可先在本地[核对 URDF 中外观与碰撞模型的尺寸](docs/learning-paths.md#trimesh-urdf-scale)，排查 STL 缩放遗漏。 |
 | **Kinetifact** | f-drakeland | [GitHub](https://github.com/f-drakeland/kinetifact) | 将 URDF 机器人描述转换为 GLB，并用 glTF 的 KHR_interactivity 扩展保存关节行为。v0.1.0 支持带限位的旋转关节和移动关节。Apache-2.0。 |
 | **RobotCAD** | drfenixion | [GitHub](https://github.com/drfenixion/freecad.robotcad) | FreeCAD 机器人设计工作台，支持机械和电子组件建模、物料清单与功耗预算，并可导出 ROS 2 软件包。[v12.11.0](https://github.com/drfenixion/freecad.robotcad/releases/tag/v12.11.0) 新增供 AI 客户端调用的 MCP 接口。[v12.11.1](https://github.com/drfenixion/freecad.robotcad/releases/tag/v12.11.1) 修复 FreeCAD 26.3 及以上版本调用 MCP 工具时的进程崩溃。LGPL 2.1。 |
 | **Robot Monitor** | PhysicalFleet | [GitHub](https://github.com/PhysicalFleet/robot_monitor) | ROS 2 实时健康监控工具，在浏览器中查看节点、话题、进程和诊断信息，并提示 QoS 不匹配、话题停更和进程资源占用异常。提供演示模式。Apache-2.0。 |
