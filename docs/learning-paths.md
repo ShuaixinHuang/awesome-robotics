@@ -555,6 +555,42 @@ print([(box, score, label) for box, score, label in rows if label.strip()])
 
 排查临界值时查看未舍入的分数，日志显示 0.50 时实际值可能略高于 0.5。
 
+<a id="deepseek-v3-shards"></a>
+
+## 只用 DeepSeek-V3 主模型，可以跳过最后四个权重分片吗？
+
+[V3 模型卡](https://huggingface.co/deepseek-ai/DeepSeek-V3#3-model-downloads)列出的主模型有 6710 亿参数，连同多词元预测（MTP）模块发布的权重共约 6850 亿参数。向离线服务器复制文件时，不能按模块数量推断分片边界。
+
+把同一版本的 [config.json](https://huggingface.co/deepseek-ai/DeepSeek-V3/raw/e815299b0bcbac849fa540c768ef21845365c9eb/config.json) 和 [model.safetensors.index.json](https://huggingface.co/deepseek-ai/DeepSeek-V3/raw/e815299b0bcbac849fa540c768ef21845365c9eb/model.safetensors.index.json) 保存到同一目录。在该目录运行以下 Python 3 代码，无需下载权重。[官方权重说明](https://github.com/deepseek-ai/DeepSeek-V3/blob/main/README_WEIGHTS.md#loading-rules)给出了层编号规则。这个版本的主模型有 61 层，编号为 0 到 60，唯一的 MTP 模块使用编号 61。
+
+```python
+import json
+from pathlib import Path
+
+config = json.loads(Path("config.json").read_text(encoding="utf-8"))
+index = json.loads(Path("model.safetensors.index.json").read_text(encoding="utf-8"))
+weights = index["weight_map"]
+assert config["num_nextn_predict_layers"] == 1
+prefix = f"model.layers.{config['num_hidden_layers']}."
+mtp = {file for key, file in weights.items() if key.startswith(prefix)}
+main = {file for key, file in weights.items() if not key.startswith(prefix)}
+print(len(main), len(mtp), len(main | mtp))
+print(sorted(mtp))
+print(sorted(main & mtp))
+print(weights["lm_head.weight"])
+```
+
+第一行输出 `160 4 163`。主模型用到 160 个分片，MTP 模块用到最后 4 个，两者共用 `model-00160-of-000163.safetensors`。最后一行确认主模型输出层 `lm_head.weight` 就在这个文件里。跳过最后四个文件会漏掉输出层。
+
+如果同一目录还存放了完整发布包的本地副本，在脚本末尾加上两行，列出缺失的分片。
+
+```python
+local = {p.name for p in Path(".").glob("*.safetensors") if p.is_file()}
+print(sorted((main | mtp) - local))
+```
+
+空列表只表示文件名齐全，仍需单独核对文件内容。其他版本或重新分片后的权重请使用对应索引。
+
 <a id="caffe2-lfs"></a>
 
 ## 为什么 SqueezeNet 的两个 `.pb` 文件都只有一百多字节？
