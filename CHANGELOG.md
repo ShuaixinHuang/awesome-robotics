@@ -2,6 +2,8 @@
 
 ## 2027-01-02
 
+- 收录 [python-can](https://github.com/hardbyte/python-can)，增加[关节日志中混入 CAN 扩展帧的排查练习](docs/learning-paths.md#can-standard-id-filter)。在 Windows 上用 Python 3.12、3.14 和 [python-can 4.7.0](https://pypi.org/project/python-can/4.7.0/) 的虚拟总线核对两种过滤器的接收结果。未连接硬件。共 247 项资源，嵌入式系统方向 18 项。
+
 - 修复将同一项目名写成链接或行内代码时跨分类查重漏报的问题。检查结果会同时标出重复行和首次收录的行号，便于合并条目。资源总数仍为 246。
 
 ## 2027-01-01

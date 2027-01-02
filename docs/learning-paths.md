@@ -1184,6 +1184,37 @@ print(pm25(frame))
 
 输出为 `{'pm2_5': 38, 'pm2_5_atm': 30}`。上游[主程序](https://github.com/automaticdai/rpi-environmental-sensing/blob/b394add1c3bc09677a92877e792dcbc20729e97a/main.py#L165-L210)选取 `pm2_5` 写入日志，并在启用 MQTT 时发布到 `<sensor_name>/PM2_5`。如果仪表盘从同一帧选取 `pm2_5_atm`，就会显示 30。比较两套记录前先核对字段和采样时刻。再把示例中的 `26` 改成 `27`，保留原来的校验和，观察程序怎样拒绝这帧数据。
 
+<a id="can-standard-id-filter"></a>
+
+## 过滤器只填了 0x181，为什么还会收到 0x1181？
+
+假设关节驱动器用标准帧 `0x181` 上报电流，另一台设备用扩展帧 `0x1181` 上报状态。先检查日志程序选中了哪些帧，再按 [DBC 定义解码电流](#can-signed-current)。
+
+在 Python 3.12 或 3.14 虚拟环境中运行 `python -m pip install python-can==4.7.0`（[安装包](https://pypi.org/project/python-can/4.7.0/)）。让[虚拟总线](https://python-can.readthedocs.io/en/stable/interfaces/virtual.html)接收自己发送的三帧合成报文。每次只改接收过滤器，保留标准帧 `0x182` 作为对照。
+
+```python
+import can
+
+frames = [(0x182, False), (0x1181, True), (0x181, False)]
+rule = {"can_id": 0x181, "can_mask": 0x7FF}
+for filters in ([rule], [{**rule, "extended": False}]):
+    with can.Bus(
+        interface="virtual", channel="joint-test",
+        receive_own_messages=True, ignore_config=True,
+    ) as bus:
+        bus.set_filters(filters)
+        for frame_id, extended in frames:
+            bus.send(can.Message(arbitration_id=frame_id, is_extended_id=extended))
+        received = []
+        while (msg := bus.recv(timeout=0.1)) is not None:
+            received.append((hex(msg.arbitration_id), msg.is_extended_id))
+        print(received)
+```
+
+第一次输出 `[('0x1181', True), ('0x181', False)]`。按 [set_filters 的匹配规则](https://python-can.readthedocs.io/en/stable/bus.html#can.BusABC.set_filters)，掩码 `0x7FF` 只比较低 11 位，`0x1181 & 0x7FF` 也等于 `0x181`。第二次加上 `"extended": False`，只剩 `[('0x181', False)]`。两次都排除了 `0x182`。
+
+实际记录时，把 [`is_extended_id`](https://python-can.readthedocs.io/en/stable/message.html#can.Message.is_extended_id) 和完整 ID 一起保存，便于区分帧格式。练习只验证软件过滤规则，未测试硬件过滤器或总线仲裁。
+
 <a id="can-signed-current"></a>
 
 ## 为什么会把 −1.25 A 的关节电流读成 654.11 A？
