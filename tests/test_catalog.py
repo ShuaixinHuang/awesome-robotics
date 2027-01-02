@@ -295,6 +295,41 @@ class CatalogTests(unittest.TestCase):
         ):
             self.assertTrue(any(message in error for error in errors), errors)
 
+    def test_linked_and_code_names_match_the_first_resource_across_sections(self):
+        lines = self.text.splitlines()
+        first = next(i for i, line in enumerate(lines) if line.startswith("| **LeLab**"))
+        last = next(i for i, line in enumerate(lines) if line.startswith("| **DeepSeek**"))
+        expected = check_catalog(self.text)[0]
+        for name in (
+            "[LeLab](https://github.com/huggingface/leLab)",
+            '**[lelab](<https://example.org/v2> "Overview")**',
+            "[**LeLab**](https://example.org) <!-- note -->",
+            "`LeLab`",
+            "[`LELAB`](https://example.org)",
+        ):
+            with self.subTest(name=name):
+                lines[last] = f"| {name} | Team | [Site](https://example.org) | Demo |"
+                counts, errors = check_catalog("\n".join(lines))
+                self.assertEqual(counts, expected)
+                self.assertEqual(errors, [
+                    f"Line {last + 1}: duplicate resource name {name} (first on line {first + 1})"
+                ])
+
+    def test_resource_names_preserve_qualifiers_and_literal_markdown(self):
+        lines = self.text.splitlines()
+        rows = (i for i, line in enumerate(lines) if line.startswith("| **"))
+        for name in (
+            "**DemoTool**",
+            "[DemoTool](https://example.org) SDK",
+            "`[DemoTool](https://example.org)`",
+            "[`Other`](https://example.org)",
+            "[`Another`](https://example.org)",
+            "A",
+            "[A*](https://example.org)",
+        ):
+            lines[next(rows)] = f"| {name} | Team | [Site](https://example.org) | Demo |"
+        self.assertEqual(check_catalog("\n".join(lines))[1], [])
+
     def test_compact_table_preserves_escaped_pipes_and_ignores_separator(self):
         lines = self.text.splitlines()
         header = lines.index("| 项目名称 | 发起人/作者 | 项目地址 | 项目介绍 |")
