@@ -1,5 +1,9 @@
 # awesome-robotics 更新记录
 
+## 2027-01-02
+
+- 修复将同一项目名写成链接或行内代码时跨分类查重漏报的问题。检查结果会同时标出重复行和首次收录的行号，便于合并条目。资源总数仍为 246。
+
 ## 2027-01-01
 
 - 修正将 DeepSeek-V3 称为最新版本的过时介绍，增加[离线部署前的分片核对练习](docs/learning-paths.md#deepseek-v3-shards)。在 Windows 上用 Python 3.12、3.14 读取[官方索引](https://huggingface.co/deepseek-ai/DeepSeek-V3/blob/e815299b0bcbac849fa540c768ef21845365c9eb/model.safetensors.index.json)，确认第 160 个分片同时包含主模型输出层和多词元预测模块的权重。未下载权重或运行模型。总数仍为 246，机器学习方向 39 项。

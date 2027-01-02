@@ -11,6 +11,7 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 SECTIONS = ("robots", "embedded", "arch-os", "ml")
+CODE_SPAN = re.compile(r"(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)")
 
 
 def without_hidden_blocks(text):
@@ -52,7 +53,7 @@ def visible_inline(text, *, keep_code=False, mark_code=False):
         return " "
 
     return re.sub(
-        rf"\\[\\`<]|{comment}|(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)",
+        rf"\\[\\`<]|{comment}|{CODE_SPAN.pattern}",
         replace,
         text,
     )
@@ -279,6 +280,26 @@ def resource_has_text(cell):
     return has_inline_text(labels)
 
 
+def resource_name_key(cell):
+    """Compare names copied from a linked feature or written as inline code."""
+    def strip_emphasis(text):
+        # Keep unpaired stars in names such as A*.
+        text = text.strip()
+        match = re.fullmatch(r"(\*{1,3})(.+)\1", text)
+        return match[2].strip() if match else text
+
+    name = strip_emphasis(visible_inline(cell, keep_code=True))
+    # Keep qualifiers outside a link. A code span containing Markdown
+    # displays the syntax literally, so unwrap the link before the code.
+    link = INLINE_LINK.fullmatch(name)
+    if link:
+        name = strip_emphasis(link["label"])
+    code = CODE_SPAN.match(name)
+    if code and code.end() == len(name):
+        name = name.strip("`").strip()
+    return name.casefold()
+
+
 def project_targets(cell):
     """Read inline HTTP(S) links, excluding code, images and escaped brackets."""
     for match in INLINE_LINK.finditer(visible_inline(cell, mark_code=True)):
@@ -298,7 +319,7 @@ def project_targets(cell):
 def check_catalog(text):
     errors = []
     counts = dict.fromkeys(SECTIONS, 0)
-    names = set()
+    names = {}
     repositories = {}
     text = without_hidden_blocks(text)
     lines = text.splitlines()
@@ -351,10 +372,11 @@ def check_catalog(text):
             errors.append(f"Line {number}: expected four resource columns")
             continue
         if resource_has_text(cells[0]):
-            name = visible_inline(cells[0], keep_code=True).strip().strip("*").casefold()
-            if name in names:
-                errors.append(f"Line {number}: duplicate resource name {cells[0]}")
-            names.add(name)
+            first = names.setdefault(resource_name_key(cells[0]), number)
+            if first != number:
+                errors.append(
+                    f"Line {number}: duplicate resource name {cells[0]} (first on line {first})"
+                )
         else:
             errors.append(f"Line {number}: missing resource name in column 1")
         if not resource_has_text(cells[1]):
