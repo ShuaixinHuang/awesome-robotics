@@ -12,7 +12,7 @@
 
 连接代码、硬件、模型与学习资料。
 
-**246 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
+**247 个资源条目** &nbsp; · &nbsp; **4 大方向** &nbsp; · &nbsp; **8 个机器人专题**
 
 [🚀 快速开始](#quick-start) · [🧭 资源导航](#navigation) · [🆕 本期精选](#weekly) · [参与贡献](CONTRIBUTING.md) · [English quick guide](docs/start-here-en.md)
 
@@ -35,7 +35,7 @@
 | 方向 | 内容概览 | 条目数 |
 | :--- | :--- | ---: |
 | [🤖 机器人项目](#robots) | 具身智能、运动控制、机械臂、无人机、自动驾驶与仿真 | 185 |
-| [🔌 嵌入式系统](#embedded) | 开发板、固件开发、串口调试、CAN 报文解码、边缘视觉、智能硬件与 DIY 电子项目 | 17 |
+| [🔌 嵌入式系统](#embedded) | 开发板、固件开发、串口调试、CAN 报文过滤与解码、边缘视觉、智能硬件与 DIY 电子项目 | 18 |
 | [⚙️ 架构与操作系统](#arch-os) | RISC-V、实时操作系统与机器人运行时 | 5 |
 | [🧠 机器学习](#ml) | 数据集划分、视觉语言模型、推理引擎、视觉与语音工具 | 39 |
 
@@ -85,6 +85,7 @@
 | 给 Bittle 或 Nybble 选择 OpenCat 固件 | [按主板找到 Arduino 工程](docs/learning-paths.md#opencat-board) | NyBoard、BiBoard、缺少 `src/OpenCat.h` |
 | 排查轮子正转时编码器计数突然变小 | [用 pySerial 回环测试两种读法](docs/learning-paths.md#serial-encoder-lines) | 串口、换行符、分段接收 |
 | 核对树莓派记录的 PM2.5 与仪表盘读数 | [从一帧 PMS7003 数据读出两组浓度](docs/learning-paths.md#pms7003-fields) | 串口帧、标准颗粒物、大气环境、MQTT |
+| 排查关节日志里混入的 CAN 扩展帧 | [用 python-can 对比两种接收过滤器](docs/learning-paths.md#can-standard-id-filter) | 标准帧、扩展帧、ID 掩码 |
 | 排查关节电流读数异常 | [用 cantools 离线解码 CAN 报文](docs/learning-paths.md#can-signed-current) | DBC 信号定义、有符号整数、电流换算 |
 | 排查 3D8 光立方沿 z 轴镜像显示 | [用一个亮点核对帧缓冲区位序](docs/learning-paths.md#cube-3d8-bit-order) | Arduino、LED 点阵、字节与位掩码 |
 | 排查 Gameduino 能显示文字却加载不了图片 | [找到示例图片并核对存放位置](docs/learning-paths.md#gameduino-jpeg) | Arduino、microSD 根目录、JPEG |
@@ -494,6 +495,7 @@ ROS 2 录包可以回放话题消息。要排查订阅回调何时执行、执�
 | **ESP32-DevKitC V4** | 乐鑫科技 (Espressif) | [开发板手册](https://docs.espressif.com/projects/esp-dev-kits/zh_CN/latest/esp32/esp32-devkitc/user_guide.html) | 接入传感器前查阅 J1、J3 排针表并核对板载模组。搭载 ESP32-WROVER 系列模组的版本将 GPIO16 和 GPIO17 留作内部使用。 |
 | **ESP-IDF** | 乐鑫科技 (Espressif) | [GitHub](https://github.com/espressif/esp-idf) · [ESP32 入门](https://docs.espressif.com/projects/esp-idf/zh_CN/stable/esp32/get-started/index.html) | 乐鑫官方固件开发框架。可先用[分区表工具](docs/learning-paths.md#esp32-partitions)离线检查传感器配置扩容后应用程序的起始地址。 |
 | **pySerial** | Chris Liechti | [GitHub](https://github.com/pyserial/pyserial) · [串口 API](https://pyserial.readthedocs.io/en/latest/pyserial_api.html) | 用 Python 读写串口。通过[编码器回环练习](docs/learning-paths.md#serial-encoder-lines)检验接收程序能否还原分两次读到的计数，无需连接控制板。 |
+| **python-can** | python-can 贡献者 | [GitHub](https://github.com/hardbyte/python-can) · [虚拟总线](https://python-can.readthedocs.io/en/stable/interfaces/virtual.html) | 用 Python 收发和过滤 CAN 报文。连接关节驱动器前，可在虚拟总线上[检查接收程序是否混入扩展帧](docs/learning-paths.md#can-standard-id-filter)。 |
 | **cantools** | Erik Moqvist 等 | [GitHub](https://github.com/cantools/cantools) · [文档](https://cantools.readthedocs.io/) | 按 DBC 定义把 CAN 报文中的字节解码成信号。用[关节电流练习](docs/learning-paths.md#can-signed-current)比较原始整数和换算后的安培数，无需 CAN 适配器。 |
 | **LicheeRV开发板项目** | 矽速科技 (Sipeed) | [GitHub](https://github.com/sipeed/LicheeRV-Nano-Build) | LicheeRV-Nano的构建项目和开发工具。 |
 | **MaixPy** | 矽速科技（Sipeed） | [GitHub](https://github.com/sipeed/MaixPy) | 面向 MaixCAM 系列的 Python 边缘视觉与 AI 开发工具；K210 的 MicroPython 版本属于 MaixPy-v1。 |
