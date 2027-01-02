@@ -837,6 +837,45 @@ evo_ape tum ref.txt est.txt --align
 
 再把 `est.txt` 最后一行的 y 坐标从 1 改成 2，只重跑第二条命令。两步的位移误差分别为 0 米和 1 米，RPE 的均方根应约为 0.707 米。比较实际定位算法时，记录所用的帧间隔和对齐方式。如果关心地图中的绝对位置，保留对齐前的结果。
 
+<a id="nav2-grid-row-order"></a>
+
+## 同一张地图，为什么墙在离线预览里跑到了另一边？
+
+用地图图片核对 ROS 2 的 `/map` 消息时，先找一个上下不对称的角落。Nav2 的[测试地图](https://github.com/ros-navigation/navigation2/blob/7d8a187fe539ee978d87b5462b31fd50cca1b879/nav2_map_server/test/testmap.pgm)左上角是障碍物，左下角是空地。如果直接按文件顺序读，第一格就会判错。
+
+[PGM 文件](https://netpbm.sourceforge.net/doc/pgm.html)从上往下存放各行。[OccupancyGrid.data](https://github.com/ros2/common_interfaces/blob/a941f14bb318d8d904505ed935ccbb97f24a70a4/nav_msgs/msg/OccupancyGrid.msg#L7-L13) 从格子 `(0, 0)` 开始，先沿 x 方向排列。[栅格原点](https://github.com/ros2/common_interfaces/blob/a941f14bb318d8d904505ed935ccbb97f24a70a4/nav_msgs/msg/MapMetaData.msg#L15-L17)在这个格子的左下角。Nav2 Jazzy [读图时倒转行序](https://github.com/ros-navigation/navigation2/blob/7d8a187fe539ee978d87b5462b31fd50cca1b879/nav2_map_server/src/map_io.cpp#L328-L331)，每行内部仍从左到右。
+
+下面用 Python 标准库联网读取 10 × 10 的 PGM 和[上游测试的预期数组](https://github.com/ros-navigation/navigation2/blob/7d8a187fe539ee978d87b5462b31fd50cca1b879/nav2_map_server/test/test_constants.cpp#L40-L58)。参照 [Nav2 的逐格断言](https://github.com/ros-navigation/navigation2/blob/7d8a187fe539ee978d87b5462b31fd50cca1b879/nav2_map_server/test/unit/test_map_io.cpp#L100-L125)，先按图片行序，再按相反行序，分别打印第一格的值和整张图中不符的格数。
+
+```python
+from urllib.request import urlopen
+
+base = (
+    "https://raw.githubusercontent.com/ros-navigation/navigation2/"
+    "7d8a187fe539ee978d87b5462b31fd50cca1b879/nav2_map_server/test/"
+)
+with urlopen(base + "testmap.pgm", timeout=15) as f:
+    magic, size, maximum, pixels = f.read().split(b"\n", 3)
+with urlopen(base + "test_constants.cpp", timeout=15) as f:
+    table = f.read().decode().split("g_valid_image_content[] = {")[1].split("}")[0]
+
+width, height = map(int, size.split())
+assert magic == b"P5" and maximum == b"255" and set(pixels) == {0, 254}
+expected = [int(v) for v in table.split(",") if v.strip()]
+assert len(pixels) == len(expected) == width * height
+
+occupancy = {0: 100, 254: 0}
+values = [occupancy[pixel] for pixel in pixels]
+rows = [values[i : i + width] for i in range(0, len(values), width)]
+for order in (rows, rows[::-1]):
+    grid = [value for row in order for value in row]
+    print(grid[0], sum(a != b for a, b in zip(grid, expected)))
+```
+
+第一次输出 `100 26`，把第一格误判为占用，整张图有 26 格不符。第二次输出 `0 0`，第一格为空闲，100 格全部吻合。
+
+图片左上角为 `(u, v) = (0, 0)`，列号 `u` 向右递增，行号 `v` 向下递增。要找某个像素在消息中的占用值，查 `data[(height - 1 - v) * width + u]`。已有栅格坐标 `(x, y)` 时，查 `data[y * width + x]`，无需再次翻转。这里的文件头和灰度映射仅适用于这张测试图，未运行 ROS 2 或 Nav2。
+
 <a id="grid-path-cost"></a>
 
 ## 小车多走两步，为什么能提前到达？
